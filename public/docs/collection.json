@@ -1114,7 +1114,7 @@
             "description": "",
             "item": [
                 {
-                    "name": "Authorize a client to access the user's account.",
+                    "name": "Get an API access token",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
@@ -1126,15 +1126,44 @@
                         "header": [
                             {
                                 "key": "Content-Type",
-                                "value": "application\/json"
+                                "value": "application\/x-www-form-urlencoded"
                             },
                             {
                                 "key": "Accept",
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
-                        "description": "",
+                        "body": {
+                            "mode": "urlencoded",
+                            "urlencoded": [
+                                {
+                                    "key": "grant_type",
+                                    "value": "password",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "client_id",
+                                    "value": "YOUR_CLIENT_ID",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "client_secret",
+                                    "value": "YOUR_CLIENT_SECRET",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "username",
+                                    "value": "YOUR_USERNAME",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "password",
+                                    "value": "YOUR_PASSWORD",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "description": "Exchange password-grant client credentials and a user username/password for an API access token. Username is not email.",
                         "auth": {
                             "type": "noauth"
                         }

@@ -247,7 +247,7 @@ return [
          * Any extra authentication-related info for your users. For instance, you can describe how to find or generate their auth credentials.
          * Markdown and HTML are supported.
          */
-        'extra_info' => '<p><strong>Getting access_token</strong></p><ol><li><strong>Get client_id &amp; client_secret: </strong>Login to your account. Go to Connector &gt; Clients, click on Create Client button.</li><li><strong>Requesting Tokens: </strong>Send request with client_id, client_secret, username &amp; password as given in <a href="https://laravel.com/docs/9.x/passport#requesting-password-grant-tokens" target="_blank">laravel documentation</a>. In response, you get access_token</li></ol>',
+        'extra_info' => '<p>To obtain an API access token, create a password-grant client under <strong>Connector &gt; Clients</strong>, then POST an <code>application/x-www-form-urlencoded</code> body to <code>/oauth/token</code> with <code>grant_type=password</code>, <code>client_id</code>, <code>client_secret</code>, <code>username</code>, and <code>password</code>. Use the account username (not email). Send the returned <code>access_token</code> as a bearer token. See <code>docs/api/login.md</code> for a complete example.</p>',
     ],
 
     /*
