@@ -6597,11 +6597,85 @@ paths:
                 - amount
   /oauth/token:
     post:
-      summary: "Authorize a client to access the user's account."
-      operationId: authorizeAClientToAccessTheUsersAccount
-      description: ''
+      summary: Get an API access token
+      operationId: getApiAccessToken
+      description: 'Exchange a password-grant client and user credentials for an API access token. The username must match the account username; email is not used.'
       parameters: []
-      responses: {  }
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - grant_type
+                - client_id
+                - client_secret
+                - username
+                - password
+              properties:
+                grant_type:
+                  type: string
+                  enum:
+                    - password
+                  example: password
+                client_id:
+                  type: string
+                  example: YOUR_CLIENT_ID
+                client_secret:
+                  type: string
+                  example: YOUR_CLIENT_SECRET
+                username:
+                  type: string
+                  example: YOUR_USERNAME
+                password:
+                  type: string
+                  format: password
+                  example: YOUR_PASSWORD
+      responses:
+        200:
+          description: Access token issued.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token_type:
+                    type: string
+                    example: Bearer
+                  expires_in:
+                    type: integer
+                    description: Access-token lifetime in seconds; determined by server configuration.
+                    example: 31536000
+                  access_token:
+                    type: string
+                    example: ACCESS_TOKEN
+                  refresh_token:
+                    type: string
+                    example: REFRESH_TOKEN
+        400:
+          description: Invalid user credentials or unsupported grant type.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: invalid_grant
+                  error_description:
+                    type: string
+                    example: The user credentials were incorrect.
+        401:
+          description: Invalid OAuth client credentials.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: invalid_client
       tags:
         - Endpoints
       security: []
