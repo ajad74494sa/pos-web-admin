@@ -20,6 +20,9 @@ Route::get('c/blogs', [Modules\Cms\Http\Controllers\CmsController::class, 'getBl
 Route::get('c/blog/{slug}-{id}', [Modules\Cms\Http\Controllers\CmsController::class, 'viewBlog']);
 Route::get('c/contact-us', [Modules\Cms\Http\Controllers\CmsController::class, 'contactUs'])->name('cms.contact.us');
 Route::post('c/submit-contact-form', [Modules\Cms\Http\Controllers\CmsController::class, 'postContactForm'])->name('cms.submit.contact.form');
+Route::post('ai-support/chat', [Modules\Cms\Http\Controllers\AiSupportChatController::class, 'reply'])
+    ->middleware('throttle:10,1')
+    ->name('cms.ai-support.reply');
 
 Route::middleware('web', 'SetSessionData', 'auth', 'language', 'timezone', 'AdminSidebarMenu', 'superadmin')->prefix('cms')->group(function () {
     Route::get('install', [\Modules\Cms\Http\Controllers\InstallController::class, 'index']);

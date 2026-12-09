@@ -27,14 +27,14 @@ endpoints:
         name: type
         description: 'Type of taxonomy (product, device, hrm_department)'
         required: false
-        example: et
+        example: sequi
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanQueryParameters:
-      type: et
+      type: sequi
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -116,7 +116,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer kZvehgd166aVDE845Pcafb3'
+      - 'Bearer 6Pf45Va63bgvDcd8hEe1Zak'
     controller: null
     method: null
     route: null
@@ -143,7 +143,7 @@ endpoints:
         name: id
         description: 'The ID of the taxonomy.'
         required: true
-        example: ea
+        example: earum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -160,7 +160,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: ea
+      id: earum
       taxonomy: '1'
     queryParameters: []
     cleanQueryParameters: []
@@ -229,7 +229,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 5VE6vc8bP6DZ1ea3hadfg4k'
+      - 'Bearer 463ZgfD68hck1vaaPbVdeE5'
     controller: null
     method: null
     route: null

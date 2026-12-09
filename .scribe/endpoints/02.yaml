@@ -25,7 +25,7 @@ endpoints:
         name: type
         description: 'Type of contact (supplier, customer)'
         required: true
-        example: optio
+        example: nam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -35,7 +35,7 @@ endpoints:
         name: name
         description: 'Search term for contact name'
         required: false
-        example: vel
+        example: esse
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -45,7 +45,7 @@ endpoints:
         name: biz_name
         description: "Search term for contact's business name"
         required: false
-        example: voluptatem
+        example: nihil
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -55,7 +55,7 @@ endpoints:
         name: mobile_num
         description: "Search term for contact's mobile number"
         required: false
-        example: 14
+        example: 2
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -65,7 +65,7 @@ endpoints:
         name: contact_id
         description: "Search term for contact's contact_id. Ex(CO0005)"
         required: false
-        example: sed
+        example: consequatur
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -75,7 +75,7 @@ endpoints:
         name: order_by
         description: 'Column name to sort the result, Column: name, supplier_business_name'
         required: false
-        example: voluptas
+        example: quidem
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -85,7 +85,7 @@ endpoints:
         name: direction
         description: 'Direction to sort the result, Direction: desc, asc'
         required: false
-        example: voluptas
+        example: culpa
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -102,13 +102,13 @@ endpoints:
         nullable: false
         custom: []
     cleanQueryParameters:
-      type: optio
-      name: vel
-      biz_name: voluptatem
-      mobile_num: 14
-      contact_id: sed
-      order_by: voluptas
-      direction: voluptas
+      type: nam
+      name: esse
+      biz_name: nihil
+      mobile_num: 2
+      contact_id: consequatur
+      order_by: quidem
+      direction: culpa
       per_page: 10
     bodyParameters: []
     cleanBodyParameters: []
@@ -359,7 +359,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer kf3148DPgd65vaV6ahcbeEZ'
+      - 'Bearer 6h6Dvd3ZVa41Eefa5b8kcPg'
     controller: null
     method: null
     route: null
@@ -400,7 +400,7 @@ endpoints:
         name: supplier_business_name
         description: 'Required if type is supplier'
         required: true
-        example: incidunt
+        example: alias
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -410,7 +410,7 @@ endpoints:
         name: prefix
         description: 'Prefix for the name of the contact'
         required: false
-        example: sit
+        example: ad
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -420,7 +420,7 @@ endpoints:
         name: first_name
         description: 'Name of the contact'
         required: true
-        example: est
+        example: eligendi
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -430,7 +430,7 @@ endpoints:
         name: middle_name
         description: ''
         required: false
-        example: est
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -440,7 +440,7 @@ endpoints:
         name: last_name
         description: ''
         required: false
-        example: repellat
+        example: culpa
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -510,7 +510,7 @@ endpoints:
         name: address_line_1
         description: ''
         required: false
-        example: consequatur
+        example: inventore
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -520,7 +520,7 @@ endpoints:
         name: address_line_2
         description: ''
         required: false
-        example: incidunt
+        example: rerum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -530,7 +530,7 @@ endpoints:
         name: city
         description: ''
         required: false
-        example: repudiandae
+        example: aut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -540,7 +540,7 @@ endpoints:
         name: state
         description: ''
         required: false
-        example: eos
+        example: rerum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -550,7 +550,7 @@ endpoints:
         name: country
         description: ''
         required: false
-        example: rerum
+        example: ut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -560,7 +560,7 @@ endpoints:
         name: zip_code
         description: ''
         required: false
-        example: illum
+        example: praesentium
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -570,7 +570,7 @@ endpoints:
         name: customer_group_id
         description: ''
         required: false
-        example: eligendi
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -580,7 +580,7 @@ endpoints:
         name: contact_id
         description: ''
         required: false
-        example: pariatur
+        example: provident
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -600,7 +600,7 @@ endpoints:
         name: custom_field1
         description: ''
         required: false
-        example: quis
+        example: sequi
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -610,7 +610,7 @@ endpoints:
         name: custom_field2
         description: ''
         required: false
-        example: voluptatem
+        example: libero
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -620,7 +620,7 @@ endpoints:
         name: custom_field3
         description: ''
         required: false
-        example: est
+        example: repudiandae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -630,7 +630,7 @@ endpoints:
         name: custom_field4
         description: ''
         required: false
-        example: laudantium
+        example: vero
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -640,7 +640,7 @@ endpoints:
         name: email
         description: ''
         required: false
-        example: stark.stacey@example.org
+        example: slowe@example.com
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -650,7 +650,7 @@ endpoints:
         name: shipping_address
         description: ''
         required: false
-        example: aperiam
+        example: id
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -660,7 +660,7 @@ endpoints:
         name: position
         description: ''
         required: false
-        example: doloremque
+        example: odio
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -680,7 +680,7 @@ endpoints:
         name: source_id
         description: 'Id of the source. Applicable only if the type is lead'
         required: false
-        example: 9
+        example: 10
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -690,7 +690,7 @@ endpoints:
         name: life_stage_id
         description: 'Id of the Life stage. Applicable only if the type is lead'
         required: false
-        example: 1
+        example: 17
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -701,7 +701,7 @@ endpoints:
         description: 'Ids of the users the lead is assigned to. Applicable only if the type is lead'
         required: false
         example:
-          - voluptatem
+          - dolorum
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -709,38 +709,38 @@ endpoints:
         custom: []
     cleanBodyParameters:
       type: customer
-      supplier_business_name: incidunt
-      prefix: sit
-      first_name: est
-      middle_name: est
-      last_name: repellat
+      supplier_business_name: alias
+      prefix: ad
+      first_name: eligendi
+      middle_name: et
+      last_name: culpa
       tax_number: 8787fefef
       pay_term_number: 3.0
       pay_term_type: months
       mobile: '4578691009'
       landline: 5487-8454-4145
       alternate_number: '841847541222'
-      address_line_1: consequatur
-      address_line_2: incidunt
-      city: repudiandae
-      state: eos
-      country: rerum
-      zip_code: illum
-      customer_group_id: eligendi
-      contact_id: pariatur
+      address_line_1: inventore
+      address_line_2: rerum
+      city: aut
+      state: rerum
+      country: ut
+      zip_code: praesentium
+      customer_group_id: et
+      contact_id: provident
       dob: '2000-06-13'
-      custom_field1: quis
-      custom_field2: voluptatem
-      custom_field3: est
-      custom_field4: laudantium
-      email: stark.stacey@example.org
-      shipping_address: aperiam
-      position: doloremque
+      custom_field1: sequi
+      custom_field2: libero
+      custom_field3: repudiandae
+      custom_field4: vero
+      email: slowe@example.com
+      shipping_address: id
+      position: odio
       opening_balance: 0.0
-      source_id: 9
-      life_stage_id: 1
+      source_id: 10
+      life_stage_id: 17
       assigned_to:
-        - voluptatem
+        - dolorum
     fileParameters: []
     responses:
       -
@@ -768,7 +768,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer c1V864hDbag3PEaf6ekZ5vd'
+      - 'Bearer 4bd5aVPE863Z6gac1efhkvD'
     controller: null
     method: null
     route: null
@@ -795,7 +795,7 @@ endpoints:
         name: id
         description: 'The ID of the contactapi.'
         required: true
-        example: at
+        example: laboriosam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -812,7 +812,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: at
+      id: laboriosam
       contact: '2'
     queryParameters: []
     cleanQueryParameters: []
@@ -897,7 +897,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 46ae31havkdfPEcb85D6VgZ'
+      - 'Bearer a8Pg1h436Zka5fvVcEb6Dde'
     controller: null
     method: null
     route: null
@@ -925,7 +925,7 @@ endpoints:
         name: id
         description: 'The ID of the contactapi.'
         required: true
-        example: nulla
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -942,7 +942,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: nulla
+      id: et
       contact: '17'
     queryParameters: []
     cleanQueryParameters: []
@@ -961,7 +961,7 @@ endpoints:
         name: supplier_business_name
         description: 'required* Required if type is supplier'
         required: false
-        example: aut
+        example: aliquid
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -971,7 +971,7 @@ endpoints:
         name: prefix
         description: 'Prefix for the name of the contact'
         required: false
-        example: dolor
+        example: repudiandae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -981,7 +981,7 @@ endpoints:
         name: first_name
         description: 'Name of the contact'
         required: true
-        example: sit
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -991,7 +991,7 @@ endpoints:
         name: middle_name
         description: ''
         required: false
-        example: qui
+        example: dolore
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1001,7 +1001,7 @@ endpoints:
         name: last_name
         description: ''
         required: false
-        example: minima
+        example: nostrum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1071,7 +1071,7 @@ endpoints:
         name: address_line_1
         description: ''
         required: false
-        example: rem
+        example: velit
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1081,7 +1081,7 @@ endpoints:
         name: address_line_2
         description: ''
         required: false
-        example: voluptatem
+        example: perspiciatis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1091,7 +1091,7 @@ endpoints:
         name: city
         description: ''
         required: false
-        example: esse
+        example: vel
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1101,7 +1101,7 @@ endpoints:
         name: state
         description: ''
         required: false
-        example: minus
+        example: blanditiis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1111,7 +1111,7 @@ endpoints:
         name: country
         description: ''
         required: false
-        example: laudantium
+        example: distinctio
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1121,7 +1121,7 @@ endpoints:
         name: zip_code
         description: ''
         required: false
-        example: ea
+        example: odio
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1131,7 +1131,7 @@ endpoints:
         name: customer_group_id
         description: ''
         required: false
-        example: enim
+        example: repellat
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1141,7 +1141,7 @@ endpoints:
         name: contact_id
         description: ''
         required: false
-        example: et
+        example: quia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1161,7 +1161,7 @@ endpoints:
         name: custom_field1
         description: ''
         required: false
-        example: ad
+        example: illo
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1171,7 +1171,7 @@ endpoints:
         name: custom_field2
         description: ''
         required: false
-        example: autem
+        example: temporibus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1181,7 +1181,7 @@ endpoints:
         name: custom_field3
         description: ''
         required: false
-        example: quibusdam
+        example: excepturi
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1191,7 +1191,7 @@ endpoints:
         name: custom_field4
         description: ''
         required: false
-        example: non
+        example: officiis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1201,7 +1201,7 @@ endpoints:
         name: email
         description: ''
         required: false
-        example: vjast@example.org
+        example: lorena.mclaughlin@example.net
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1211,7 +1211,7 @@ endpoints:
         name: shipping_address
         description: ''
         required: false
-        example: esse
+        example: accusantium
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1221,7 +1221,7 @@ endpoints:
         name: position
         description: ''
         required: false
-        example: iste
+        example: eos
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1241,7 +1241,7 @@ endpoints:
         name: source_id
         description: 'Id of the source. Applicable only if the type is lead'
         required: false
-        example: 17
+        example: 2
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1251,7 +1251,7 @@ endpoints:
         name: life_stage_id
         description: 'Id of the Life stage. Applicable only if the type is lead'
         required: false
-        example: 9
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1262,7 +1262,7 @@ endpoints:
         description: 'Ids of the users the lead is assigned to. Applicable only if the type is lead'
         required: false
         example:
-          - culpa
+          - ut
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -1270,38 +1270,38 @@ endpoints:
         custom: []
     cleanBodyParameters:
       type: customer
-      supplier_business_name: aut
-      prefix: dolor
-      first_name: sit
-      middle_name: qui
-      last_name: minima
+      supplier_business_name: aliquid
+      prefix: repudiandae
+      first_name: et
+      middle_name: dolore
+      last_name: nostrum
       tax_number: 488744dwd
       pay_term_number: 3.0
       pay_term_type: months
       mobile: '8795461009'
       landline: 65484-848-848
       alternate_number: '9898795220'
-      address_line_1: rem
-      address_line_2: voluptatem
-      city: esse
-      state: minus
-      country: laudantium
-      zip_code: ea
-      customer_group_id: enim
-      contact_id: et
+      address_line_1: velit
+      address_line_2: perspiciatis
+      city: vel
+      state: blanditiis
+      country: distinctio
+      zip_code: odio
+      customer_group_id: repellat
+      contact_id: quia
       dob: '2000-06-13'
-      custom_field1: ad
-      custom_field2: autem
-      custom_field3: quibusdam
-      custom_field4: non
-      email: vjast@example.org
-      shipping_address: esse
-      position: iste
+      custom_field1: illo
+      custom_field2: temporibus
+      custom_field3: excepturi
+      custom_field4: officiis
+      email: lorena.mclaughlin@example.net
+      shipping_address: accusantium
+      position: eos
       opening_balance: 10.3
-      source_id: 17
-      life_stage_id: 9
+      source_id: 2
+      life_stage_id: 4
       assigned_to:
-        - culpa
+        - ut
     fileParameters: []
     responses:
       -
@@ -1364,7 +1364,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 1cE64b368dVeDvgZPk5ahaf'
+      - 'Bearer cDaZa8EPV65bh34efd1v6kg'
     controller: null
     method: null
     route: null
@@ -1435,7 +1435,7 @@ endpoints:
         name: account_id
         description: 'account id'
         required: false
-        example: 11
+        example: 17
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1445,7 +1445,7 @@ endpoints:
         name: card_number
         description: ''
         required: false
-        example: commodi
+        example: at
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1455,7 +1455,7 @@ endpoints:
         name: card_holder_name
         description: ''
         required: false
-        example: inventore
+        example: fugit
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1465,7 +1465,7 @@ endpoints:
         name: card_transaction_number
         description: ''
         required: false
-        example: corrupti
+        example: eum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1475,7 +1475,7 @@ endpoints:
         name: card_type
         description: ''
         required: false
-        example: et
+        example: deserunt
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1485,7 +1485,7 @@ endpoints:
         name: card_month
         description: ''
         required: false
-        example: deserunt
+        example: laudantium
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1495,7 +1495,7 @@ endpoints:
         name: card_year
         description: ''
         required: false
-        example: delectus
+        example: fugiat
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1505,7 +1505,7 @@ endpoints:
         name: card_security
         description: ''
         required: false
-        example: hic
+        example: delectus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1515,7 +1515,7 @@ endpoints:
         name: transaction_no_1
         description: ''
         required: false
-        example: deleniti
+        example: est
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1525,7 +1525,7 @@ endpoints:
         name: transaction_no_2
         description: ''
         required: false
-        example: magni
+        example: officia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1535,7 +1535,7 @@ endpoints:
         name: transaction_no_3
         description: ''
         required: false
-        example: in
+        example: molestiae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1545,7 +1545,7 @@ endpoints:
         name: cheque_number
         description: ''
         required: false
-        example: esse
+        example: ex
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1555,7 +1555,7 @@ endpoints:
         name: bank_account_number
         description: ''
         required: false
-        example: quam
+        example: aut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1565,7 +1565,7 @@ endpoints:
         name: note
         description: 'payment note'
         required: false
-        example: incidunt
+        example: non
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1576,20 +1576,20 @@ endpoints:
       amount: 453.13
       method: cash
       paid_on: '2020-07-22 15:48:29'
-      account_id: 11
-      card_number: commodi
-      card_holder_name: inventore
-      card_transaction_number: corrupti
-      card_type: et
-      card_month: deserunt
-      card_year: delectus
-      card_security: hic
-      transaction_no_1: deleniti
-      transaction_no_2: magni
-      transaction_no_3: in
-      cheque_number: esse
-      bank_account_number: quam
-      note: incidunt
+      account_id: 17
+      card_number: at
+      card_holder_name: fugit
+      card_transaction_number: eum
+      card_type: deserunt
+      card_month: laudantium
+      card_year: fugiat
+      card_security: delectus
+      transaction_no_1: est
+      transaction_no_2: officia
+      transaction_no_3: molestiae
+      cheque_number: ex
+      bank_account_number: aut
+      note: non
     fileParameters: []
     responses:
       -
@@ -1618,7 +1618,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer aa4c38EZ5vd66gePhDkfbV1'
+      - 'Bearer 8gVPheab5kv46cZfd6EDa31'
     controller: null
     method: null
     route: null

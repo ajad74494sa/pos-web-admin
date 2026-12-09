@@ -1,7 +1,7 @@
 {
     "name": "AiAssistance",
     "alias": "aiassistance",
-    "description": "AI Assistant module for UltimatePOS. This module used openAI API to help with in copywriting & reporting",
+    "description": "AI Assistant module for KR Soft Pos. This module used openAI API to help with in copywriting & reporting",
     "keywords": [],
     "priority": 0,
     "providers": [

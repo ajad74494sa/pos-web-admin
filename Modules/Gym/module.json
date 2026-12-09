@@ -1,7 +1,7 @@
 {
     "name": "Gym",
     "alias": "gym",
-    "description": "Gym Management module for UltimatePOS",
+    "description": "Gym Management module for KR Soft Pos",
     "keywords": [],
     "priority": 0,
     "providers": [

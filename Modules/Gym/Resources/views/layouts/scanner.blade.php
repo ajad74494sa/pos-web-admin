@@ -39,7 +39,7 @@
                     <a href="{{ url('/') }}">
                         <div
                             class="lg:tw-w-16 md:tw-h-16 tw-w-12 tw-h-12 tw-flex tw-items-center tw-justify-center tw-mx-auto tw-overflow-hidden tw-p-0.5 tw-mb-4">
-                            <img src="{{ asset('img/logo-small.png')}}" alt="lock" class="tw-object-fill" />
+                            <img src="{{ asset('uploads/cms/logo.png') }}" alt="KR Soft Pos" class="tw-h-full tw-w-full tw-object-contain" />
                         </div>
                     </a>
                     @if(config('constants.SHOW_REPAIR_STATUS_LOGIN_SCREEN') && Route::has('repair-status'))

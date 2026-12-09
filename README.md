@@ -1,6 +1,6 @@
 # POS Web Admin
 
-This repository contains the Laravel-based administration and point-of-sale application. It is based on Ultimate POS.
+This repository contains the Laravel-based administration and point-of-sale application. It is based on KR Soft Pos.
 
 ## Installation
 

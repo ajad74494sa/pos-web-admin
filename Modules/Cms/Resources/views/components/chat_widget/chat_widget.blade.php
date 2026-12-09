@@ -30,14 +30,38 @@
     }
 @endphp
 <!-- Start chatWidget Style Container ( Required )  -->
-@if(count($filtered_chats) > 0 || count($filtered_contact) > 0 || count($filtered_mail) > 0 || count($filtered_socials) > 0)
+@if(filled(config('openai.api_key')) || count($filtered_chats) > 0 || count($filtered_contact) > 0 || count($filtered_mail) > 0 || count($filtered_socials) > 0)
     <div class="container">
          
         <!-- Click To chatWidget Container --> 
         <div class="cp-style1 cp-right-bottom">
             
             <!-- Start Floating Panel Container -->
-            <div class="cp-panel"> 
+            <div class="cp-panel @if(filled(config('openai.api_key'))) cp-panel--ai @endif">
+                @if(filled(config('openai.api_key')))
+                    <section class="ai-support-chat" aria-label="KR Soft POS AI support">
+                        <div class="ai-support-chat__header">
+                            <strong>KR Soft POS support</strong>
+                            <button type="button" class="ai-support-chat__reset">New chat</button>
+                        </div>
+                        <div class="ai-support-chat__messages" role="log" aria-live="polite">
+                            <div class="ai-support-chat__message ai-support-chat__message--assistant" data-greeting>
+                                Hi! Ask me about KR Soft POS, pricing, registration, or repair status.
+                            </div>
+                        </div>
+                        <form class="ai-support-chat__form" data-endpoint="{{ route('cms.ai-support.reply') }}">
+                            <label class="sr-only" for="ai-support-chat-input">Your message</label>
+                            <textarea id="ai-support-chat-input" name="message" rows="2" maxlength="2000"
+                                placeholder="Type your question..." required></textarea>
+                            <button type="submit" aria-label="Send message">
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                        <p class="ai-support-chat__disclaimer">
+                            AI replies may be inaccurate. Don’t share passwords or payment details.
+                        </p>
+                    </section>
+                @endif
                 
                 <!-- Chat Button For Whatsapp -->
                  @if(count($filtered_chats) > 0)

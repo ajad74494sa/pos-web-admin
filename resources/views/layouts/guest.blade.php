@@ -11,6 +11,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title')</title> 
+    <link rel="icon" type="image/png" href="{{ asset('uploads/cms/logo.png') }}">
 
     @stack('meta')
 

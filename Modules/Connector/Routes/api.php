@@ -28,6 +28,12 @@ Route::middleware('auth:api', 'timezone')->prefix('connector/api')->group(functi
     Route::get('user/loggedin', [Modules\Connector\Http\Controllers\Api\UserController::class, 'loggedin']);
     Route::post('user-registration', [Modules\Connector\Http\Controllers\Api\UserController::class, 'registerUser']);
     Route::resource('user', Modules\Connector\Http\Controllers\Api\UserController::class)->only('index', 'show');
+    Route::get('roles/me', [Modules\Connector\Http\Controllers\Api\RoleController::class, 'mine'])
+        ->middleware('throttle:30,1');
+    Route::get('roles', [Modules\Connector\Http\Controllers\Api\RoleController::class, 'index'])
+        ->middleware('throttle:30,1');
+    Route::post('roles', [Modules\Connector\Http\Controllers\Api\RoleController::class, 'store'])
+        ->middleware('throttle:10,1');
 
     Route::resource('types-of-service', Modules\Connector\Http\Controllers\Api\TypesOfServiceController::class)->only('index', 'show');
 
@@ -54,9 +60,34 @@ Route::middleware('auth:api', 'timezone')->prefix('connector/api')->group(functi
 
     Route::get('business-details', [Modules\Connector\Http\Controllers\Api\CommonResourceController::class, 'getBusinessDetails']);
 
-    Route::get('profit-loss-report', [Modules\Connector\Http\Controllers\Api\CommonResourceController::class, 'getProfitLoss']);
+    Route::get('profit-loss-report', [Modules\Connector\Http\Controllers\Api\CommonResourceController::class, 'getProfitLoss'])
+        ->middleware('throttle:20,1');
 
-    Route::get('product-stock-report', [Modules\Connector\Http\Controllers\Api\CommonResourceController::class, 'getProductStock']);
+    Route::get('product-stock-report', [Modules\Connector\Http\Controllers\Api\CommonResourceController::class, 'getProductStock'])
+        ->middleware('throttle:20,1');
+    Route::prefix('reports')->middleware('throttle:20,1')->group(function () {
+        Route::get('profit-loss', [Modules\Connector\Http\Controllers\Api\CommonResourceController::class, 'getProfitLoss']);
+        Route::get('stock', [Modules\Connector\Http\Controllers\Api\CommonResourceController::class, 'getProductStock']);
+        Route::get('purchase-sale', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'purchaseAndSale']);
+        Route::get('tax', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'taxReport']);
+        Route::get('suppliers-customers', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'customerSupplierReport']);
+        Route::get('customer-groups', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'customerGroupReport']);
+        Route::get('stock-adjustments', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'stockAdjustmentReport']);
+        Route::get('trending-products', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'popularProducts']);
+        Route::get('items', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'itemsReport']);
+        Route::get('product-purchases', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'productPurchaseReport']);
+        Route::get('product-sells', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'productSales']);
+        Route::get('purchase-payments', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'purchasePayments']);
+        Route::get('sell-payments', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'salesPayments']);
+        Route::get('expenses', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'expenseReport']);
+        Route::get('registers', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'registerReport']);
+        Route::get('sales-representatives', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'salesRepresentativeReport']);
+        Route::get('tables', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'tableReport']);
+        Route::get('sales', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'sales']);
+        Route::get('sales-payments', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'salesPayments']);
+        Route::get('product-sales', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'productSales']);
+        Route::get('popular-products', [Modules\Connector\Http\Controllers\Api\ReportController::class, 'popularProducts']);
+    });
     Route::get('notifications', [Modules\Connector\Http\Controllers\Api\CommonResourceController::class, 'getNotifications']);
 
     Route::get('active-subscription', [Modules\Connector\Http\Controllers\Api\SuperadminController::class, 'getActiveSubscription']);

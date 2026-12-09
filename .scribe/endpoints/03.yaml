@@ -94,7 +94,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 4aeZ6f51V6gc8kvPdbEh3Da'
+      - 'Bearer 3fvdg46aakb81cED6VPe5hZ'
     controller: null
     method: null
     route: null
@@ -121,7 +121,7 @@ endpoints:
         name: id
         description: 'The ID of the unit.'
         required: true
-        example: eum
+        example: aut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -138,7 +138,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: eum
+      id: aut
       unit: '1'
     queryParameters: []
     cleanQueryParameters: []
@@ -174,7 +174,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer P4ak51fDg6cEZeha863vdVb'
+      - 'Bearer bc6aeVhaZ1d3Dv5gE4kf86P'
     controller: null
     method: null
     route: null

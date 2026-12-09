@@ -1894,7 +1894,7 @@ class ProductUtil extends Util
         if ($for == 'view_product') {
             return $products->get();
         } elseif ($for == 'api') {
-            return $products->paginate();
+            return $products->paginate($filters['per_page'] ?? 15);
         } else {
             return $products;
         }

@@ -39,6 +39,7 @@ class UserController extends ApiController
                 {
                     "id": 1,
                     "user_type": "user",
+                    "role_name": "Admin",
                     "surname": "Mr",
                     "first_name": "Admin",
                     "last_name": null,
@@ -226,7 +227,11 @@ class UserController extends ApiController
         $user->role_names = $user->getRoleNames()->map(function ($roleName) {
             return explode('#', $roleName, 2)[0];
         })->values();
-        $user->all_permissions = $user->getAllPermissions()->pluck('name')->values();
+        $user->role_name = $user->role_name;
+
+        if (! $user->is_admin) {
+            $user->all_permissions = $user->getAllPermissions()->pluck('name');
+        }
         unset($user->permissions);
         unset($user->roles);
 

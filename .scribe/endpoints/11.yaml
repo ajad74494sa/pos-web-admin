@@ -35,7 +35,7 @@ endpoints:
         name: contact_id
         description: 'id of the customer'
         required: false
-        example: qui
+        example: totam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -85,7 +85,7 @@ endpoints:
         name: user_id
         description: 'id of the user who created the sale'
         required: false
-        example: eum
+        example: quis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -95,7 +95,7 @@ endpoints:
         name: service_staff_id
         description: 'id of the service staff assigned with the sale'
         required: false
-        example: sed
+        example: sit
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -115,7 +115,7 @@ endpoints:
         name: source
         description: 'Source of the sale'
         required: false
-        example: nobis
+        example: voluptas
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -125,7 +125,7 @@ endpoints:
         name: only_subscriptions
         description: 'Filter only subcription invoices (1, 0)'
         required: false
-        example: ut
+        example: esse
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -135,7 +135,7 @@ endpoints:
         name: send_purchase_details
         description: 'Get purchase details of each sell line (1, 0)'
         required: false
-        example: architecto
+        example: culpa
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -163,17 +163,17 @@ endpoints:
         custom: []
     cleanQueryParameters:
       location_id: '1'
-      contact_id: qui
+      contact_id: totam
       status: final
       payment_status: 'due,partial'
       start_date: '2018-06-25'
       end_date: '2018-06-25'
-      user_id: eum
-      service_staff_id: sed
+      user_id: quis
+      service_staff_id: sit
       shipping_status: ordered
-      source: nobis
-      only_subscriptions: ut
-      send_purchase_details: architecto
+      source: voluptas
+      only_subscriptions: esse
+      send_purchase_details: culpa
       order_by_date: desc
       per_page: 10
     bodyParameters: []
@@ -368,7 +368,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer a3vP6edhZ8E1D5b6fcgkVa4'
+      - 'Bearer gDd6hZ8e6VfaE5c1ak4bP3v'
     controller: null
     method: null
     route: null
@@ -409,7 +409,7 @@ endpoints:
         name: 'sells.*.contact_id'
         description: 'id of the customer'
         required: true
-        example: 15
+        example: 19
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -429,7 +429,7 @@ endpoints:
         name: 'sells.*.invoice_no'
         description: 'Invoice number'
         required: false
-        example: ab
+        example: fugit
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -509,7 +509,7 @@ endpoints:
         name: 'sells.*.sale_note'
         description: ''
         required: false
-        example: autem
+        example: rerum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -519,7 +519,7 @@ endpoints:
         name: 'sells.*.staff_note'
         description: ''
         required: false
-        example: at
+        example: ex
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -529,7 +529,7 @@ endpoints:
         name: 'sells.*.commission_agent'
         description: 'commission agent id'
         required: false
-        example: 15
+        example: 2
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -549,7 +549,7 @@ endpoints:
         name: 'sells.*.shipping_address'
         description: 'shipping address'
         required: false
-        example: minus
+        example: tempora
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -609,7 +609,7 @@ endpoints:
         name: 'sells.*.selling_price_group_id'
         description: 'id of the selling price group'
         required: false
-        example: 15
+        example: 8
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -659,7 +659,7 @@ endpoints:
         name: 'sells.*.recur_interval'
         description: 'value of the interval invoice will be regenerated'
         required: false
-        example: 16
+        example: 15
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -689,7 +689,7 @@ endpoints:
         name: 'sells.*.subscription_no'
         description: 'subscription number'
         required: false
-        example: sint
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -699,7 +699,7 @@ endpoints:
         name: 'sells.*.recur_repetitions'
         description: 'total number of invoices to be generated'
         required: false
-        example: 12
+        example: 17
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -709,7 +709,7 @@ endpoints:
         name: 'sells.*.rp_redeemed'
         description: 'reward points redeemed'
         required: false
-        example: 11
+        example: 17
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -729,7 +729,7 @@ endpoints:
         name: 'sells.*.types_of_service_id'
         description: 'types of service id'
         required: false
-        example: 8
+        example: 18
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -739,7 +739,7 @@ endpoints:
         name: 'sells.*.service_custom_field_1'
         description: 'types of service custom field 1'
         required: false
-        example: et
+        example: porro
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -749,7 +749,7 @@ endpoints:
         name: 'sells.*.service_custom_field_2'
         description: 'types of service custom field 2'
         required: false
-        example: autem
+        example: sed
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -759,7 +759,7 @@ endpoints:
         name: 'sells.*.service_custom_field_3'
         description: 'types of service custom field 3'
         required: false
-        example: mollitia
+        example: in
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -769,7 +769,7 @@ endpoints:
         name: 'sells.*.service_custom_field_4'
         description: 'types of service custom field 4'
         required: false
-        example: veniam
+        example: dicta
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -779,7 +779,7 @@ endpoints:
         name: 'sells.*.service_custom_field_5'
         description: 'types of service custom field 5'
         required: false
-        example: accusantium
+        example: dolores
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -789,7 +789,7 @@ endpoints:
         name: 'sells.*.service_custom_field_6'
         description: 'types of service custom field 6'
         required: false
-        example: corporis
+        example: ea
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -799,7 +799,7 @@ endpoints:
         name: 'sells.*.round_off_amount'
         description: 'round off amount on total payable'
         required: false
-        example: 686.68697556
+        example: 0.123529
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -809,7 +809,7 @@ endpoints:
         name: 'sells.*.table_id'
         description: 'id of the table'
         required: false
-        example: 13
+        example: 10
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -819,7 +819,7 @@ endpoints:
         name: 'sells.*.service_staff_id'
         description: 'id of the service staff assigned to the sale'
         required: false
-        example: 3
+        example: 2
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -840,7 +840,7 @@ endpoints:
         description: 'array of the products for the sale'
         required: true
         example:
-          - minima
+          - expedita
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -851,7 +851,7 @@ endpoints:
         description: 'payment lines for the sale'
         required: false
         example:
-          - et
+          - amet
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -931,7 +931,7 @@ endpoints:
         name: 'sells.*.products.*.sub_unit_id'
         description: 'sub unit id'
         required: false
-        example: 19
+        example: 11
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -941,7 +941,7 @@ endpoints:
         name: 'sells.*.products.*.res_service_staff_id'
         description: 'service staff id'
         required: false
-        example: 20
+        example: 10
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -951,7 +951,7 @@ endpoints:
         name: 'sells.*.products.*.note'
         description: 'note for the product'
         required: false
-        example: vitae
+        example: possimus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -981,7 +981,7 @@ endpoints:
         name: 'sells.*.payments.*.account_id'
         description: 'account id'
         required: false
-        example: 8
+        example: 10
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -991,7 +991,7 @@ endpoints:
         name: 'sells.*.payments.*.card_number'
         description: ''
         required: false
-        example: ut
+        example: in
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1001,7 +1001,7 @@ endpoints:
         name: 'sells.*.payments.*.card_holder_name'
         description: ''
         required: false
-        example: iusto
+        example: perspiciatis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1011,7 +1011,7 @@ endpoints:
         name: 'sells.*.payments.*.card_transaction_number'
         description: ''
         required: false
-        example: dicta
+        example: repudiandae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1021,7 +1021,7 @@ endpoints:
         name: 'sells.*.payments.*.card_type'
         description: ''
         required: false
-        example: voluptatem
+        example: asperiores
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1031,7 +1031,7 @@ endpoints:
         name: 'sells.*.payments.*.card_month'
         description: ''
         required: false
-        example: voluptatem
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1041,7 +1041,7 @@ endpoints:
         name: 'sells.*.payments.*.card_year'
         description: ''
         required: false
-        example: maxime
+        example: magni
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1051,7 +1051,7 @@ endpoints:
         name: 'sells.*.payments.*.card_security'
         description: ''
         required: false
-        example: odit
+        example: fugit
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1061,7 +1061,7 @@ endpoints:
         name: 'sells.*.payments.*.transaction_no_1'
         description: ''
         required: false
-        example: harum
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1071,7 +1071,7 @@ endpoints:
         name: 'sells.*.payments.*.transaction_no_2'
         description: ''
         required: false
-        example: possimus
+        example: voluptatibus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1081,7 +1081,7 @@ endpoints:
         name: 'sells.*.payments.*.transaction_no_3'
         description: ''
         required: false
-        example: id
+        example: molestiae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1091,7 +1091,7 @@ endpoints:
         name: 'sells.*.payments.*.bank_account_number'
         description: ''
         required: false
-        example: error
+        example: dicta
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1101,7 +1101,7 @@ endpoints:
         name: 'sells.*.payments.*.note'
         description: 'payment note'
         required: false
-        example: ea
+        example: ducimus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1111,7 +1111,7 @@ endpoints:
         name: 'sells.*.payments.*.cheque_number'
         description: ''
         required: false
-        example: nulla
+        example: harum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1295,7 +1295,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 84EhbPacD6advfZ5V6g13ke'
+      - 'Bearer aVvgedac35PED1bk8Z6f4h6'
     controller: null
     method: null
     route: null
@@ -1322,14 +1322,14 @@ endpoints:
         name: id
         description: 'The ID of the sell.'
         required: true
-        example: sunt
+        example: nobis
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: sunt
+      id: nobis
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -1348,7 +1348,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ehvd34bPaVfcg8E16Z6akD5'
+      - 'Bearer aaZVE165v4kdPeDgf8h3c6b'
     controller: null
     method: null
     route: null
@@ -1376,7 +1376,7 @@ endpoints:
         name: id
         description: 'The ID of the sell.'
         required: true
-        example: est
+        example: quaerat
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1393,7 +1393,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: est
+      id: quaerat
       sell: '6'
     queryParameters: []
     cleanQueryParameters: []
@@ -1402,7 +1402,7 @@ endpoints:
         name: contact_id
         description: 'id of the customer'
         required: false
-        example: 9
+        example: 14
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1452,7 +1452,7 @@ endpoints:
         name: tax_rate_id
         description: 'id of the tax rate applicable to the sale'
         required: false
-        example: 7
+        example: 2
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1482,7 +1482,7 @@ endpoints:
         name: sale_note
         description: ''
         required: false
-        example: quis
+        example: ut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1492,7 +1492,7 @@ endpoints:
         name: source
         description: 'Source of the invoice'
         required: false
-        example: iste
+        example: fugiat
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1502,7 +1502,7 @@ endpoints:
         name: staff_note
         description: ''
         required: false
-        example: sapiente
+        example: iste
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1522,7 +1522,7 @@ endpoints:
         name: commission_agent
         description: 'commission agent id'
         required: false
-        example: 19
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1542,7 +1542,7 @@ endpoints:
         name: shipping_address
         description: 'shipping address'
         required: false
-        example: ad
+        example: quia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1602,7 +1602,7 @@ endpoints:
         name: selling_price_group_id
         description: 'id of the selling price group'
         required: false
-        example: 13
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1612,7 +1612,7 @@ endpoints:
         name: pay_term_number
         description: 'pay term value'
         required: false
-        example: 18
+        example: 13
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1642,7 +1642,7 @@ endpoints:
         name: recur_interval
         description: 'value of the interval invoice will be regenerated'
         required: false
-        example: 4
+        example: 3
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1672,7 +1672,7 @@ endpoints:
         name: subscription_no
         description: 'subscription number'
         required: false
-        example: nihil
+        example: esse
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1682,7 +1682,7 @@ endpoints:
         name: recur_repetitions
         description: 'total number of invoices to be generated'
         required: false
-        example: 2
+        example: 17
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1692,7 +1692,7 @@ endpoints:
         name: rp_redeemed
         description: 'reward points redeemed'
         required: false
-        example: 15
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1712,7 +1712,7 @@ endpoints:
         name: types_of_service_id
         description: 'types of service id'
         required: false
-        example: 15
+        example: 6
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1722,7 +1722,7 @@ endpoints:
         name: service_custom_field_1
         description: 'types of service custom field 1'
         required: false
-        example: et
+        example: sit
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1732,7 +1732,7 @@ endpoints:
         name: service_custom_field_2
         description: 'types of service custom field 2'
         required: false
-        example: officiis
+        example: quia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1742,7 +1742,7 @@ endpoints:
         name: service_custom_field_3
         description: 'types of service custom field 3'
         required: false
-        example: nostrum
+        example: eius
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1752,7 +1752,7 @@ endpoints:
         name: service_custom_field_4
         description: 'types of service custom field 4'
         required: false
-        example: quia
+        example: omnis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1762,7 +1762,7 @@ endpoints:
         name: service_custom_field_5
         description: 'types of service custom field 5'
         required: false
-        example: id
+        example: explicabo
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1772,7 +1772,7 @@ endpoints:
         name: service_custom_field_6
         description: 'types of service custom field 6'
         required: false
-        example: quis
+        example: ipsam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1782,7 +1782,7 @@ endpoints:
         name: round_off_amount
         description: 'round off amount on total payable'
         required: false
-        example: 28.37922
+        example: 3.5
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -1792,7 +1792,7 @@ endpoints:
         name: table_id
         description: 'id of the table'
         required: false
-        example: 1
+        example: 3
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1802,7 +1802,7 @@ endpoints:
         name: service_staff_id
         description: 'id of the service staff assigned to the sale'
         required: false
-        example: 6
+        example: 9
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1822,7 +1822,7 @@ endpoints:
         name: change_return_id
         description: 'id of the change return payment if exists'
         required: false
-        example: 14
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1833,7 +1833,7 @@ endpoints:
         description: 'array of the products for the sale'
         required: true
         example:
-          - ducimus
+          - molestiae
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -1844,7 +1844,7 @@ endpoints:
         description: 'payment lines for the sale'
         required: false
         example:
-          - qui
+          - est
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -1854,7 +1854,7 @@ endpoints:
         name: 'products.*.sell_line_id'
         description: 'sell line id for existing item only'
         required: false
-        example: 14
+        example: 10
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1904,7 +1904,7 @@ endpoints:
         name: 'products.*.tax_rate_id'
         description: 'tax rate id applicable on the product'
         required: false
-        example: 13
+        example: 17
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1934,7 +1934,7 @@ endpoints:
         name: 'products.*.sub_unit_id'
         description: 'sub unit id'
         required: false
-        example: 11
+        example: 10
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1944,7 +1944,7 @@ endpoints:
         name: 'products.*.res_service_staff_id'
         description: 'service staff id'
         required: false
-        example: 3
+        example: 7
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1954,7 +1954,7 @@ endpoints:
         name: 'products.*.note'
         description: 'note for the product'
         required: false
-        example: ut
+        example: eum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1964,7 +1964,7 @@ endpoints:
         name: 'payments.*.payment_id'
         description: 'payment id for existing payment line'
         required: false
-        example: 17
+        example: 2
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1994,7 +1994,7 @@ endpoints:
         name: 'payments.*.account_id'
         description: 'account id'
         required: false
-        example: 9
+        example: 6
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -2004,7 +2004,7 @@ endpoints:
         name: 'payments.*.card_number'
         description: ''
         required: false
-        example: ipsa
+        example: quia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2014,7 +2014,7 @@ endpoints:
         name: 'payments.*.card_holder_name'
         description: ''
         required: false
-        example: itaque
+        example: reprehenderit
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2024,7 +2024,7 @@ endpoints:
         name: 'payments.*.card_transaction_number'
         description: ''
         required: false
-        example: nisi
+        example: qui
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2034,7 +2034,7 @@ endpoints:
         name: 'payments.*.card_type'
         description: ''
         required: false
-        example: necessitatibus
+        example: illo
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2044,7 +2044,7 @@ endpoints:
         name: 'payments.*.card_month'
         description: ''
         required: false
-        example: sed
+        example: qui
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2054,7 +2054,7 @@ endpoints:
         name: 'payments.*.card_year'
         description: ''
         required: false
-        example: ut
+        example: voluptates
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2064,7 +2064,7 @@ endpoints:
         name: 'payments.*.card_security'
         description: ''
         required: false
-        example: minima
+        example: est
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2074,7 +2074,7 @@ endpoints:
         name: 'payments.*.transaction_no_1'
         description: ''
         required: false
-        example: repellendus
+        example: aut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2084,7 +2084,7 @@ endpoints:
         name: 'payments.*.transaction_no_2'
         description: ''
         required: false
-        example: quia
+        example: nulla
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2094,7 +2094,7 @@ endpoints:
         name: 'payments.*.transaction_no_3'
         description: ''
         required: false
-        example: molestiae
+        example: ullam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2104,7 +2104,7 @@ endpoints:
         name: 'payments.*.note'
         description: 'payment note'
         required: false
-        example: eos
+        example: incidunt
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2114,7 +2114,7 @@ endpoints:
         name: 'payments.*.cheque_number'
         description: ''
         required: false
-        example: saepe
+        example: est
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2124,60 +2124,60 @@ endpoints:
         name: 'payments.*.bank_account_number'
         description: ''
         required: false
-        example: voluptatem
+        example: omnis
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanBodyParameters:
-      contact_id: 9
+      contact_id: 14
       transaction_date: '2020-5-7 15:20:22'
       status: final
       sub_status: null
       is_quotation: true
-      tax_rate_id: 7
+      tax_rate_id: 2
       discount_amount: 10.0
       discount_type: fixed
-      sale_note: quis
-      source: iste
-      staff_note: sapiente
+      sale_note: ut
+      source: fugiat
+      staff_note: iste
       is_suspend: false
-      commission_agent: 19
+      commission_agent: 1
       shipping_details: 'Express Delivery'
-      shipping_address: ad
+      shipping_address: quia
       shipping_status: ordered
       delivered_to: 'Mr Robin'
       shipping_charges: 10.0
       packing_charge: 10.0
       exchange_rate: 1.0
-      selling_price_group_id: 13
-      pay_term_number: 18
+      selling_price_group_id: 16
+      pay_term_number: 13
       pay_term_type: months
       is_recurring: 0
-      recur_interval: 4
+      recur_interval: 3
       recur_interval_type: days
       subscription_repeat_on: 7
-      subscription_no: nihil
-      recur_repetitions: 2
-      rp_redeemed: 15
+      subscription_no: esse
+      recur_repetitions: 17
+      rp_redeemed: 1
       rp_redeemed_amount: 13.5
-      types_of_service_id: 15
-      service_custom_field_1: et
-      service_custom_field_2: officiis
-      service_custom_field_3: nostrum
-      service_custom_field_4: quia
-      service_custom_field_5: id
-      service_custom_field_6: quis
-      round_off_amount: 28.37922
-      table_id: 1
-      service_staff_id: 6
+      types_of_service_id: 6
+      service_custom_field_1: sit
+      service_custom_field_2: quia
+      service_custom_field_3: eius
+      service_custom_field_4: omnis
+      service_custom_field_5: explicabo
+      service_custom_field_6: ipsam
+      round_off_amount: 3.5
+      table_id: 3
+      service_staff_id: 9
       change_return: 0.0
-      change_return_id: 14
+      change_return_id: 4
       products:
-        - ducimus
+        - molestiae
       payments:
-        - qui
+        - est
     fileParameters: []
     responses:
       -
@@ -2324,7 +2324,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer k8eac5b3h6Zg1EP64fDvdaV'
+      - 'Bearer k5bVZdc3Efg4Pvaa1668Dhe'
     controller: null
     method: null
     route: null
@@ -2351,7 +2351,7 @@ endpoints:
         name: id
         description: 'The ID of the sell.'
         required: true
-        example: non
+        example: quia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2361,15 +2361,15 @@ endpoints:
         name: sell
         description: 'id of the sell to be deleted'
         required: true
-        example: dolor
+        example: voluptate
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: non
-      sell: dolor
+      id: quia
+      sell: voluptate
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -2380,7 +2380,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer agc5VPevbDhZf6d168a4E3k'
+      - 'Bearer Zhcba38dVgDePE1fka46v56'
     controller: null
     method: null
     route: null
@@ -2411,7 +2411,7 @@ endpoints:
         name: transaction_id
         description: 'Id of the sell'
         required: true
-        example: 7
+        example: 3
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -2431,7 +2431,7 @@ endpoints:
         name: invoice_no
         description: 'Invoice number of the return'
         required: false
-        example: eveniet
+        example: dignissimos
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2462,7 +2462,7 @@ endpoints:
         description: 'array of the products for the sale'
         required: true
         example:
-          - repellendus
+          - nostrum
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -2472,7 +2472,7 @@ endpoints:
         name: 'products.*.sell_line_id'
         description: 'sell line id'
         required: true
-        example: 17
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -2499,13 +2499,13 @@ endpoints:
         nullable: false
         custom: []
     cleanBodyParameters:
-      transaction_id: 7
+      transaction_id: 3
       transaction_date: '2020-5-7 15:20:22'
-      invoice_no: eveniet
+      invoice_no: dignissimos
       discount_amount: 10.0
       discount_type: fixed
       products:
-        - repellendus
+        - nostrum
     fileParameters: []
     responses:
       -
@@ -2618,7 +2618,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer VD14P8gkvdaehcE3665abfZ'
+      - 'Bearer 8daPD4bcE5eZfkvh616V3ga'
     controller: null
     method: null
     route: null
@@ -2645,14 +2645,14 @@ endpoints:
         name: sell_id
         description: 'Id of the sell for which return is added'
         required: false
-        example: asperiores
+        example: officia
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanUrlParameters:
-      sell_id: asperiores
+      sell_id: officia
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -2946,7 +2946,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer VP4Ddvgeaa663hfbZckE518'
+      - 'Bearer Zk68vDb5h64a1fdgaVce3PE'
     controller: null
     method: null
     route: null
@@ -2977,7 +2977,7 @@ endpoints:
         name: id
         description: 'id of the sale'
         required: true
-        example: 9
+        example: 20
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -2997,23 +2997,23 @@ endpoints:
         name: delivered_to
         description: 'Name of the consignee'
         required: false
-        example: aut
+        example: omnis
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanBodyParameters:
-      id: 9
+      id: 20
       shipping_status: ordered
-      delivered_to: aut
+      delivered_to: omnis
     fileParameters: []
     responses: []
     responseFields: []
     auth:
       - headers
       - Authorization
-      - 'Bearer 8dgvDEVcekP5bf1Z6a36a4h'
+      - 'Bearer 16akc5h3VD8EPZaedg64bvf'
     controller: null
     method: null
     route: null
