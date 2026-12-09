@@ -519,7 +519,7 @@ product before editing. Product type cannot be changed through this API.</a>
                 </li>
                                     <ul id="tocify-subheader-user-management" class="tocify-subheader">
                                                     <li class="tocify-item level-2" data-unique="user-management-GETconnector-api-user-loggedin">
-                                <a href="#user-management-GETconnector-api-user-loggedin">Get the loggedin user details.</a>
+                                <a href="#user-management-GETconnector-api-user-loggedin">Get the signed-in user and permissions.</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="user-management-POSTconnector-api-user-registration">
                                 <a href="#user-management-POSTconnector-api-user-registration">Register User</a>
@@ -547,7 +547,7 @@ product before editing. Product type cannot be changed through this API.</a>
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 28, 2026</li>
+        <li>Last updated: November 19, 2026</li>
     </ul>
 </div>
 
@@ -566,7 +566,7 @@ You can switch the language used with the tabs at the top right (or from the nav
         <h1 id="authenticating-requests">Authenticating requests</h1>
 <p>To authenticate requests, include an <strong><code>Authorization</code></strong> header with the value <strong><code>"Bearer {access_token}"</code></strong>.</p>
 <p>All authenticated endpoints are marked with a <code>requires authentication</code> badge in the documentation below.</p>
-<p><strong>Getting access_token</strong></p><ol><li><strong>Get client_id &amp; client_secret: </strong>Login to your account. Go to Connector &gt; Clients, click on Create Client button.</li><li><strong>Requesting Tokens: </strong>Send request with client_id, client_secret, username &amp; password as given in <a href="https://laravel.com/docs/9.x/passport#requesting-password-grant-tokens" target="_blank">laravel documentation</a>. In response, you get access_token</li></ol>
+<p>To obtain an API access token, create a password-grant client under <strong>Connector &gt; Clients</strong>, then POST an <code>application/x-www-form-urlencoded</code> body to <code>/oauth/token</code> with <code>grant_type=password</code>, <code>client_id</code>, <code>client_secret</code>, <code>username</code>, and <code>password</code>. Use the account username (not email). After login, call <code>GET /connector/api/user/loggedin</code> to retrieve the user's roles, permissions, and limits. Use the returned <code>access_token</code> as a bearer token. The server still enforces permissions on each API request.</p>
 
         <h1 id="attendance-management">Attendance management</h1>
 
@@ -23052,7 +23052,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                 </form>
 
-<h1 id="sales-management">Sales management</h1>
+                <h1 id="sales-management">Sales management</h1>
 
     
 
@@ -29444,11 +29444,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
     
 
-                                <h2 id="user-management-GETconnector-api-user-loggedin">Get the loggedin user details.</h2>
+                                <h2 id="user-management-GETconnector-api-user-loggedin">Get the signed-in user and permissions.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
+
+<p>The response includes <code>role_names</code>, effective <code>all_permissions</code>, <code>is_admin</code>, and existing user limits such as <code>max_sales_discount_percent</code>. Use permission names to control the client UI; the server remains authoritative for access checks.</p>
 
 
 
@@ -29548,7 +29550,15 @@ print_r(json_decode((string) $body));</code></pre></div>
         &quot;id_proof_number&quot;: null,
         &quot;deleted_at&quot;: null,
         &quot;created_at&quot;: &quot;2018-01-04 02:15:19&quot;,
-        &quot;updated_at&quot;: &quot;2018-01-04 02:15:19&quot;
+        &quot;updated_at&quot;: &quot;2018-01-04 02:15:19&quot;,
+        &quot;is_admin&quot;: false,
+        &quot;role_names&quot;: [
+            &quot;Cashier&quot;
+        ],
+        &quot;all_permissions&quot;: [
+            &quot;purchase.create&quot;,
+            &quot;product.create&quot;
+        ]
     }
 }</code>
  </pre>

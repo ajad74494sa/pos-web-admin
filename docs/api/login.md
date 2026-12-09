@@ -60,6 +60,46 @@ Authorization: Bearer ACCESS_TOKEN
 Accept: application/json
 ```
 
+## Get the signed-in user's roles and permissions
+
+After login, request the authenticated user's profile with the same access
+token:
+
+```text
+GET /connector/api/user/loggedin
+```
+
+```bash
+curl --request GET 'https://YOUR_POS_HOST/connector/api/user/loggedin' \
+  --header 'Authorization: Bearer ACCESS_TOKEN' \
+  --header 'Accept: application/json'
+```
+
+The response includes the assigned role names, effective permission names, and
+user-specific limits:
+
+```json
+{
+  "data": {
+    "id": 1,
+    "is_admin": false,
+    "role_names": ["Cashier"],
+    "all_permissions": ["purchase.create", "product.create"],
+    "max_sales_discount_percent": "10.00"
+  }
+}
+```
+
+`all_permissions` contains permission names granted through roles or assigned
+directly to the user. For example, clients can use entries such as
+`purchase.create` or `product.create` to decide which actions to show. The
+server still enforces permissions on each API request; a client-side check is
+not authorization. `is_admin` identifies a business administrator, whose
+server-side access rules may be broader than the listed permission records.
+`max_sales_discount_percent` is a user-specific discount cap when configured.
+Other numeric limits must be implemented as explicit business rules; they are
+not implied by the permission names.
+
 ## Errors
 
 OAuth errors are returned as JSON and can include `invalid_client` for

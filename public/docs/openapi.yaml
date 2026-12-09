@@ -24739,6 +24739,12 @@ paths:
                     deleted_at: null
                     created_at: '2018-01-04 02:15:19'
                     updated_at: '2018-01-04 02:15:19'
+                    is_admin: false
+                    role_names:
+                      - Cashier
+                    all_permissions:
+                      - purchase.create
+                      - product.create
                 properties:
                   data:
                     type: object
@@ -24869,6 +24875,22 @@ paths:
                       updated_at:
                         type: string
                         example: '2018-01-04 02:15:19'
+                      is_admin:
+                        type: boolean
+                        example: false
+                      role_names:
+                        type: array
+                        items:
+                          type: string
+                        example:
+                          - Cashier
+                      all_permissions:
+                        type: array
+                        items:
+                          type: string
+                        example:
+                          - purchase.create
+                          - product.create
       tags:
         - 'User management'
   /connector/api/user-registration:

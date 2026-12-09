@@ -1,4 +1,4 @@
-# Report APIs
+# Report management APIs
 
 The Connector report endpoints expose the sales, sales-payment, product-sales,
 and popular-products reports available in the POS web app. Each endpoint
@@ -113,7 +113,10 @@ paginated JSON shape. Pagination fields are at the top level; there is no
 
 Each `data` item represents a finalized invoice. `customer` contains `id`,
 `name`, `supplier_business_name`, and `contact_id`. `payment_methods` is an
-array of payment method keys.
+array of payment method keys. If the caller has neither `sell.view` nor
+`direct_sell.view`, returned sales are limited to sales they created or are
+assigned to as a commission agent, according to their own-sales and
+commission-sales permissions.
 
 ```json
 {

@@ -167,7 +167,7 @@ class UserController extends ApiController
     }
 
     /**
-     * Get the loggedin user details.
+     * Get the logged-in user details and effective role permissions.
      *
      * @response {
             "data":{
@@ -212,7 +212,10 @@ class UserController extends ApiController
                 "id_proof_number": null,
                 "deleted_at": null,
                 "created_at": "2018-01-04 02:15:19",
-                "updated_at": "2018-01-04 02:15:19"
+                "updated_at": "2018-01-04 02:15:19",
+                "is_admin": false,
+                "role_names": ["Cashier"],
+                "all_permissions": ["purchase.create", "product.create"]
             }
         }
      */
@@ -220,10 +223,10 @@ class UserController extends ApiController
     {
         $user = Auth::user();
         $user->is_admin = $this->commonUtil->is_admin($user);
-
-        if (! $user->is_admin) {
-            $user->all_permissions = $user->getAllPermissions()->pluck('name');
-        }
+        $user->role_names = $user->getRoleNames()->map(function ($roleName) {
+            return explode('#', $roleName, 2)[0];
+        })->values();
+        $user->all_permissions = $user->getAllPermissions()->pluck('name')->values();
         unset($user->permissions);
         unset($user->roles);
 
