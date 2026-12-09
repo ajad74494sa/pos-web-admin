@@ -90,7 +90,7 @@
 			<!-- /.box-body -->
 
 			<div class="box-footer bg-gray disabled text-center">
-				@if($package->enable_custom_link == 1 && !empty($package->custom_link) && !empty($package->custom_link_text))
+				@if($package->enable_custom_link == 1)
 					<a href="{{$package->custom_link}}" class="btn btn-block btn-success">{{$package->custom_link_text}}</a>
 				@else
 					@if(isset($action_type) && $action_type == 'register')

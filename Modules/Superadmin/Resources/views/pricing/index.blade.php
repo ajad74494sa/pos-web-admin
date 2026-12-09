@@ -13,13 +13,7 @@
             </div>
 
             <div class="box-body">
-                @if ($packages->isEmpty())
-                    <div class="alert alert-info text-center" role="status">
-                        @lang('superadmin::lang.no_public_packages')
-                    </div>
-                @else
-                    @include('superadmin::subscription.partials.packages', ['action_type' => 'register'])
-                @endif
+                @include('superadmin::subscription.partials.packages', ['action_type' => 'register'])
             </div>
         </div>
     </div>

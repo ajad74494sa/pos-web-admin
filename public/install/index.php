@@ -17,7 +17,7 @@ if (empty($_POST)) {
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="icon" type="image/png" href="../uploads/cms/logo.png">
+    <link rel="icon" href="../../favicon.ico">
 
     <title>Doing some pre-installation checkup...</title>
 

@@ -1,6 +1,6 @@
 # Introduction
 
-KR Soft Pos API Documentation
+UltimatePOS API Documentation
 
 <aside>
     <strong>Base URL</strong>: <code>https://pos.kheyalcafe.com</code>

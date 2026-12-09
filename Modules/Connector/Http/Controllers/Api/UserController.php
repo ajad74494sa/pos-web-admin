@@ -39,7 +39,6 @@ class UserController extends ApiController
                 {
                     "id": 1,
                     "user_type": "user",
-                    "role_name": "Admin",
                     "surname": "Mr",
                     "first_name": "Admin",
                     "last_name": null,
@@ -221,7 +220,6 @@ class UserController extends ApiController
     {
         $user = Auth::user();
         $user->is_admin = $this->commonUtil->is_admin($user);
-        $user->role_name = $user->role_name;
 
         if (! $user->is_admin) {
             $user->all_permissions = $user->getAllPermissions()->pluck('name');

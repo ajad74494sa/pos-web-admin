@@ -36,7 +36,6 @@ return [
     'all_packages' => 'All Packages',
     'packages' => 'Packages',
     'subscription_packages' => 'Packages',
-    'no_public_packages' => 'No pricing packages are currently available. Please contact us for pricing information.',
     'active_subscription' => 'Active Subscription',
     'no_active_subscription' => 'No active subscription found',
     'subscribe' => 'Subscribe',

@@ -62,7 +62,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer gE6PhaZa6v84DcebVk1f35d'
+      - 'Bearer faegcDvEbd63P6Z5a8k1h4V'
     controller: null
     method: null
     route: null
@@ -89,7 +89,7 @@ endpoints:
         name: id
         description: 'The ID of the table.'
         required: true
-        example: ut
+        example: quod
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -106,7 +106,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: ut
+      id: quod
       table: '5'
     queryParameters: []
     cleanQueryParameters: []
@@ -139,7 +139,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 4DZ5PhfbgcV361kd8vEa6ae'
+      - 'Bearer 3PehgV41aEZDk8bcdaf665v'
     controller: null
     method: null
     route: null

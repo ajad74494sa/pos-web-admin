@@ -450,7 +450,6 @@ class CommonResourceController extends ApiController
     /**
      * Get profit and loss report
      *
-     * @group Report management
      * @queryParam location_id optional id of the location Example: 1
      * @queryParam start_date optional format:Y-m-d Example: 2018-06-25
      * @queryParam end_date optional format:Y-m-d Example: 2018-06-25
@@ -495,37 +494,16 @@ class CommonResourceController extends ApiController
      */
     public function getProfitLoss()
     {
-        $user = Auth::guard('api')->user();
-        if (! $user->can('profit_loss_report.view')) {
-            return $this->respondUnauthorized();
-        }
-
+        $user = Auth::user();
         $business_id = $user->business_id;
         $fy = $this->businessUtil->getCurrentFinancialYear($business_id);
 
-        $filters = request()->validate([
-            'location_id' => 'nullable|integer|min:1',
-            'start_date' => 'nullable|date_format:Y-m-d',
-            'end_date' => 'nullable|date_format:Y-m-d',
-            'user_id' => 'nullable|integer|min:1',
-        ]);
-        if (! empty($filters['start_date']) && ! empty($filters['end_date'])
-            && $filters['end_date'] < $filters['start_date']) {
-            return response()->json([
-                'message' => 'The given data was invalid.',
-                'errors' => ['end_date' => ['The end date must be on or after the start date.']],
-            ], 422);
-        }
+        $location_id = ! empty(request()->input('location_id')) ? request()->input('location_id') : null;
+        $start_date = ! empty(request()->input('start_date')) ? request()->input('start_date') : $fy['start'];
+        $end_date = ! empty(request()->input('end_date')) ? request()->input('end_date') : $fy['end'];
 
-        $location_id = $filters['location_id'] ?? null;
-        $permitted_locations = $user->permitted_locations($business_id);
-        if ($location_id && $permitted_locations !== 'all'
-            && (! is_array($permitted_locations) || ! in_array((int) $location_id, array_map('intval', $permitted_locations), true))) {
-            return $this->respondUnauthorized('Unauthorized location.');
-        }
-        $start_date = $filters['start_date'] ?? $fy['start'];
-        $end_date = $filters['end_date'] ?? $fy['end'];
-        $user_id = $filters['user_id'] ?? null;
+        $user_id = request()->input('user_id') ?? null;
+        $permitted_locations = auth()->user()->permitted_locations();
 
         $data = $this->transactionUtil->getProfitLossDetails($business_id, $location_id, $start_date, $end_date, $user_id, $permitted_locations);
 
@@ -537,7 +515,6 @@ class CommonResourceController extends ApiController
     /**
      * Get product current stock
      *
-     * @group Report management
      * @response {
         "data": [
             {
@@ -617,33 +594,14 @@ class CommonResourceController extends ApiController
      */
     public function getProductStock()
     {
-        $user = Auth::guard('api')->user();
-        if (! $user->can('stock_report.view')) {
-            return $this->respondUnauthorized();
-        }
-
+        $user = Auth::user();
         $business_id = $user->business_id;
 
-        $filters = request()->validate([
-            'location_id' => 'nullable|integer|min:1',
-            'category_id' => 'nullable|integer|min:1',
-            'sub_category_id' => 'nullable|integer|min:1',
-            'brand_id' => 'nullable|integer|min:1',
-            'unit_id' => 'nullable|integer|min:1',
-            'tax_id' => 'nullable|integer|min:1',
-            'type' => 'nullable|in:single,variable,combo',
-            'only_mfg_products' => 'nullable|in:0,1',
-            'active_state' => 'nullable|in:active,inactive',
-            'not_for_selling' => 'nullable|in:0,1,true,false',
-            'repair_model_id' => 'nullable|integer|min:1',
-            'product_id' => 'nullable|integer|min:1',
-            'per_page' => 'nullable|integer|min:1|max:100',
-        ]);
-        $permitted_locations = $user->permitted_locations($business_id);
-        if (! empty($filters['location_id']) && $permitted_locations !== 'all'
-            && (! is_array($permitted_locations) || ! in_array((int) $filters['location_id'], array_map('intval', $permitted_locations), true))) {
-            return $this->respondUnauthorized('Unauthorized location.');
-        }
+        $filters = request()->only(['location_id', 'category_id', 'sub_category_id',
+            'brand_id', 'unit_id', 'tax_id', 'type',
+            'only_mfg_products', 'active_state',
+            'not_for_selling', 'repair_model_id',
+            'product_id', 'active_state', ]);
 
         $products = $this->productUtil->getProductStockDetails($business_id, $filters, 'api');
 
