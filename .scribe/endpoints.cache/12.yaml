@@ -106,7 +106,7 @@ endpoints:
         name: location_id
         description: ''
         required: false
-        example: 11
+        example: 7
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -116,7 +116,7 @@ endpoints:
         name: contact_id
         description: ''
         required: false
-        example: 13
+        example: 14
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -146,7 +146,7 @@ endpoints:
         name: start_date
         description: 'Must be a valid date.'
         required: false
-        example: '2026-11-19T10:52:14'
+        example: '2026-11-28T10:55:56'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -156,7 +156,7 @@ endpoints:
         name: end_date
         description: 'Must be a valid date. Must be a date after or equal to <code>start_date</code>.'
         required: false
-        example: '2050-06-23'
+        example: '2049-06-29'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -166,18 +166,18 @@ endpoints:
         name: per_page
         description: 'Must be at least 1. Must not be greater than 100.'
         required: false
-        example: 13
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         custom: []
     cleanBodyParameters:
-      location_id: 11
-      contact_id: 13
-      start_date: '2026-11-19T10:52:14'
-      end_date: '2050-06-23'
-      per_page: 13
+      location_id: 7
+      contact_id: 14
+      start_date: '2026-11-28T10:55:56'
+      end_date: '2049-06-29'
+      per_page: 4
     fileParameters: []
     responses:
       -
@@ -192,7 +192,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 4dePvD6b8kf1caZha65VEg3'
+      - 'Bearer ca4b163dDEf5V8Z6kePghav'
     controller: null
     method: null
     route: null
@@ -247,7 +247,7 @@ endpoints:
         type: string
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
+        nullable: false
         custom: []
       status:
         name: status
@@ -257,7 +257,7 @@ endpoints:
         type: string
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
+        nullable: false
         custom: []
       ref_no:
         name: ref_no
@@ -267,7 +267,7 @@ endpoints:
         type: string
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
+        nullable: false
         custom: []
       exchange_rate:
         name: exchange_rate
@@ -277,7 +277,7 @@ endpoints:
         type: number
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
+        nullable: false
         custom: []
       tax_id:
         name: tax_id
@@ -287,7 +287,7 @@ endpoints:
         type: integer
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
+        nullable: false
         custom: []
       discount_type:
         name: discount_type
@@ -297,7 +297,7 @@ endpoints:
         type: string
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
+        nullable: false
         custom: []
       discount_amount:
         name: discount_amount
@@ -307,7 +307,7 @@ endpoints:
         type: number
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
+        nullable: false
         custom: []
       shipping_charges:
         name: shipping_charges
@@ -317,147 +317,7 @@ endpoints:
         type: number
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
-        custom: []
-      shipping_details:
-        name: shipping_details
-        description: 'Optional shipping information.'
-        required: false
-        example: placeat
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      additional_notes:
-        name: additional_notes
-        description: 'Optional purchase notes.'
-        required: false
-        example: vero
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      pay_term_number:
-        name: pay_term_number
-        description: 'Optional supplier payment term length.'
-        required: false
-        example: 30
-        type: integer
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: true
-        custom: []
-      pay_term_type:
-        name: pay_term_type
-        description: 'Required with pay_term_number; days or months.'
-        required: false
-        example: days
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: true
-        custom: []
-      document:
-        name: document
-        description: 'Optional purchase document. Must use a configured document MIME type and size limit.'
-        required: false
-        example: null
-        type: file
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      custom_field_1:
-        name: custom_field_1
-        description: 'Optional purchase custom field.'
-        required: false
-        example: sunt
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      custom_field_2:
-        name: custom_field_2
-        description: 'Optional purchase custom field.'
-        required: false
-        example: at
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      custom_field_3:
-        name: custom_field_3
-        description: 'Optional purchase custom field.'
-        required: false
-        example: distinctio
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      custom_field_4:
-        name: custom_field_4
-        description: 'Optional purchase custom field.'
-        required: false
-        example: dolorem
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      shipping_custom_field_1:
-        name: shipping_custom_field_1
-        description: 'Optional shipping custom field.'
-        required: false
-        example: in
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      shipping_custom_field_2:
-        name: shipping_custom_field_2
-        description: 'Optional shipping custom field.'
-        required: false
-        example: ipsam
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      shipping_custom_field_3:
-        name: shipping_custom_field_3
-        description: 'Optional shipping custom field.'
-        required: false
-        example: vitae
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      shipping_custom_field_4:
-        name: shipping_custom_field_4
-        description: 'Optional shipping custom field.'
-        required: false
-        example: qui
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      shipping_custom_field_5:
-        name: shipping_custom_field_5
-        description: 'Optional shipping custom field.'
-        required: false
-        example: cupiditate
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
+        nullable: false
         custom: []
       additional_expense_key_1:
         name: additional_expense_key_1
@@ -467,37 +327,7 @@ endpoints:
         type: string
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
-        custom: []
-      additional_expense_key_2:
-        name: additional_expense_key_2
-        description: 'Optional second additional expense label.'
-        required: false
-        example: ipsum
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      additional_expense_key_3:
-        name: additional_expense_key_3
-        description: 'Optional third additional expense label.'
-        required: false
-        example: dolor
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      additional_expense_key_4:
-        name: additional_expense_key_4
-        description: 'Optional fourth additional expense label.'
-        required: false
-        example: velit
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
+        nullable: false
         custom: []
       additional_expense_value_1:
         name: additional_expense_value_1
@@ -507,269 +337,208 @@ endpoints:
         type: number
         enumValues: []
         exampleWasSpecified: true
-        nullable: true
+        nullable: false
+        custom: []
+      additional_expense_key_2:
+        name: additional_expense_key_2
+        description: 'Optional second additional expense label.'
+        required: false
+        example: suscipit
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
         custom: []
       additional_expense_value_2:
         name: additional_expense_value_2
         description: 'Optional second additional expense amount.'
         required: false
-        example: 77108609.1
+        example: 245420.39
         type: number
         enumValues: []
         exampleWasSpecified: false
-        nullable: true
+        nullable: false
+        custom: []
+      additional_expense_key_3:
+        name: additional_expense_key_3
+        description: 'Optional third additional expense label.'
+        required: false
+        example: repudiandae
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
         custom: []
       additional_expense_value_3:
         name: additional_expense_value_3
         description: 'Optional third additional expense amount.'
         required: false
-        example: 276403737.6
+        example: 63568.12108239
         type: number
         enumValues: []
         exampleWasSpecified: false
-        nullable: true
+        nullable: false
+        custom: []
+      additional_expense_key_4:
+        name: additional_expense_key_4
+        description: 'Optional fourth additional expense label.'
+        required: false
+        example: unde
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
         custom: []
       additional_expense_value_4:
         name: additional_expense_value_4
         description: 'Optional fourth additional expense amount.'
         required: false
-        example: 52.0
-        type: number
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      products:
-        name: products
-        description: 'At least one purchase line. Quantities are in the product base unit.'
-        required: true
-        example:
-          - fugit
-        type: 'string[]'
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      payments:
-        name: payments
-        description: 'Optional purchase payments; cannot be used with draft status.'
-        required: false
-        example:
-          - quo
-        type: 'string[]'
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      'products[].product_id':
-        name: 'products[].product_id'
-        description: ''
-        required: true
-        example: 17
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      'products[].variation_id':
-        name: 'products[].variation_id'
-        description: ''
-        required: true
-        example: 5
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      'products[].quantity':
-        name: 'products[].quantity'
-        description: ''
-        required: true
-        example: 0.0
+        example: 4753.0
         type: number
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
-      'products[].unit_cost_before_discount':
-        name: 'products[].unit_cost_before_discount'
-        description: 'Must be at least 0.'
-        required: true
-        example: 3
-        type: number
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      'products[].discount_percent':
-        name: 'products[].discount_percent'
-        description: 'Must be between 0 and 100.'
+      shipping_details:
+        name: shipping_details
+        description: 'Optional shipping information.'
         required: false
-        example: 0
-        type: number
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'products[].purchase_line_tax_id':
-        name: 'products[].purchase_line_tax_id'
-        description: 'Must be at least 1.'
-        required: false
-        example: 16
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'products[].lot_number':
-        name: 'products[].lot_number'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: tnmgpbmhhmyp
+        example: maxime
         type: string
         enumValues: []
         exampleWasSpecified: false
-        nullable: true
+        nullable: false
         custom: []
-      'products[].mfg_date':
-        name: 'products[].mfg_date'
-        description: 'Must be a valid date.'
+      additional_notes:
+        name: additional_notes
+        description: 'Optional purchase notes.'
         required: false
-        example: '2026-11-19T10:52:14'
+        example: nobis
         type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'products[].exp_date':
-        name: 'products[].exp_date'
-        description: 'Must be a valid date.'
-        required: false
-        example: '2026-11-19T10:52:14'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].amount':
-        name: 'payments[].amount'
-        description: ''
-        required: true
-        example: 40.5
-        type: number
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
-      'payments[].method':
-        name: 'payments[].method'
-        description: ''
-        required: true
+      pay_term_number:
+        name: pay_term_number
+        description: 'Optional supplier payment term length.'
+        required: false
+        example: 30
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      pay_term_type:
+        name: pay_term_type
+        description: 'Required with pay_term_number; days or months.'
+        required: false
+        example: days
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      custom_field_1:
+        name: custom_field_1
+        description: 'Optional purchase custom field.'
+        required: false
+        example: quia
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      custom_field_2:
+        name: custom_field_2
+        description: 'Optional purchase custom field.'
+        required: false
+        example: molestiae
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      custom_field_3:
+        name: custom_field_3
+        description: 'Optional purchase custom field.'
+        required: false
+        example: voluptas
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      custom_field_4:
+        name: custom_field_4
+        description: 'Optional purchase custom field.'
+        required: false
+        example: veniam
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      shipping_custom_field_1:
+        name: shipping_custom_field_1
+        description: 'Optional shipping custom field.'
+        required: false
+        example: animi
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      shipping_custom_field_2:
+        name: shipping_custom_field_2
+        description: 'Optional shipping custom field.'
+        required: false
+        example: id
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      shipping_custom_field_3:
+        name: shipping_custom_field_3
+        description: 'Optional shipping custom field.'
+        required: false
+        example: officiis
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      shipping_custom_field_4:
+        name: shipping_custom_field_4
+        description: 'Optional shipping custom field.'
+        required: false
+        example: occaecati
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      shipping_custom_field_5:
+        name: shipping_custom_field_5
+        description: 'Optional shipping custom field.'
+        required: false
         example: ut
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
-      'payments[].paid_on':
-        name: 'payments[].paid_on'
-        description: 'Must be a valid date.'
-        required: false
-        example: '2026-11-19T10:52:14'
-        type: string
+      products:
+        name: products
+        description: 'At least one purchase line. Quantities are in the product base unit.'
+        required: true
+        example:
+          - inventore
+        type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].note':
-        name: 'payments[].note'
-        description: 'Must not be greater than 1000 characters.'
-        required: false
-        example: aqaaqdshyoqtbdwhexfudqid
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].account_id':
-        name: 'payments[].account_id'
-        description: 'Must be at least 1.'
-        required: false
-        example: 19
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_1':
-        name: 'payments[].transaction_no_1'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: gqbpmpfsznkxlluuyjpfjange
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_2':
-        name: 'payments[].transaction_no_2'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: ledkhryrtevy
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_3':
-        name: 'payments[].transaction_no_3'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: vrqlwn
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_4':
-        name: 'payments[].transaction_no_4'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: yyqhg
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_5':
-        name: 'payments[].transaction_no_5'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: pljdyancwtuu
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_6':
-        name: 'payments[].transaction_no_6'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: zvakqjgbcxj
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_7':
-        name: 'payments[].transaction_no_7'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: eqvhytstjkrwgixb
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
+        nullable: false
         custom: []
       'products.*.product_id':
         name: 'products.*.product_id'
@@ -861,6 +630,17 @@ endpoints:
         exampleWasSpecified: true
         nullable: false
         custom: []
+      payments:
+        name: payments
+        description: 'Optional purchase payments; cannot be used with draft status.'
+        required: false
+        example:
+          - non
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
       'payments.*.amount':
         name: 'payments.*.amount'
         description: 'Positive payment amount in the business base currency.'
@@ -881,6 +661,26 @@ endpoints:
         exampleWasSpecified: true
         nullable: false
         custom: []
+      'payments.*.cheque_number':
+        name: 'payments.*.cheque_number'
+        description: 'Required when method is cheque.'
+        required: false
+        example: CHQ-1001
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      'payments.*.cheque_due_date':
+        name: 'payments.*.cheque_due_date'
+        description: 'Required when method is cheque; use YYYY-MM-DD.'
+        required: false
+        example: '2026-11-30'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
       'payments.*.paid_on':
         name: 'payments.*.paid_on'
         description: 'Optional payment date.'
@@ -895,7 +695,7 @@ endpoints:
         name: 'payments.*.note'
         description: 'Optional payment note.'
         required: false
-        example: libero
+        example: qui
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -915,7 +715,7 @@ endpoints:
         name: 'payments.*.transaction_no_1'
         description: 'Optional transaction reference for custom_pay_1.'
         required: false
-        example: earum
+        example: blanditiis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -925,7 +725,7 @@ endpoints:
         name: 'payments.*.transaction_no_2'
         description: 'Optional transaction reference for custom_pay_2.'
         required: false
-        example: vero
+        example: iure
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -935,7 +735,7 @@ endpoints:
         name: 'payments.*.transaction_no_3'
         description: 'Optional transaction reference for custom_pay_3.'
         required: false
-        example: similique
+        example: perspiciatis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -945,7 +745,7 @@ endpoints:
         name: 'payments.*.transaction_no_4'
         description: 'Optional transaction reference for custom_pay_4.'
         required: false
-        example: aspernatur
+        example: velit
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -955,7 +755,7 @@ endpoints:
         name: 'payments.*.transaction_no_5'
         description: 'Optional transaction reference for custom_pay_5.'
         required: false
-        example: magni
+        example: dolor
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -965,7 +765,7 @@ endpoints:
         name: 'payments.*.transaction_no_6'
         description: 'Optional transaction reference for custom_pay_6.'
         required: false
-        example: at
+        example: quam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -975,8 +775,18 @@ endpoints:
         name: 'payments.*.transaction_no_7'
         description: 'Optional transaction reference for custom_pay_7.'
         required: false
-        example: amet
+        example: quia
         type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      document:
+        name: document
+        description: 'Optional purchase document. Must use a configured document MIME type and size limit.'
+        required: false
+        example: null
+        type: file
         enumValues: []
         exampleWasSpecified: false
         nullable: false
@@ -992,31 +802,31 @@ endpoints:
       discount_type: fixed
       discount_amount: 5.0
       shipping_charges: 3.0
-      shipping_details: placeat
-      additional_notes: vero
+      additional_expense_key_1: Freight
+      additional_expense_value_1: 2.0
+      additional_expense_key_2: suscipit
+      additional_expense_value_2: 245420.39
+      additional_expense_key_3: repudiandae
+      additional_expense_value_3: 63568.12108239
+      additional_expense_key_4: unde
+      additional_expense_value_4: 4753.0
+      shipping_details: maxime
+      additional_notes: nobis
       pay_term_number: 30
       pay_term_type: days
-      custom_field_1: sunt
-      custom_field_2: at
-      custom_field_3: distinctio
-      custom_field_4: dolorem
-      shipping_custom_field_1: in
-      shipping_custom_field_2: ipsam
-      shipping_custom_field_3: vitae
-      shipping_custom_field_4: qui
-      shipping_custom_field_5: cupiditate
-      additional_expense_key_1: Freight
-      additional_expense_key_2: ipsum
-      additional_expense_key_3: dolor
-      additional_expense_key_4: velit
-      additional_expense_value_1: 2.0
-      additional_expense_value_2: 77108609.1
-      additional_expense_value_3: 276403737.6
-      additional_expense_value_4: 52.0
+      custom_field_1: quia
+      custom_field_2: molestiae
+      custom_field_3: voluptas
+      custom_field_4: veniam
+      shipping_custom_field_1: animi
+      shipping_custom_field_2: id
+      shipping_custom_field_3: officiis
+      shipping_custom_field_4: occaecati
+      shipping_custom_field_5: ut
       products:
-        - fugit
+        - inventore
       payments:
-        - quo
+        - non
     fileParameters:
       document: null
     responses:
@@ -1042,7 +852,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer hafe865P1EkbvDda4c6ZV3g'
+      - 'Bearer VPf456av83Dkdc6g1EZabhe'
     controller: null
     method: null
     route: null
@@ -1069,14 +879,14 @@ endpoints:
         name: id
         description: 'The ID of the purchase.'
         required: true
-        example: nesciunt
+        example: voluptas
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: nesciunt
+      id: voluptas
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -1095,7 +905,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer gPfebadDa1hcVvZEk865346'
+      - 'Bearer Eav846fbPZ51d6gkehDaVc3'
     controller: null
     method: null
     route: null
@@ -1149,131 +959,11 @@ endpoints:
         description: 'Optional new payments to append; existing payments are preserved.'
         required: false
         example:
-          - beatae
+          - natus
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
         nullable: false
-        custom: []
-      'payments[].amount':
-        name: 'payments[].amount'
-        description: ''
-        required: true
-        example: 1733325.0
-        type: number
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      'payments[].method':
-        name: 'payments[].method'
-        description: ''
-        required: true
-        example: aut
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        custom: []
-      'payments[].paid_on':
-        name: 'payments[].paid_on'
-        description: 'Must be a valid date.'
-        required: false
-        example: '2026-11-19T10:52:14'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].note':
-        name: 'payments[].note'
-        description: 'Must not be greater than 1000 characters.'
-        required: false
-        example: pltgpgui
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].account_id':
-        name: 'payments[].account_id'
-        description: 'Must be at least 1.'
-        required: false
-        example: 36
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_1':
-        name: 'payments[].transaction_no_1'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: spnycujqnnxvmxxsyq
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_2':
-        name: 'payments[].transaction_no_2'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: iixkihqcellnfvpwhzctdq
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_3':
-        name: 'payments[].transaction_no_3'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: wdypctjgs
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_4':
-        name: 'payments[].transaction_no_4'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: jzfz
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_5':
-        name: 'payments[].transaction_no_5'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: jrcwywvv
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_6':
-        name: 'payments[].transaction_no_6'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: fbsfuqjnpatktuny
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
-        custom: []
-      'payments[].transaction_no_7':
-        name: 'payments[].transaction_no_7'
-        description: 'Must not be greater than 191 characters.'
-        required: false
-        example: ou
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: true
         custom: []
       'payments.*.amount':
         name: 'payments.*.amount'
@@ -1295,6 +985,26 @@ endpoints:
         exampleWasSpecified: true
         nullable: false
         custom: []
+      'payments.*.cheque_number':
+        name: 'payments.*.cheque_number'
+        description: 'Required when method is cheque.'
+        required: false
+        example: CHQ-1001
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      'payments.*.cheque_due_date':
+        name: 'payments.*.cheque_due_date'
+        description: 'Required when method is cheque; use YYYY-MM-DD.'
+        required: false
+        example: '2026-11-30'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
       'payments.*.paid_on':
         name: 'payments.*.paid_on'
         description: 'Optional payment date.'
@@ -1309,7 +1019,7 @@ endpoints:
         name: 'payments.*.note'
         description: 'Optional payment note.'
         required: false
-        example: ex
+        example: vitae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1319,7 +1029,7 @@ endpoints:
         name: 'payments.*.account_id'
         description: 'Optional active account ID accessible to the user; requires account.access permission.'
         required: false
-        example: 12
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1329,7 +1039,7 @@ endpoints:
         name: 'payments.*.transaction_no_1'
         description: 'Optional transaction reference for custom_pay_1.'
         required: false
-        example: ab
+        example: ut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1339,7 +1049,7 @@ endpoints:
         name: 'payments.*.transaction_no_2'
         description: 'Optional transaction reference for custom_pay_2.'
         required: false
-        example: ullam
+        example: ratione
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1349,7 +1059,7 @@ endpoints:
         name: 'payments.*.transaction_no_3'
         description: 'Optional transaction reference for custom_pay_3.'
         required: false
-        example: provident
+        example: voluptate
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1359,7 +1069,7 @@ endpoints:
         name: 'payments.*.transaction_no_4'
         description: 'Optional transaction reference for custom_pay_4.'
         required: false
-        example: asperiores
+        example: ab
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1369,7 +1079,7 @@ endpoints:
         name: 'payments.*.transaction_no_5'
         description: 'Optional transaction reference for custom_pay_5.'
         required: false
-        example: reiciendis
+        example: magnam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1379,7 +1089,7 @@ endpoints:
         name: 'payments.*.transaction_no_6'
         description: 'Optional transaction reference for custom_pay_6.'
         required: false
-        example: nesciunt
+        example: aut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1389,7 +1099,7 @@ endpoints:
         name: 'payments.*.transaction_no_7'
         description: 'Optional transaction reference for custom_pay_7.'
         required: false
-        example: quo
+        example: quia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1398,7 +1108,7 @@ endpoints:
     cleanBodyParameters:
       status: received
       payments:
-        - beatae
+        - natus
     fileParameters: []
     responses:
       -
@@ -1429,7 +1139,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer f381e4cbdDEP6g6hakVZv5a'
+      - 'Bearer v8bVgEdak3cfhZe6DaP6415'
     controller: null
     method: null
     route: null

@@ -32,11 +32,7 @@
                 <div class="left-col-content login-header"> 
                     <div style="margin-top: 50%;">
                     <a href="/">
-                    @if(file_exists(public_path('uploads/logo.png')))
-                        <img src="/uploads/logo.png" class="img-rounded" alt="Logo" width="150">
-                    @else
-                       {{ config('app.name', 'ultimatePOS') }}
-                    @endif 
+                    <img src="{{ asset('uploads/cms/logo.png') }}" class="img-rounded" alt="KR Soft Pos" width="150">
                     </a>
                     <br/>
                     @if(!empty(config('constants.app_title')))

@@ -88,7 +88,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Pk3cv4aZDd6h685ebEaVf1g'
+      - 'Bearer 8E3VkabP164vaZ6fh5gcdDe'
     controller: null
     method: null
     route: null
@@ -115,7 +115,7 @@ endpoints:
         name: id
         description: 'The ID of the tax.'
         required: true
-        example: tempore
+        example: blanditiis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -132,7 +132,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: tempore
+      id: blanditiis
       tax: '1'
     queryParameters: []
     cleanQueryParameters: []
@@ -166,7 +166,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer PeaadbDc4Vkg1h8vf5366EZ'
+      - 'Bearer vPe4fbZ6Vc165kd83DhgaEa'
     controller: null
     method: null
     route: null

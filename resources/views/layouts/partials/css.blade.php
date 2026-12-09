@@ -1,3 +1,4 @@
+<link rel="icon" type="image/png" href="{{ asset('uploads/cms/logo.png?v=' . $asset_v) }}">
 <link href="{{ asset('css/tailwind/app.css?v='.$asset_v) }}" rel="stylesheet">
 
 @php

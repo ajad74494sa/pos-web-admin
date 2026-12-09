@@ -16,7 +16,7 @@
                             <li class="flex-grow-1">
                                 <ul class="nav nav--lg-side flex-column-reverse flex-lg-row-reverse list-unstyled align-items-center p-0">
                                     <li class="hero-nav__item">
-                                        <a href="{{ $navbar_btn['link'] }}" target="_blank" 
+                                        <a href="{{ $navbar_btn['link'] }}"
                                             class="btn btn-primary">
                                             {{$navbar_btn['text']}}
                                         </a>

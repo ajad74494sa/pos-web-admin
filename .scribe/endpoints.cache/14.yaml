@@ -186,7 +186,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer gZehd4V83Efbva56a1DPc6k'
+      - 'Bearer b63dfh6aEDV1agZc48ekPv5'
     controller: null
     method: null
     route: null
@@ -227,7 +227,7 @@ endpoints:
         name: initial_amount
         description: 'Initial amount'
         required: false
-        example: 1308.301573
+        example: 824.659248989
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -267,7 +267,7 @@ endpoints:
         name: closing_amount
         description: 'Closing amount'
         required: false
-        example: 5935.0
+        example: 16.1
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -277,7 +277,7 @@ endpoints:
         name: total_card_slips
         description: 'total number of card slips'
         required: false
-        example: 15
+        example: 17
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -287,7 +287,7 @@ endpoints:
         name: total_cheques
         description: 'total number of checks'
         required: false
-        example: 4
+        example: 17
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -297,7 +297,7 @@ endpoints:
         name: closing_note
         description: 'Closing note'
         required: false
-        example: nisi
+        example: enim
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -329,14 +329,14 @@ endpoints:
         custom: []
     cleanBodyParameters:
       location_id: 1
-      initial_amount: 1308.301573
+      initial_amount: 824.659248989
       created_at: '2020-5-7 15:20:22'
       closed_at: '2020-5-7 15:20:22'
       status: close
-      closing_amount: 5935.0
-      total_card_slips: 15
-      total_cheques: 4
-      closing_note: nisi
+      closing_amount: 16.1
+      total_card_slips: 17
+      total_cheques: 17
+      closing_note: enim
       transaction_ids: |-
         1,2,3
 
@@ -358,7 +358,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer hE1Z8DebfkPg4Va365dc6av'
+      - 'Bearer f3aD1hZ58kba6vcdPeVgE64'
     controller: null
     method: null
     route: null
@@ -385,7 +385,7 @@ endpoints:
         name: id
         description: 'The ID of the cash register.'
         required: true
-        example: voluptatem
+        example: nemo
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -402,7 +402,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: voluptatem
+      id: nemo
       cash_register: '59'
     queryParameters: []
     cleanQueryParameters: []
@@ -462,7 +462,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer bP68vkdZ34a65V1faEecgDh'
+      - 'Bearer eEcbf5Phka6gv1d43Za68VD'
     controller: null
     method: null
     route: null

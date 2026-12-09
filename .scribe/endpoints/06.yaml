@@ -25,7 +25,7 @@ endpoints:
         name: order_by
         description: 'Values: product_name or newest'
         required: false
-        example: delectus
+        example: modi
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -35,7 +35,7 @@ endpoints:
         name: order_direction
         description: 'Values: asc or desc'
         required: false
-        example: nihil
+        example: laboriosam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -45,7 +45,7 @@ endpoints:
         name: brand_id
         description: 'comma separated ids of one or multiple brands'
         required: false
-        example: magnam
+        example: quo
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -55,7 +55,7 @@ endpoints:
         name: category_id
         description: 'comma separated ids of one or multiple category'
         required: false
-        example: asperiores
+        example: mollitia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -65,7 +65,7 @@ endpoints:
         name: sub_category_id
         description: 'comma separated ids of one or multiple sub-category'
         required: false
-        example: consequatur
+        example: itaque
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -85,7 +85,7 @@ endpoints:
         name: selling_price_group
         description: '(1, 0)'
         required: false
-        example: eos
+        example: tenetur
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -95,7 +95,7 @@ endpoints:
         name: send_lot_detail
         description: 'Send lot details in each variation location details(1, 0)'
         required: false
-        example: sint
+        example: aut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -105,7 +105,7 @@ endpoints:
         name: name
         description: 'Search term for product name'
         required: false
-        example: nesciunt
+        example: asperiores
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -115,7 +115,7 @@ endpoints:
         name: sku
         description: 'Search term for product sku'
         required: false
-        example: nobis
+        example: libero
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -132,16 +132,16 @@ endpoints:
         nullable: false
         custom: []
     cleanQueryParameters:
-      order_by: delectus
-      order_direction: nihil
-      brand_id: magnam
-      category_id: asperiores
-      sub_category_id: consequatur
+      order_by: modi
+      order_direction: laboriosam
+      brand_id: quo
+      category_id: mollitia
+      sub_category_id: itaque
       location_id: '1'
-      selling_price_group: eos
-      send_lot_detail: sint
-      name: nesciunt
-      sku: nobis
+      selling_price_group: tenetur
+      send_lot_detail: aut
+      name: asperiores
+      sku: libero
       per_page: 10
     bodyParameters: []
     cleanBodyParameters: []
@@ -401,7 +401,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 86D54dfVeE1aZ3ha6Pgcvkb'
+      - 'Bearer 5a1cd8kbaP3Ve6gfh4EvZD6'
     controller: null
     method: null
     route: null
@@ -584,7 +584,7 @@ endpoints:
         name: product_description
         description: 'Optional product description.'
         required: false
-        example: accusantium
+        example: quidem
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -595,7 +595,7 @@ endpoints:
         description: 'Optional unit IDs belonging to the authenticated business.'
         required: false
         example:
-          - voluptatum
+          - fugit
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -656,7 +656,7 @@ endpoints:
         description: 'Optional active location IDs accessible to the authenticated user.'
         required: false
         example:
-          - voluptatem
+          - impedit
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -676,7 +676,7 @@ endpoints:
         name: product_custom_field1
         description: 'Optional product custom field; fields 1 through 20 are supported.'
         required: false
-        example: alias
+        example: fugiat
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -736,7 +736,7 @@ endpoints:
         name: sku_type
         description: 'Optional variable-product SKU format: with_out_variation or with_variation. Defaults to with_out_variation.'
         required: false
-        example: et
+        example: sed
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -747,7 +747,7 @@ endpoints:
         description: 'for variable products. Each group has a name or variation_template_id and a variations array with value, optional sub_sku, prices, and profit_percent.'
         required: true
         example:
-          - excepturi
+          - placeat
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -758,7 +758,7 @@ endpoints:
         description: 'for combo products. Component variation IDs belonging to the authenticated business.'
         required: true
         example:
-          - non
+          - in
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -769,7 +769,7 @@ endpoints:
         description: 'for combo products. Positive component quantities with matching indexes.'
         required: true
         example:
-          - voluptatem
+          - est
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -780,7 +780,7 @@ endpoints:
         description: 'for combo products. Component unit IDs with matching indexes.'
         required: true
         example:
-          - magni
+          - et
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -872,32 +872,32 @@ endpoints:
       not_for_selling: false
       enable_sr_no: false
       weight: 1.25
-      product_description: accusantium
+      product_description: quidem
       sub_unit_ids:
-        - voluptatum
+        - fugit
       secondary_unit_id: 2
       warranty_id: 1
       expiry_period: 12.0
       expiry_period_type: months
       preparation_time_in_minutes: 5
       product_locations:
-        - voluptatem
+        - impedit
       product_racks: []
-      product_custom_field1: alias
+      product_custom_field1: fugiat
       single_dpp: 10.0
       single_dpp_inc_tax: 11.0
       profit_percent: 50.0
       single_dsp: 15.0
       single_dsp_inc_tax: 16.5
-      sku_type: et
+      sku_type: sed
       product_variation:
-        - excepturi
+        - placeat
       composition_variation_id:
-        - non
+        - in
       quantity:
-        - voluptatem
+        - est
       unit:
-        - magni
+        - et
       item_level_purchase_price_total: 8.0
       purchase_price_inc_tax: 8.8
       selling_price: 12.0
@@ -929,7 +929,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ckZ46aDP65f3aheEgbd8Vv1'
+      - 'Bearer ecb8Pdvaaf6gD4hVE3Zk165'
     controller: null
     method: null
     route: null
@@ -956,7 +956,7 @@ endpoints:
         name: id
         description: 'The ID of the product.'
         required: true
-        example: ipsum
+        example: debitis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -973,14 +973,14 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: ipsum
+      id: debitis
       product: '1'
     queryParameters:
       selling_price_group:
         name: selling_price_group
         description: '(1, 0)'
         required: false
-        example: eos
+        example: corrupti
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -990,15 +990,15 @@ endpoints:
         name: send_lot_detail
         description: 'Send lot details in each variation location details(1, 0)'
         required: false
-        example: rerum
+        example: culpa
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanQueryParameters:
-      selling_price_group: eos
-      send_lot_detail: rerum
+      selling_price_group: corrupti
+      send_lot_detail: culpa
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -1244,7 +1244,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer bEv8eg631aa5hcdZP4V6kDf'
+      - 'Bearer bh43fdZD5eg61kv8c6aaVEP'
     controller: null
     method: null
     route: null
@@ -1274,7 +1274,7 @@ endpoints:
         name: id
         description: 'The ID of the product.'
         required: true
-        example: est
+        example: at
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1291,7 +1291,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: est
+      id: at
       product: '123'
     queryParameters: []
     cleanQueryParameters: []
@@ -1370,7 +1370,7 @@ endpoints:
         name: sku
         description: 'Optional updated SKU. Blank values leave the existing SKU unchanged.'
         required: false
-        example: laboriosam
+        example: numquam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1381,7 +1381,7 @@ endpoints:
         description: 'Optional replacement array of active accessible location IDs.'
         required: false
         example:
-          - eveniet
+          - quod
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -1432,7 +1432,7 @@ endpoints:
         description: 'Optional variable-product existing groups and values. Include every existing group and value; use IDs returned by GET.'
         required: false
         example:
-          - officia
+          - consequuntur
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -1443,7 +1443,7 @@ endpoints:
         description: 'Optional replacement combo component variation IDs.'
         required: false
         example:
-          - error
+          - aut
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -1454,7 +1454,7 @@ endpoints:
         description: 'Required with composition_variation_id; positive component quantities with matching indexes.'
         required: false
         example:
-          - suscipit
+          - totam
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -1465,7 +1465,7 @@ endpoints:
         description: 'Required with composition_variation_id; component unit IDs with matching indexes.'
         required: false
         example:
-          - rerum
+          - non
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -1499,21 +1499,21 @@ endpoints:
       sub_category_id: 5
       tax: 1
       tax_type: exclusive
-      sku: laboriosam
+      sku: numquam
       product_locations:
-        - eveniet
+        - quod
       single_dpp: 10.0
       single_dpp_inc_tax: 11.0
       single_dsp: 15.0
       single_dsp_inc_tax: 16.5
       product_variation_edit:
-        - officia
+        - consequuntur
       composition_variation_id:
-        - error
+        - aut
       quantity:
-        - suscipit
+        - totam
       unit:
-        - rerum
+        - non
     fileParameters:
       image: null
       product_brochure: null
@@ -1540,7 +1540,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer DEv6afbV31kc46aZPeh85gd'
+      - 'Bearer dbg136PDa5Zva6V48eEfhkc'
     controller: null
     method: null
     route: null
@@ -1604,7 +1604,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 6DavheZ5kdEc13P6gVaf48b'
+      - 'Bearer dZV5kfhE4D386P6avgceab1'
     controller: null
     method: null
     route: null
@@ -1644,7 +1644,7 @@ endpoints:
         name: product_id
         description: 'Filter by comma separated products ids'
         required: false
-        example: quisquam
+        example: esse
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1664,7 +1664,7 @@ endpoints:
         name: brand_id
         description: ''
         required: false
-        example: deleniti
+        example: aliquid
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1674,7 +1674,7 @@ endpoints:
         name: category_id
         description: ''
         required: false
-        example: velit
+        example: quia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1684,7 +1684,7 @@ endpoints:
         name: sub_category_id
         description: ''
         required: false
-        example: nisi
+        example: ducimus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1694,7 +1694,7 @@ endpoints:
         name: not_for_selling
         description: 'Values: 0 or 1'
         required: false
-        example: dolor
+        example: modi
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1704,7 +1704,7 @@ endpoints:
         name: name
         description: 'Search term for product name'
         required: false
-        example: quos
+        example: nobis
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1714,7 +1714,7 @@ endpoints:
         name: sku
         description: 'Search term for product sku'
         required: false
-        example: pariatur
+        example: repellendus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1731,14 +1731,14 @@ endpoints:
         nullable: false
         custom: []
     cleanQueryParameters:
-      product_id: quisquam
+      product_id: esse
       location_id: '1'
-      brand_id: deleniti
-      category_id: velit
-      sub_category_id: nisi
-      not_for_selling: dolor
-      name: quos
-      sku: pariatur
+      brand_id: aliquid
+      category_id: quia
+      sub_category_id: ducimus
+      not_for_selling: modi
+      name: nobis
+      sku: repellendus
       per_page: 10
     bodyParameters: []
     cleanBodyParameters: []
@@ -1989,7 +1989,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer kDe8b3vhV1fa64Eac6PZd5g'
+      - 'Bearer 1e834vPchkEDZdV56fag6ba'
     controller: null
     method: null
     route: null

@@ -65,7 +65,7 @@ endpoints:
         name: expense_for
         description: 'id of the user for which expense is created'
         required: false
-        example: itaque
+        example: dolor
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -86,7 +86,7 @@ endpoints:
       payment_status: paid
       start_date: '2018-06-25'
       end_date: '2018-06-25'
-      expense_for: itaque
+      expense_for: dolor
       per_page: 15
     bodyParameters: []
     cleanBodyParameters: []
@@ -186,7 +186,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Da416fd53khgVZb86caePEv'
+      - 'Bearer dke6ZbV5cEP6vf3h41aga8D'
     controller: null
     method: null
     route: null
@@ -227,7 +227,7 @@ endpoints:
         name: final_total
         description: 'Expense amount'
         required: true
-        example: 481042.9366939
+        example: 450947910.46605
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -247,7 +247,7 @@ endpoints:
         name: tax_rate_id
         description: 'id of the tax rate applicable to the expense'
         required: false
-        example: 14
+        example: 12
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -257,7 +257,7 @@ endpoints:
         name: expense_for
         description: 'id of the user for which expense is created'
         required: false
-        example: 13
+        example: 3
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -267,7 +267,7 @@ endpoints:
         name: contact_id
         description: 'id of the contact(customer or supplier) for which expense is created'
         required: false
-        example: 8
+        example: 6
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -277,7 +277,7 @@ endpoints:
         name: expense_category_id
         description: 'id of the expense category'
         required: false
-        example: 3
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -287,7 +287,7 @@ endpoints:
         name: expense_sub_category_id
         description: 'id of the expense sub-category'
         required: false
-        example: 5
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -297,7 +297,7 @@ endpoints:
         name: additional_notes
         description: ''
         required: false
-        example: praesentium
+        example: non
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -327,7 +327,7 @@ endpoints:
         name: recur_interval
         description: 'value of the interval expense will be regenerated'
         required: false
-        example: 9
+        example: 5
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -357,7 +357,7 @@ endpoints:
         name: subscription_no
         description: 'subscription number'
         required: false
-        example: nostrum
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -367,7 +367,7 @@ endpoints:
         name: recur_repetitions
         description: 'total number of expense to be generated'
         required: false
-        example: 19
+        example: 18
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -378,7 +378,7 @@ endpoints:
         description: 'payment lines for the expense'
         required: false
         example:
-          - nam
+          - voluptatum
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -408,7 +408,7 @@ endpoints:
         name: 'payment.*.account_id'
         description: 'account id'
         required: false
-        example: 16
+        example: 18
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -418,7 +418,7 @@ endpoints:
         name: 'payment.*.card_number'
         description: ''
         required: false
-        example: in
+        example: rem
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -428,7 +428,7 @@ endpoints:
         name: 'payment.*.card_holder_name'
         description: ''
         required: false
-        example: illo
+        example: fuga
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -438,7 +438,7 @@ endpoints:
         name: 'payment.*.card_transaction_number'
         description: ''
         required: false
-        example: rerum
+        example: iure
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -448,7 +448,7 @@ endpoints:
         name: 'payment.*.card_type'
         description: ''
         required: false
-        example: omnis
+        example: delectus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -458,7 +458,7 @@ endpoints:
         name: 'payment.*.card_month'
         description: ''
         required: false
-        example: rerum
+        example: aut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -468,7 +468,7 @@ endpoints:
         name: 'payment.*.card_year'
         description: ''
         required: false
-        example: neque
+        example: asperiores
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -478,7 +478,7 @@ endpoints:
         name: 'payment.*.card_security'
         description: ''
         required: false
-        example: ut
+        example: incidunt
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -488,7 +488,7 @@ endpoints:
         name: 'payment.*.transaction_no_1'
         description: ''
         required: false
-        example: ea
+        example: rem
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -498,7 +498,7 @@ endpoints:
         name: 'payment.*.transaction_no_2'
         description: ''
         required: false
-        example: deserunt
+        example: sunt
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -508,7 +508,7 @@ endpoints:
         name: 'payment.*.transaction_no_3'
         description: ''
         required: false
-        example: pariatur
+        example: adipisci
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -518,7 +518,7 @@ endpoints:
         name: 'payment.*.note'
         description: 'payment note'
         required: false
-        example: non
+        example: maiores
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -528,7 +528,7 @@ endpoints:
         name: 'payment.*.cheque_number'
         description: ''
         required: false
-        example: tenetur
+        example: doloribus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -536,23 +536,23 @@ endpoints:
         custom: []
     cleanBodyParameters:
       location_id: 1
-      final_total: 481042.9366939
+      final_total: 450947910.46605
       transaction_date: '2020-5-7 15:20:22'
-      tax_rate_id: 14
-      expense_for: 13
-      contact_id: 8
-      expense_category_id: 3
-      expense_sub_category_id: 5
-      additional_notes: praesentium
+      tax_rate_id: 12
+      expense_for: 3
+      contact_id: 6
+      expense_category_id: 16
+      expense_sub_category_id: 1
+      additional_notes: non
       is_refund: 0
       is_recurring: 0
-      recur_interval: 9
+      recur_interval: 5
       recur_interval_type: months
       subscription_repeat_on: 15
-      subscription_no: nostrum
-      recur_repetitions: 19
+      subscription_no: et
+      recur_repetitions: 18
       payment:
-        - nam
+        - voluptatum
     fileParameters: []
     responses:
       -
@@ -591,7 +591,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer vcakZb86EhfeP53daD4gV16'
+      - 'Bearer b6fVvhacD5PZde364kEag18'
     controller: null
     method: null
     route: null
@@ -618,7 +618,7 @@ endpoints:
         name: id
         description: 'The ID of the expense.'
         required: true
-        example: quo
+        example: pariatur
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -635,7 +635,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: quo
+      id: pariatur
       expense: '59'
     queryParameters: []
     cleanQueryParameters: []
@@ -724,7 +724,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer aa4eE3k1df5v6gbDP86VchZ'
+      - 'Bearer 1P8c36Dkhfa6bveEd4Zag5V'
     controller: null
     method: null
     route: null
@@ -752,14 +752,14 @@ endpoints:
         name: id
         description: 'The ID of the expense.'
         required: true
-        example: recusandae
+        example: qui
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: recusandae
+      id: qui
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -767,7 +767,7 @@ endpoints:
         name: final_total
         description: 'Expense amount'
         required: false
-        example: 116585560.3
+        example: 1885313.8009
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -787,7 +787,7 @@ endpoints:
         name: tax_rate_id
         description: 'id of the tax rate applicable to the expense'
         required: false
-        example: 18
+        example: 14
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -797,7 +797,7 @@ endpoints:
         name: expense_for
         description: 'id of the user for which expense is created'
         required: false
-        example: 2
+        example: 6
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -807,7 +807,7 @@ endpoints:
         name: contact_id
         description: 'id of the contact(customer or supplier) for which expense is created'
         required: false
-        example: 3
+        example: 5
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -817,7 +817,7 @@ endpoints:
         name: expense_category_id
         description: 'id of the expense category'
         required: false
-        example: 1
+        example: 12
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -827,7 +827,7 @@ endpoints:
         name: expense_sub_category_id
         description: 'id of the expense sub-category'
         required: false
-        example: 7
+        example: 15
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -837,7 +837,7 @@ endpoints:
         name: additional_notes
         description: ''
         required: false
-        example: qui
+        example: cum
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -857,7 +857,7 @@ endpoints:
         name: recur_interval
         description: 'value of the interval expense will be regenerated'
         required: false
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -887,7 +887,7 @@ endpoints:
         name: subscription_no
         description: 'subscription number'
         required: false
-        example: odio
+        example: error
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -908,29 +908,29 @@ endpoints:
         description: 'payment lines for the expense'
         required: false
         example:
-          - quia
+          - ea
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanBodyParameters:
-      final_total: 116585560.3
+      final_total: 1885313.8009
       transaction_date: '2020-5-7 15:20:22'
-      tax_rate_id: 18
-      expense_for: 2
-      contact_id: 3
-      expense_category_id: 1
-      expense_sub_category_id: 7
-      additional_notes: qui
+      tax_rate_id: 14
+      expense_for: 6
+      contact_id: 5
+      expense_category_id: 12
+      expense_sub_category_id: 15
+      additional_notes: cum
       is_recurring: 0
-      recur_interval: 2
+      recur_interval: 16
       recur_interval_type: months
       subscription_repeat_on: 15
-      subscription_no: odio
+      subscription_no: error
       recur_repetitions: 17
       payment:
-        - quia
+        - ea
     fileParameters: []
     responses:
       -
@@ -969,7 +969,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer eZk1Vvdh8b3g6a6Pf4aD5cE'
+      - 'Bearer be3vfkg18PZVc64aahD65dE'
     controller: null
     method: null
     route: null
@@ -1038,7 +1038,7 @@ endpoints:
         name: expense_for
         description: 'id of the user for which expense is created'
         required: false
-        example: assumenda
+        example: dolorem
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1059,7 +1059,7 @@ endpoints:
       payment_status: paid
       start_date: '2018-06-25'
       end_date: '2018-06-25'
-      expense_for: assumenda
+      expense_for: dolorem
       per_page: 15
     bodyParameters: []
     cleanBodyParameters: []
@@ -1110,7 +1110,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer avcZa63eE1gfd48hb56DVkP'
+      - 'Bearer d8bkZevP6cD4a5aghf3VE61'
     controller: null
     method: null
     route: null
@@ -1198,7 +1198,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer av16dPfchZeV5gE8a3D4bk6'
+      - 'Bearer 4hDfkeEa6gdVcPvab6315Z8'
     controller: null
     method: null
     route: null

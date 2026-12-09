@@ -10,7 +10,7 @@
             <div class="id-card" id="id-card">
                 <!-- Gym Logo -->
                 <div class="gym-logo">
-                    <img src="{{ asset('img/logo-small.png') }}" alt="Gym Logo">
+                    <img src="{{ asset('uploads/cms/logo.png') }}" alt="KR Soft Pos">
                 </div>
 
                 <!-- Gym Details -->

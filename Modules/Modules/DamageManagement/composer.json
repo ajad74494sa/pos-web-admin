@@ -1,6 +1,6 @@
 {
     "name": "munshi/damagemanagement",
-    "description": "Comprehensive Damage Management Module for Ultimate POS - Track damaged products, manage dispatches to suppliers, and handle compensation claims",
+    "description": "Comprehensive Damage Management Module for KR Soft Pos - Track damaged products, manage dispatches to suppliers, and handle compensation claims",
     "version": "1.0.0",
     "type": "ultimatepos-module",
     "license": "Commercial",
