@@ -342,34 +342,36 @@ $(document).ready( function(){
         ]
     });
 
-    supplier_stock_report_table = $('#supplier_stock_report_table').DataTable({
-        processing: true,
-        serverSide: true,
-        fixedHeader:false,
-        'ajax': {
-            url: "{{action([\App\Http\Controllers\ContactController::class, 'getSupplierStockReport'], [$contact->id])}}",
-            data: function (d) {
-                d.location_id = $('#sr_location_id').val();
-            }
-        },
-        columns: [
-            { data: 'product_name', name: 'p.name'  },
-            { data: 'sub_sku', name: 'v.sub_sku'  },
-            { data: 'purchase_quantity', name: 'purchase_quantity', searchable: false},
-            { data: 'total_quantity_sold', name: 'total_quantity_sold', searchable: false},
-            { data: 'total_quantity_transfered', name: 'total_quantity_transfered', searchable: false},
-            { data: 'total_quantity_returned', name: 'total_quantity_returned', searchable: false},
-            { data: 'current_stock', name: 'current_stock', searchable: false},
-            { data: 'stock_price', name: 'stock_price', searchable: false}
-        ],
-        fnDrawCallback: function(oSettings) {
-            __currency_convert_recursively($('#supplier_stock_report_table'));
-        },
-    });
+    @if(in_array($contact->type, ['both', 'supplier']))
+        supplier_stock_report_table = $('#supplier_stock_report_table').DataTable({
+            processing: true,
+            serverSide: true,
+            fixedHeader:false,
+            'ajax': {
+                url: "{{action([\App\Http\Controllers\ContactController::class, 'getSupplierStockReport'], [$contact->id])}}",
+                data: function (d) {
+                    d.location_id = $('#sr_location_id').val();
+                }
+            },
+            columns: [
+                { data: 'product_name', name: 'p.name'  },
+                { data: 'sub_sku', name: 'v.sub_sku'  },
+                { data: 'purchase_quantity', name: 'purchase_quantity', searchable: false},
+                { data: 'total_quantity_sold', name: 'total_quantity_sold', searchable: false},
+                { data: 'total_quantity_transfered', name: 'total_quantity_transfered', searchable: false},
+                { data: 'total_quantity_returned', name: 'total_quantity_returned', searchable: false},
+                { data: 'current_stock', name: 'current_stock', searchable: false},
+                { data: 'stock_price', name: 'stock_price', searchable: false}
+            ],
+            fnDrawCallback: function(oSettings) {
+                __currency_convert_recursively($('#supplier_stock_report_table'));
+            },
+        });
 
-    $('#sr_location_id').change( function() {
-        supplier_stock_report_table.ajax.reload();
-    });
+        $('#sr_location_id').change( function() {
+            supplier_stock_report_table.ajax.reload();
+        });
+    @endif
 
     $('#contact_id').change( function() {
         if ($(this).val()) {
@@ -468,7 +470,7 @@ $(document).on('click', '#contact_payments_pagination a', function(e){
 
 function get_contact_payments(url = null) {
     if (!url) {
-        url = "{{action([\App\Http\Controllers\ContactController::class, 'getContactPayments'], [$contact->id])}}";
+        url = "{{action([\App\Http\Controllers\ContactController::class, 'getContactPayments'], [$contact_id])}}";
     }
     $.ajax({
         url: url,
@@ -531,7 +533,7 @@ $(document).on('click', '#send_ledger', function() {
 
     var location_id = $('#ledger_location').val();
 
-    var url = "{{action([\App\Http\Controllers\NotificationController::class, 'getTemplate'], [$contact->id, 'send_ledger'])}}" + '?start_date=' + start_date + '&end_date=' + end_date + '&format=' + format + '&location_id=' + location_id;
+    var url = "{{action([\App\Http\Controllers\NotificationController::class, 'getTemplate'], ['transaction_id' => $contact_id, 'template_for' => 'send_ledger'])}}" + '?start_date=' + start_date + '&end_date=' + end_date + '&format=' + format + '&location_id=' + location_id;
 
     $.ajax({
         url: url,

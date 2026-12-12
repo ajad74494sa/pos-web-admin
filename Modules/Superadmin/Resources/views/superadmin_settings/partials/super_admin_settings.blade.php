@@ -132,6 +132,28 @@
         <div class="clearfix"></div>
 
         <div class="col-xs-12">
+            <h4>@lang('superadmin::lang.customer_summary_sharing')</h4>
+            <p class="help-block">@lang('superadmin::lang.customer_summary_sharing_help')</p>
+            <div class="form-group">
+                <label>
+                    {!! Form::checkbox('auto_share_customer_summaries', 1, !empty($settings['auto_share_customer_summaries']), ['class' => 'input-icheck']) !!}
+                    @lang('superadmin::lang.auto_share_customer_summaries')
+                </label>
+            </div>
+        </div>
+
+        <div class="col-xs-12">
+            <h4>@lang('superadmin::lang.customer_access_approval')</h4>
+            <p class="help-block">@lang('superadmin::lang.customer_access_approval_help')</p>
+            <div class="form-group">
+                <label>
+                    {!! Form::checkbox('auto_approve_customer_access_requests', 1, $auto_approve_customer_access, ['class' => 'input-icheck']) !!}
+                    @lang('superadmin::lang.auto_approve_customer_access_requests')
+                </label>
+            </div>
+        </div>
+
+        <div class="col-xs-12">
             <p class="help-block"><i>{!! __('superadmin::lang.version_info', ['version' => $superadmin_version]) !!}</i></p>
         </div>
     </div>

@@ -189,14 +189,19 @@
             padding-inline-end: 48px;
         }
 
+        .login-form-card .login-password-input {
+            position: relative;
+        }
+
         .login-form-card #show_hide_icon {
-            top: 30px !important;
+            top: 50% !important;
             right: 10px !important;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 32px;
             height: 32px;
+            transform: translateY(-50%);
             padding: 0;
             border: 0;
             border-radius: 8px;
@@ -575,17 +580,19 @@
                                     @endif
                                 </div>
 
-                                <input
-                                    id="password" type="password" name="password" value="{{ $password }}" required autocomplete="current-password"
-                                    placeholder="@lang('lang_v1.password')" />
-                                <button type="button" id="show_hide_icon" class="show_hide_icon"
-                                    style="position: absolute;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-eye tw-w-6" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                        <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-                                        <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
-                                    </svg>
-                                </button>
+                                <div class="login-password-input">
+                                    <input
+                                        id="password" type="password" name="password" value="{{ $password }}" required autocomplete="current-password"
+                                        placeholder="@lang('lang_v1.password')" />
+                                    <button type="button" id="show_hide_icon" class="show_hide_icon"
+                                        style="position: absolute;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-eye tw-w-6" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                            <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+                                        </svg>
+                                    </button>
+                                </div>
                             </label>
                             @if ($errors->has('password'))
                                 <span class="help-block">

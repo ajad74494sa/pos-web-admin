@@ -208,7 +208,29 @@ class Contact extends Authenticatable
      */
     public static function customersDropdown($business_id, $prepend_none = true, $append_id = true)
     {
-        $all_contacts = Contact::where('contacts.business_id', $business_id)
+        $sharedContactIds = [];
+        if (auth()->check()) {
+            $permittedLocations = auth()->user()->permitted_locations($business_id);
+            if ($permittedLocations === 'all' || ! empty($permittedLocations)) {
+                $sharedAccess = DB::table('customer_location_access as access')
+                    ->join('customer_registry as registry', 'access.customer_registry_id', '=', 'registry.id')
+                    ->where('access.business_id', $business_id)
+                    ->where('access.status', 'approved');
+
+                if ($permittedLocations !== 'all') {
+                    $sharedAccess->whereIn('access.location_id', $permittedLocations);
+                }
+
+                $sharedContactIds = $sharedAccess->pluck('registry.canonical_contact_id')->all();
+            }
+        }
+
+        $all_contacts = Contact::where(function ($query) use ($business_id, $sharedContactIds) {
+            $query->where('contacts.business_id', $business_id);
+            if (! empty($sharedContactIds)) {
+                $query->orWhereIn('contacts.id', $sharedContactIds);
+            }
+        })
                         ->whereIn('contacts.type', ['customer', 'both'])
                         ->active();
 

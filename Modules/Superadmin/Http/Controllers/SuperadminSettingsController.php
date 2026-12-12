@@ -3,10 +3,12 @@
 namespace Modules\Superadmin\Http\Controllers;
 
 use App\System;
+use App\Services\CustomerSharingService;
 use App\Utils\BusinessUtil;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Modules\Superadmin\Entities\Package;
@@ -50,6 +52,8 @@ class SuperadminSettingsController extends Controller
         }
 
         $settings = System::pluck('value', 'key');
+        $auto_approve_customer_access = ! $settings->has(CustomerSharingService::AUTO_APPROVE_CUSTOMER_ACCESS_SETTING)
+            || (int) $settings[CustomerSharingService::AUTO_APPROVE_CUSTOMER_ACCESS_SETTING] === 1;
         $currencies = $this->businessUtil->allCurrencies();
         $trial_packages = Package::active()
             ->where('trial_days', '>', 0)
@@ -121,7 +125,8 @@ class SuperadminSettingsController extends Controller
                 'languages',
                 'default_values',
                 'backup_disk',
-                'cron_job_command'
+                'cron_job_command',
+                'auto_approve_customer_access'
             ));
     }
 
@@ -165,21 +170,39 @@ class SuperadminSettingsController extends Controller
                 return back()->with('status', $output);
             }
 
+            $autoSummarySharingWasEnabled = (int) System::getProperty(CustomerSharingService::AUTO_SHARE_SUMMARIES_SETTING) === 1;
             $system_settings = $request->only(['app_currency_id', 'invoice_business_name', 'email', 'invoice_business_landmark', 'invoice_business_zip', 'invoice_business_state', 'invoice_business_city', 'invoice_business_country', 'package_expiry_alert_days', 'superadmin_register_tc', 'welcome_email_subject', 'welcome_email_body', 'additional_js', 'additional_css', 'offline_payment_details', 'default_trial_package_id']);
 
             //Checkboxes
-            $checkboxes = ['enable_business_based_username', 'superadmin_enable_register_tc', 'allow_email_settings_to_businesses', 'enable_new_business_registration_notification', 'enable_new_subscription_notification', 'enable_welcome_email', 'enable_offline_payment'];
+            $checkboxes = [
+                'enable_business_based_username',
+                'superadmin_enable_register_tc',
+                'allow_email_settings_to_businesses',
+                'enable_new_business_registration_notification',
+                'enable_new_subscription_notification',
+                'enable_welcome_email',
+                'enable_offline_payment',
+                CustomerSharingService::AUTO_SHARE_SUMMARIES_SETTING,
+                CustomerSharingService::AUTO_APPROVE_CUSTOMER_ACCESS_SETTING,
+            ];
             $input = $request->input();
             foreach ($checkboxes as $checkbox) {
                 $system_settings[$checkbox] = ! empty($input[$checkbox]) ? 1 : 0;
             }
 
-            foreach ($system_settings as $key => $setting) {
-                System::updateOrCreate(
-                    ['key' => $key],
-                    ['value' => $setting]
-                            );
-            }
+            DB::transaction(function () use ($system_settings, $autoSummarySharingWasEnabled) {
+                foreach ($system_settings as $key => $setting) {
+                    System::updateOrCreate(
+                        ['key' => $key],
+                        ['value' => $setting]
+                    );
+                }
+
+                if (! $autoSummarySharingWasEnabled
+                    && (int) $system_settings[CustomerSharingService::AUTO_SHARE_SUMMARIES_SETTING] === 1) {
+                    app(CustomerSharingService::class)->autoShareSummariesForExistingApprovedAccess();
+                }
+            });
 
             $env_settings = $request->only(['APP_NAME', 'APP_TITLE',
                 'APP_LOCALE', 'MAIL_MAILER', 'MAIL_HOST', 'MAIL_PORT',
@@ -236,7 +259,10 @@ class SuperadminSettingsController extends Controller
                     'msg' => __('lang_v1.success'),
                 ];
             } else {
-                $output = ['success' => 0, 'msg' => 'Some setting could not be saved, make sure .env file has 644 permission & owned by www-data user'];
+                $output = [
+                    'success' => 0,
+                    'msg' => 'Unable to save .env settings. Ensure the file is writable by the PHP-FPM service account.',
+                ];
             }
         } catch (\Exception $e) {
             \Log::emergency('File:'.$e->getFile().'Line:'.$e->getLine().'Message:'.$e->getMessage());

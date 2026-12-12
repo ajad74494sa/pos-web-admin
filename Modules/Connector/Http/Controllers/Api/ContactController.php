@@ -5,6 +5,9 @@ namespace Modules\Connector\Http\Controllers\Api;
 use App\Contact;
 use App\Utils\ContactUtil;
 use App\Utils\TransactionUtil;
+use App\Services\CustomerSharingService;
+use App\CustomerRegistry;
+use App\CustomerLocationAccess;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
@@ -22,6 +25,7 @@ class ContactController extends ApiController
     protected $contactUtil;
 
     protected $transactionUtil;
+    protected $customerSharingService;
 
     /**
      * Constructor
@@ -31,10 +35,12 @@ class ContactController extends ApiController
      */
     public function __construct(
         ContactUtil $contactUtil,
-        TransactionUtil $transactionUtil
+        TransactionUtil $transactionUtil,
+        CustomerSharingService $customerSharingService
     ) {
         $this->contactUtil = $contactUtil;
         $this->transactionUtil = $transactionUtil;
+        $this->customerSharingService = $customerSharingService;
     }
 
     /**
@@ -297,6 +303,22 @@ class ContactController extends ApiController
 
         $query = Contact::where('business_id', $business_id);
 
+        if ($type == 'customer') {
+            $sharedRegistryIds = CustomerLocationAccess::where('business_id', $business_id)
+                ->where('status', 'approved')
+                ->when(request()->filled('location_id'), function ($accessQuery) {
+                    $accessQuery->where('location_id', request()->input('location_id'));
+                })
+                ->pluck('customer_registry_id');
+            $sharedContactIds = CustomerRegistry::whereIn('id', $sharedRegistryIds)
+                ->pluck('canonical_contact_id');
+
+            $query = Contact::where(function ($scope) use ($business_id, $sharedContactIds) {
+                $scope->where('business_id', $business_id)
+                    ->orWhereIn('contacts.id', $sharedContactIds);
+            });
+        }
+
         if ($type == 'supplier') {
             $query->onlySuppliers();
         } elseif ($type == 'customer') {
@@ -410,6 +432,56 @@ class ContactController extends ApiController
                 'supplier_business_name' => 'required_if:type,supplier',
             ]);
 
+            $customerLocationId = null;
+            if (in_array($request->input('type'), ['customer', 'both'])) {
+                $business_id = Auth::user()->business_id;
+                if ($request->filled('location_id')) {
+                    $location_id = (int) $request->input('location_id');
+                } else {
+                    $permittedLocations = Auth::user()->permitted_locations($business_id);
+                    if (is_array($permittedLocations) && count($permittedLocations) > 0) {
+                        $location_id = (int) $permittedLocations[0];
+                    } else {
+                        $location_id = (int) \App\BusinessLocation::where('business_id', $business_id)
+                            ->value('id');
+                    }
+                }
+
+                if (! $location_id) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'location_id' => 'A valid active location is required.',
+                    ]);
+                }
+                $customerLocationId = $location_id;
+                $this->customerSharingService->validateLocation($business_id, $location_id);
+
+                $resolved = $this->customerSharingService->resolveByPhone(
+                    $request->input('mobile'),
+                    $business_id,
+                    $location_id
+                );
+
+                if ($resolved['found']) {
+                    if ($resolved['access_status'] === 'approved') {
+                        $contact = \App\Contact::findOrFail($resolved['customer_id']);
+
+                        return (new CommonResource($contact))->additional([
+                            'status' => 'existing_customer',
+                            'access_status' => 'approved',
+                            'customer_registry_id' => $resolved['customer_registry_id'],
+                            'message' => 'Existing customer found. No duplicate was created.',
+                        ]);
+                    }
+
+                    return response()->json([
+                        'status' => 'access_pending',
+                        'access_status' => 'pending',
+                        'customer_registry_id' => $resolved['customer_registry_id'],
+                        'message' => 'Customer exists in another business. Access approval is required.',
+                    ], 202);
+                }
+            }
+
             $input = $request->only(['type', 'supplier_business_name',
                 'prefix', 'first_name', 'middle_name', 'last_name', 'tax_number', 'pay_term_number', 'pay_term_type', 'mobile', 'landline', 'alternate_number', 'city', 'state', 'country', 'address_line_1', 'address_line_2', 'customer_group_id', 'zip_code', 'contact_id', 'custom_field1', 'custom_field2', 'custom_field3', 'custom_field4', 'email', 'shipping_address', 'position', 'dob', ]);
             $input['business_id'] = Auth::user()->business_id;
@@ -440,6 +512,13 @@ class ContactController extends ApiController
                 $output['data'] = $lead;
             } else {
                 $output = $this->contactUtil->createNewContact($input);
+            }
+
+            if (in_array($request->input('type'), ['customer', 'both']) && $customerLocationId) {
+                $this->customerSharingService->registerNewContact(
+                    $output['data'],
+                    $customerLocationId
+                );
             }
 
             DB::commit();
@@ -537,14 +616,29 @@ class ContactController extends ApiController
         $business_id = $user->business_id;
         $contact_ids = explode(',', $contact_ids);
 
-        $query = $this->contactUtil->getContactQuery($business_id, 'both', $contact_ids);
-        $contacts = $query->get();
+        if (request()->filled('location_id')) {
+            $sharedRegistryIds = CustomerLocationAccess::where('business_id', $business_id)
+                ->where('location_id', request()->input('location_id'))
+                ->where('status', 'approved')
+                ->pluck('customer_registry_id');
+            $sharedContactIds = CustomerRegistry::whereIn('id', $sharedRegistryIds)
+                ->pluck('canonical_contact_id')
+                ->all();
+            $contact_ids = array_values(array_unique(array_merge($contact_ids, $sharedContactIds)));
+        }
+
+        if (request()->filled('location_id')) {
+            $contacts = Contact::whereIn('id', $contact_ids)->get();
+        } else {
+            $query = $this->contactUtil->getContactQuery($business_id, 'both', $contact_ids);
+            $contacts = $query->get();
+        }
 
         foreach ($contacts as $key => $value) {
-            $contacts[$key]->purchase_due = $value->total_purchase - $value->total_purchase_paid;
-            $contacts[$key]->sell_due = $value->total_invoice - $value->invoice_received;
-            $contacts[$key]->purchase_return_due = $value->total_purchase_return - $value->purchase_return_paid;
-            $contacts[$key]->sell_return_due = $value->total_sell_return - $value->sell_return_paid;
+            $contacts[$key]->purchase_due = (float) ($value->total_purchase ?? 0) - (float) ($value->total_purchase_paid ?? 0);
+            $contacts[$key]->sell_due = (float) ($value->total_invoice ?? 0) - (float) ($value->invoice_received ?? 0);
+            $contacts[$key]->purchase_return_due = (float) ($value->total_purchase_return ?? 0) - (float) ($value->purchase_return_paid ?? 0);
+            $contacts[$key]->sell_return_due = (float) ($value->total_sell_return ?? 0) - (float) ($value->sell_return_paid ?? 0);
         }
 
         return CommonResource::collection($contacts);
@@ -652,6 +746,28 @@ class ContactController extends ApiController
                 }
             }
 
+            if ($request->filled('mobile')) {
+                $location = \App\BusinessLocation::where('business_id', $business_id)->first();
+                $region = \App\CustomerRegistry::countryToRegion($location ? $location->country : null);
+                $normalized = \App\CustomerRegistry::normalizePhone($request->input('mobile'), $region);
+                if (! $normalized) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'mobile' => 'A valid mobile number is required.',
+                    ]);
+                }
+                $updates['phone_normalized'] = $normalized;
+
+                $existing = \App\Contact::where('phone_normalized', $normalized)
+                    ->where('id', '!=', $id)
+                    ->where('business_id', $business_id)
+                    ->exists();
+                if ($existing) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'mobile' => 'This mobile number already belongs to an existing customer in this business.',
+                    ]);
+                }
+            }
+
             if (! empty($input['prefix'])) {
                 $name_array[] = $input['prefix'];
             }
@@ -688,6 +804,76 @@ class ContactController extends ApiController
 
             return $this->otherExceptions($e);
         }
+    }
+
+    /**
+     * Resolve an existing customer before creating a new record.
+     */
+    public function resolveCustomer(Request $request)
+    {
+        $request->validate([
+            'phone' => 'required|string',
+            'location_id' => 'required|integer',
+        ]);
+
+        $businessId = Auth::user()->business_id;
+        $locationId = (int) $request->input('location_id');
+        $this->customerSharingService->validateLocation($businessId, $locationId);
+
+        $result = $this->customerSharingService->resolveByPhone(
+            $request->input('phone'),
+            $businessId,
+            $locationId,
+            $request->input('permissions', ['view', 'sell', 'payment'])
+        );
+
+        return response()->json([
+            'data' => $result,
+        ], $result['found'] ? 200 : 404);
+    }
+
+    /**
+     * Approve a pending customer access request.
+     */
+    public function approveCustomerAccess(Request $request, $customerRegistryId)
+    {
+        $request->validate([
+            'location_id' => 'required|integer',
+        ]);
+
+        $businessId = Auth::user()->business_id;
+        $locationId = (int) $request->input('location_id');
+        $this->customerSharingService->validateLocation($businessId, $locationId);
+
+        $access = $this->customerSharingService->approve(
+            (int) $customerRegistryId,
+            $businessId,
+            $locationId
+        );
+
+        return response()->json(['data' => $access]);
+    }
+
+    /**
+     * Revoke a customer's location access.
+     */
+    public function revokeCustomerAccess(Request $request, $customerRegistryId)
+    {
+        $request->validate([
+            'location_id' => 'required|integer',
+        ]);
+
+        $businessId = Auth::user()->business_id;
+        $locationId = (int) $request->input('location_id');
+        $this->customerSharingService->validateLocation($businessId, $locationId);
+
+        $access = $this->customerSharingService->revoke(
+            (int) $customerRegistryId,
+            $businessId,
+            $locationId
+        );
+
+        return response()->json(['data' => $access]);
     }
 
     /**

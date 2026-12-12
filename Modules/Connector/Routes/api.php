@@ -8,6 +8,9 @@ Route::middleware('auth:api', 'timezone')->prefix('connector/api')->group(functi
     Route::resource('contactapi', Modules\Connector\Http\Controllers\Api\ContactController::class)->only('index', 'show', 'store', 'update');
 
     Route::post('contactapi-payment', [Modules\Connector\Http\Controllers\Api\ContactController::class, 'contactPay']);
+    Route::post('customers/resolve-phone', [Modules\Connector\Http\Controllers\Api\ContactController::class, 'resolveCustomer']);
+    Route::post('customers/{customer_registry}/approve-access', [Modules\Connector\Http\Controllers\Api\ContactController::class, 'approveCustomerAccess']);
+    Route::post('customers/{customer_registry}/revoke-access', [Modules\Connector\Http\Controllers\Api\ContactController::class, 'revokeCustomerAccess']);
 
     Route::resource('unit', Modules\Connector\Http\Controllers\Api\UnitController::class)->only('index', 'show');
 

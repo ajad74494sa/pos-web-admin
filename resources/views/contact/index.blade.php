@@ -3,11 +3,11 @@
 @php
     $api_key = env('GOOGLE_MAP_API_KEY');
 @endphp
-@if (!empty($api_key))
-    @section('css')
+@section('css')
+    @if (!empty($api_key))
         @include('contact.partials.google_map_styles')
-    @endsection
-@endif
+    @endif
+@endsection
 @section('content')
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -218,6 +218,9 @@
                                 <td></td>
                                 <td></td>
                                 <td></td>
+                                @if ($type == 'customer')
+                                    <td></td>
+                                @endif
                                 <td @if ($type == 'supplier') colspan="6"
                             @elseif($type == 'customer')
                                 @if ($reward_enabled)

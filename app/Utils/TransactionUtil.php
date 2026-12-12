@@ -5949,6 +5949,13 @@ class TransactionUtil extends Util
         )
             ->leftJoin('business_locations as bl', 't.location_id', '=', 'bl.id')
             ->where('transaction_payments.payment_for', $contact_id)
+            ->where(function ($query) use ($business_id) {
+                $query->where('transaction_payments.business_id', $business_id)
+                    ->orWhere(function ($legacyQuery) use ($business_id) {
+                        $legacyQuery->whereNull('transaction_payments.business_id')
+                            ->where('t.business_id', $business_id);
+                    });
+            })
             // use to not diaplay expense in payment list in ledger
             ->where(function ($query) {
                 $query->where('t.type', '!=', 'expense')

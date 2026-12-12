@@ -22,6 +22,10 @@ use Illuminate\Http\Request;
 use Spatie\Activitylog\Models\Activity;
 use Yajra\DataTables\Facades\DataTables;
 use App\Events\ContactCreatedOrModified;
+use App\Services\CustomerSharingService;
+use App\CustomerLocationAccess;
+use App\CustomerRegistry;
+use App\CustomerBusinessSummaryShare;
 
 class ContactController extends Controller
 {
@@ -34,6 +38,7 @@ class ContactController extends Controller
     protected $moduleUtil;
 
     protected $notificationUtil;
+    protected $customerSharingService;
 
     /**
      * Constructor
@@ -46,13 +51,15 @@ class ContactController extends Controller
         ModuleUtil $moduleUtil,
         TransactionUtil $transactionUtil,
         NotificationUtil $notificationUtil,
-        ContactUtil $contactUtil
+        ContactUtil $contactUtil,
+        CustomerSharingService $customerSharingService
     ) {
         $this->commonUtil = $commonUtil;
         $this->contactUtil = $contactUtil;
         $this->moduleUtil = $moduleUtil;
         $this->transactionUtil = $transactionUtil;
         $this->notificationUtil = $notificationUtil;
+        $this->customerSharingService = $customerSharingService;
     }
 
     /**
@@ -148,6 +155,10 @@ class ContactController extends Controller
             ->addColumn(
                 'action',
                 function ($row) {
+                    if ((int) $row->business_id !== (int) request()->session()->get('user.business_id')) {
+                        return '<span class="label label-info">Shared</span>';
+                    }
+
                     $html = '<div class="btn-group">
                     <button type="button" class="tw-dw-btn tw-dw-btn-xs tw-dw-btn-outline  tw-dw-btn-info tw-w-max  dropdown-toggle" 
                         data-toggle="dropdown" aria-expanded="false">'.
@@ -293,7 +304,21 @@ class ContactController extends Controller
 
         $is_admin = $this->contactUtil->is_admin(auth()->user());
 
-        $query = $this->contactUtil->getContactQuery($business_id, 'customer');
+        $sharedContactIds = [];
+        $permittedLocations = auth()->user()->permitted_locations($business_id);
+        if ($permittedLocations === 'all' || ! empty($permittedLocations)) {
+            $sharedRegistryIds = CustomerLocationAccess::where('business_id', $business_id)
+                ->where('status', 'approved')
+                ->when($permittedLocations !== 'all', function ($accessQuery) use ($permittedLocations) {
+                    $accessQuery->whereIn('location_id', $permittedLocations);
+                })
+                ->pluck('customer_registry_id');
+            $sharedContactIds = CustomerRegistry::whereIn('id', $sharedRegistryIds)
+                ->pluck('canonical_contact_id')
+                ->all();
+        }
+
+        $query = $this->contactUtil->getContactQuery($business_id, 'customer', [], $sharedContactIds);
 
         if (request()->has('has_sell_due')) {
             $query->havingRaw('(COALESCE(total_invoice, 0) - COALESCE(invoice_received, 0) - COALESCE(total_ledger_discount, 0) - COALESCE(total_sell_return, 0) + COALESCE(sell_return_paid, 0)) > 0');
@@ -375,6 +400,7 @@ class ContactController extends Controller
             ->addColumn(
                 'action',
                 function ($row) {
+                    $isSharedContact = (int) $row->business_id !== (int) request()->session()->get('user.business_id');
                     $html = '<div class="btn-group">
                     <button type="button" class="tw-dw-btn tw-dw-btn-xs tw-dw-btn-outline  tw-dw-btn-info tw-w-max dropdown-toggle" 
                         data-toggle="dropdown" aria-expanded="false">'.
@@ -393,14 +419,14 @@ class ContactController extends Controller
                     if (auth()->user()->can('customer.view') || auth()->user()->can('customer.view_own')) {
                         $html .= '<li><a href="'.action([\App\Http\Controllers\ContactController::class, 'show'], [$row->id]).'"><i class="fas fa-eye" aria-hidden="true"></i>'.__('messages.view').'</a></li>';
                     }
-                    if (auth()->user()->can('customer.update')) {
+                    if (! $isSharedContact && auth()->user()->can('customer.update')) {
                         $html .= '<li><a href="'.action([\App\Http\Controllers\ContactController::class, 'edit'], [$row->id]).'" class="edit_contact_button"><i class="glyphicon glyphicon-edit"></i>'.__('messages.edit').'</a></li>';
                     }
-                    if (! $row->is_default && auth()->user()->can('customer.delete')) {
+                    if (! $isSharedContact && ! $row->is_default && auth()->user()->can('customer.delete')) {
                         $html .= '<li><a href="'.action([\App\Http\Controllers\ContactController::class, 'destroy'], [$row->id]).'" class="delete_contact_button"><i class="glyphicon glyphicon-trash"></i>'.__('messages.delete').'</a></li>';
                     }
 
-                    if (auth()->user()->can('customer.update')) {
+                    if (! $isSharedContact && auth()->user()->can('customer.update')) {
                     if(!$row->is_default){
                         $html .= '<li><a href="'.action([\App\Http\Controllers\ContactController::class, 'updateStatus'], [$row->id]).'"class="update_contact_status"><i class="fas fa-power-off"></i>';
 
@@ -466,11 +492,19 @@ class ContactController extends Controller
                 return $html;
             })
             ->editColumn('balance', function ($row) {
+                if ((int) $row->business_id !== (int) request()->session()->get('user.business_id')) {
+                    return '<span data-orig-value="0">'.$this->transactionUtil->num_f(0, true).'</span>';
+                }
+
                 $html = '<span data-orig-value="'.$row->balance.'">'.$this->transactionUtil->num_f($row->balance, true).'</span>';
 
                 return $html;
             })
             ->editColumn('credit_limit', function ($row) {
+                if ((int) $row->business_id !== (int) request()->session()->get('user.business_id')) {
+                    return '-';
+                }
+
                 $html = __('lang_v1.no_limit');
                 if (! is_null($row->credit_limit)) {
                     $html = '<span data-orig-value="'.$row->credit_limit.'">'.$this->transactionUtil->num_f($row->credit_limit, true).'</span>';
@@ -486,8 +520,11 @@ class ContactController extends Controller
             ')
             ->editColumn('name', function ($row) {
                 $name = e($row->name);
+                if ((int) $row->business_id !== (int) request()->session()->get('user.business_id')) {
+                    $name .= ' <small class="label label-info">Shared</small>';
+                }
                 if ($row->contact_status == 'inactive') {
-                    $name = e($row->name).' <small class="label pull-right bg-red no-print">'.__('lang_v1.inactive').'</small>';
+                    $name .= ' <small class="label pull-right bg-red no-print">'.__('lang_v1.inactive').'</small>';
                 }
 
                 if (! empty($row->converted_by)) {
@@ -527,6 +564,125 @@ class ContactController extends Controller
 
         return $contacts->rawColumns(['action', 'opening_balance', 'credit_limit', 'pay_term', 'due', 'return_due', 'name', 'balance'])
                         ->make(true);
+    }
+
+    public function customerBusinessSummary(int $registryId, int $businessId)
+    {
+        if (! auth()->user()->can('customer.view') && ! auth()->user()->can('customer.view_own')) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $viewerBusinessId = (int) request()->session()->get('user.business_id');
+        $registry = CustomerRegistry::with('canonicalContact')->findOrFail($registryId);
+        $viewerIsRegistryOwner = (int) $registry->owner_business_id === $viewerBusinessId;
+        $permittedLocations = auth()->user()->permitted_locations($viewerBusinessId);
+        $viewerAccess = $viewerIsRegistryOwner || CustomerLocationAccess::where('customer_registry_id', $registryId)
+                ->where('business_id', $viewerBusinessId)
+                ->where('status', 'approved')
+                ->when($permittedLocations !== 'all', function ($query) use ($permittedLocations) {
+                    $query->whereIn('location_id', $permittedLocations);
+                })
+                ->exists();
+
+        if (! $viewerAccess) {
+            abort(403, 'You do not have access to this customer.');
+        }
+
+        if (! auth()->user()->can('customer.view')) {
+            if ($businessId !== $viewerBusinessId || ! auth()->user()->can('customer.view_own')) {
+                abort(403, 'Unauthorized action.');
+            }
+
+            $assignedContactIds = auth()->user()->contactAccess->pluck('id')->all();
+            $canViewOwnContact = Contact::where('business_id', $viewerBusinessId)
+                ->where('customer_registry_id', $registryId)
+                ->where(function ($query) use ($assignedContactIds) {
+                    $query->where('created_by', auth()->id());
+                    if ($assignedContactIds) {
+                        $query->orWhereIn('id', $assignedContactIds);
+                    }
+                })
+                ->exists();
+            if (! $canViewOwnContact) {
+                abort(403, 'Unauthorized action.');
+            }
+        }
+
+        $sourceBusiness = Business::findOrFail($businessId);
+        $sourceIsAssociated = (int) $registry->owner_business_id === $businessId
+            || CustomerLocationAccess::where('customer_registry_id', $registryId)
+                ->where('business_id', $businessId)
+                ->where('status', 'approved')
+                ->exists();
+
+        if (! $sourceIsAssociated) {
+            abort(404);
+        }
+
+        if ($businessId !== $viewerBusinessId && ! CustomerBusinessSummaryShare::where('customer_registry_id', $registryId)
+            ->where('source_business_id', $businessId)
+            ->where('recipient_business_id', $viewerBusinessId)
+            ->where('status', 'approved')
+            ->exists()) {
+            abort(403, 'This business has not shared its financial summary.');
+        }
+
+        $contactIds = Contact::where('business_id', $businessId)
+            ->where('customer_registry_id', $registryId)
+            ->whereIn('type', ['customer', 'both'])
+            ->pluck('id')
+            ->all();
+        if ($registry->canonicalContact) {
+            $contactIds[] = $registry->canonical_contact_id;
+        }
+        $contactIds = array_values(array_unique(array_map('intval', $contactIds)));
+
+        $sales = Transaction::where('business_id', $businessId)
+            ->whereIn('contact_id', $contactIds)
+            ->where('type', 'sell')
+            ->where('status', 'final');
+        $totalSales = (float) (clone $sales)->sum('final_total');
+        $saleCount = (clone $sales)->count();
+        $totalPaid = (float) DB::table('transaction_payments as tp')
+            ->join('transactions as t', 't.id', '=', 'tp.transaction_id')
+            ->where('t.business_id', $businessId)
+            ->whereIn('t.contact_id', $contactIds)
+            ->where('t.type', 'sell')
+            ->where('t.status', 'final')
+            ->selectRaw('COALESCE(SUM(IF(tp.is_return = 1, -tp.amount, tp.amount)), 0) as total')
+            ->value('total');
+        $totalReturns = (float) Transaction::where('business_id', $businessId)
+            ->whereIn('contact_id', $contactIds)
+            ->where('type', 'sell_return')
+            ->sum('final_total');
+        $returnPayments = (float) DB::table('transaction_payments as tp')
+            ->join('transactions as t', 't.id', '=', 'tp.transaction_id')
+            ->where('t.business_id', $businessId)
+            ->whereIn('t.contact_id', $contactIds)
+            ->where('t.type', 'sell_return')
+            ->sum('tp.amount');
+        $ledgerDiscount = (float) Transaction::where('business_id', $businessId)
+            ->whereIn('contact_id', $contactIds)
+            ->where('type', 'ledger_discount')
+            ->sum('final_total');
+        $balanceDue = $totalSales - $totalPaid - $ledgerDiscount - $totalReturns + $returnPayments;
+        $recentSales = (clone $sales)
+            ->orderByDesc('transaction_date')
+            ->limit(10)
+            ->get(['invoice_no', 'transaction_date', 'final_total', 'payment_status']);
+        $contact = $registry->canonicalContact;
+
+        return view('contact.customer_business_summary', compact(
+            'registry',
+            'sourceBusiness',
+            'businessId',
+            'contact',
+            'saleCount',
+            'totalSales',
+            'totalPaid',
+            'balanceDue',
+            'recentSales'
+        ));
     }
 
     /**
@@ -631,8 +787,62 @@ class ContactController extends Controller
             $input['credit_limit'] = $request->input('credit_limit') != '' ? $this->commonUtil->num_uf($request->input('credit_limit')) : null;
             $input['opening_balance'] = $this->commonUtil->num_uf($request->input('opening_balance'));
 
+            $customerLocationId = null;
+            if (in_array($input['type'], ['customer', 'both'])) {
+                $locationId = (int) $request->input('location_id');
+                if (! $locationId) {
+                    $permittedLocations = auth()->user()->permitted_locations($business_id);
+                    if (is_array($permittedLocations) && count($permittedLocations) > 0) {
+                        $locationId = (int) $permittedLocations[0];
+                    } else {
+                        $locationId = (int) \App\BusinessLocation::where('business_id', $business_id)->value('id');
+                    }
+                }
+
+                if (! $locationId) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'location_id' => 'A valid active location is required.',
+                    ]);
+                }
+                $customerLocationId = $locationId;
+
+                $resolved = $this->customerSharingService->resolveByPhone(
+                    $input['mobile'],
+                    $business_id,
+                    $locationId
+                );
+
+                if ($resolved['found']) {
+                    if ($resolved['access_status'] === 'approved') {
+                        $existingContact = \App\Contact::find($resolved['customer_id']);
+
+                        return [
+                            'success' => true,
+                            'existing' => true,
+                            'data' => $existingContact,
+                            'msg' => 'Existing customer found. No duplicate was created.',
+                        ];
+                    }
+
+                    return [
+                        'success' => false,
+                        'existing' => true,
+                        'access_pending' => true,
+                        'customer_registry_id' => $resolved['customer_registry_id'],
+                        'msg' => 'Customer exists in another business. Access approval is required.',
+                    ];
+                }
+            }
+
             DB::beginTransaction();
             $output = $this->contactUtil->createNewContact($input);
+
+            if (in_array($input['type'], ['customer', 'both']) && $customerLocationId) {
+                $this->customerSharingService->registerNewContact(
+                    $output['data'],
+                    $customerLocationId
+                );
+            }
 
             event(new ContactCreatedOrModified($input, 'added'));
 
@@ -667,7 +877,40 @@ class ContactController extends Controller
 
         $business_id = request()->session()->get('user.business_id');
         $contact = $this->contactUtil->getContactInfo($business_id, $id);
+        $isSharedContact = false;
+        if (! $contact) {
+            $registry = CustomerRegistry::where('canonical_contact_id', $id)
+                ->where('status', 'active')
+                ->first();
 
+            if ($registry) {
+                if (! auth()->user()->can('customer.view') && ! auth()->user()->can('customer.view_own')) {
+                    abort(403, 'Unauthorized action.');
+                }
+
+                $permittedLocations = auth()->user()->permitted_locations($business_id);
+                $access = CustomerLocationAccess::where('customer_registry_id', $registry->id)
+                    ->where('business_id', $business_id)
+                    ->where('status', 'approved')
+                    ->when($permittedLocations !== 'all', function ($query) use ($permittedLocations) {
+                        $query->whereIn('location_id', $permittedLocations);
+                    })
+                    ->exists();
+
+                if (! $access) {
+                    abort(404);
+                }
+
+                $contact = $this->contactUtil->getContactInfo($business_id, $id, true);
+                $isSharedContact = true;
+            }
+        }
+
+        if (! $contact) {
+            abort(404);
+        }
+
+        $contact_id = $id;
         $is_selected_contacts = User::isSelectedContacts(auth()->user()->id);
         $user_contacts = [];
         if ($is_selected_contacts) {
@@ -699,13 +942,15 @@ class ContactController extends Controller
 
         $contact_view_tabs = $this->moduleUtil->getModuleData('get_contact_view_tabs');
 
-        $activities = Activity::forSubject($contact)
-           ->with(['causer', 'subject'])
-           ->latest()
-           ->get();
+        $activities = $isSharedContact
+            ? collect()
+            : Activity::forSubject($contact)
+                ->with(['causer', 'subject'])
+                ->latest()
+                ->get();
 
         return view('contact.show')
-             ->with(compact('contact', 'reward_enabled', 'contact_dropdown', 'business_locations', 'view_type', 'contact_view_tabs', 'activities'));
+             ->with(compact('contact', 'contact_id', 'reward_enabled', 'contact_dropdown', 'business_locations', 'view_type', 'contact_view_tabs', 'activities'));
     }
 
     /**

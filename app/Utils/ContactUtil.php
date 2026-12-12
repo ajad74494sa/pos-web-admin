@@ -68,11 +68,18 @@ class ContactUtil extends Util
      * @param  int  $contact_id
      * @return array
      */
-    public function getContactInfo($business_id, $contact_id)
+    public function getContactInfo($business_id, $contact_id, $includeShared = false)
     {
-        $contact = Contact::where('contacts.id', $contact_id)
-                    ->where('contacts.business_id', $business_id)
-                    ->leftjoin('transactions AS t', 'contacts.id', '=', 't.contact_id')
+        $contactQuery = Contact::where('contacts.id', $contact_id);
+        if (! $includeShared) {
+            $contactQuery->where('contacts.business_id', $business_id);
+        }
+
+        $contact = $contactQuery
+                    ->leftJoin('transactions AS t', function ($join) use ($business_id) {
+                        $join->on('contacts.id', '=', 't.contact_id')
+                            ->where('t.business_id', '=', $business_id);
+                    })
                     ->with(['business'])
                     ->select(
                         DB::raw("SUM(IF(t.type = 'purchase', final_total, 0)) as total_purchase"),
@@ -211,11 +218,31 @@ class ContactUtil extends Util
         return $output;
     }
 
-    public function getContactQuery($business_id, $type, $contact_ids = [])
+    public function getContactQuery($business_id, $type, $contact_ids = [], $shared_contact_ids = [])
     {
-        $query = Contact::leftjoin('transactions AS t', 'contacts.id', '=', 't.contact_id')
-                    ->leftjoin('customer_groups AS cg', 'contacts.customer_group_id', '=', 'cg.id')
-                    ->where('contacts.business_id', $business_id);
+        $query = Contact::query();
+
+        if (! empty($shared_contact_ids)) {
+            $query->leftJoin('transactions AS t', function ($join) use ($business_id) {
+                $join->on('contacts.id', '=', 't.contact_id')
+                    ->where('t.business_id', '=', $business_id);
+            })->leftJoin('customer_groups AS cg', function ($join) use ($business_id) {
+                $join->on('contacts.customer_group_id', '=', 'cg.id')
+                    ->where('cg.business_id', '=', $business_id);
+            })->where(function ($contactQuery) use ($business_id, $shared_contact_ids) {
+                $contactQuery->where('contacts.business_id', $business_id)
+                    ->orWhereIn('contacts.id', $shared_contact_ids);
+            });
+        } else {
+            $query->leftJoin('transactions AS t', function ($join) use ($business_id) {
+                $join->on('contacts.id', '=', 't.contact_id')
+                    ->where('t.business_id', '=', $business_id);
+            })->leftjoin('customer_groups AS cg', function ($join) use ($business_id) {
+                $join->on('contacts.customer_group_id', '=', 'cg.id')
+                    ->where('cg.business_id', '=', $business_id);
+            })
+                ->where('contacts.business_id', $business_id);
+        }
 
         if ($type == 'supplier') {
             $query->onlySuppliers();
