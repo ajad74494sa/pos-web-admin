@@ -1,16 +1,16 @@
-name: Superadmin
+name: 'Attendance management'
 description: ''
 endpoints:
   -
     httpMethods:
       - GET
-    uri: connector/api/active-subscription
+    uri: 'connector/api/get-attendance/{user_id}'
     metadata:
-      groupName: Superadmin
+      groupName: 'Attendance management'
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'If SaaS installed get active subscription details, else return the enabled modules details in package_details'
+      title: 'Get Attendance'
       description: ''
       authenticated: true
       custom: []
@@ -18,8 +18,19 @@ endpoints:
       Authorization: 'Bearer {access_token}'
       Content-Type: application/json
       Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
+    urlParameters:
+      user_id:
+        name: user_id
+        description: 'id of the user'
+        required: true
+        example: '1'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      user_id: '1'
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -31,33 +42,17 @@ endpoints:
         content: |-
           {
           "data": {
-          "id": 1,
+          "id": 4,
+          "user_id": 1,
           "business_id": 1,
-          "package_id": 3,
-          "start_date": "2020-09-05 00:00:00",
-          "trial_end_date": "2020-09-15",
-          "end_date": "2020-10-05 00:00:00",
-          "package_price": "599.9900",
-          "package_details": {
-          "location_count": 0,
-          "user_count": 0,
-          "product_count": 0,
-          "invoice_count": 0,
-          "name": "Unlimited",
-          "woocommerce_module": 1,
-          "essentials_module": 1
-          },
-          "created_id": 1,
-          "paid_via": "stripe",
-          "payment_transaction_id": "ch_1CuLdQAhokBpT93LVZNg2At6",
-          "status": "approved",
-          "deleted_at": null,
-          "created_at": "2018-08-01 07:49:09",
-          "updated_at": "2018-08-01 07:49:09",
-          "locations_created": 1,
-          "users_created": 6,
-          "products_created": 2,
-          "invoices_created": 1
+          "clock_in_time": "2020-09-12 13:13:00",
+          "clock_out_time": "2020-09-12 13:15:00",
+          "essentials_shift_id": 3,
+          "ip_address": null,
+          "clock_in_note": "test clock in from api",
+          "clock_out_note": "test clock out from api",
+          "created_at": "2020-09-12 13:14:39",
+          "updated_at": "2020-09-12 13:15:39"
           }
           }
         headers: []
@@ -67,22 +62,22 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer DahV3Ee1c65PfZab64vk8gd'
+      - 'Bearer Z815Va46vgfdEabe3hD6kPc'
     controller: null
     method: null
     route: null
     custom: []
   -
     httpMethods:
-      - GET
-    uri: connector/api/packages
+      - POST
+    uri: connector/api/clock-in
     metadata:
-      groupName: Superadmin
+      groupName: 'Attendance management'
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Get Superadmin Package List'
-      description: ''
+      title: 'Clock In'
+      description: '[User must have "essentials.allow_users_for_attendance_from_api" permission to Clock in]'
       authenticated: true
       custom: []
     headers:
@@ -93,6 +88,250 @@ endpoints:
     cleanUrlParameters: []
     queryParameters: []
     cleanQueryParameters: []
+    bodyParameters:
+      user_id:
+        name: user_id
+        description: 'id of the user'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      clock_in_time:
+        name: clock_in_time
+        description: 'Clock in time.If not given current date time will be used Fromat: Y-m-d H:i:s'
+        required: false
+        example: '2000-06-13 13:13:00'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      clock_in_note:
+        name: clock_in_note
+        description: 'Clock in note.'
+        required: false
+        example: qui
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      ip_address:
+        name: ip_address
+        description: 'IP address.'
+        required: false
+        example: quia
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      latitude:
+        name: latitude
+        description: 'Latitude of the clock in location.'
+        required: false
+        example: quaerat
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      longitude:
+        name: longitude
+        description: 'Longitude of the clock in location.'
+        required: false
+        example: illum
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      user_id: 1
+      clock_in_time: '2000-06-13 13:13:00'
+      clock_in_note: qui
+      ip_address: quia
+      latitude: quaerat
+      longitude: illum
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+          "success":true,
+          "msg":"Clocked In successfully",
+          "type":"clock_in"
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer gakb6ZeEh3P4VfDacd5618v'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: connector/api/clock-out
+    metadata:
+      groupName: 'Attendance management'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Clock Out'
+      description: '[User must have "essentials.allow_users_for_attendance_from_api" permission to Clock out]'
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {access_token}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      user_id:
+        name: user_id
+        description: 'id of the user'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      clock_out_time:
+        name: clock_out_time
+        description: 'Clock out time.If not given current date time will be used Fromat: Y-m-d H:i:s'
+        required: false
+        example: '2000-06-13 13:13:00'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      clock_out_note:
+        name: clock_out_note
+        description: 'Clock out note.'
+        required: false
+        example: sit
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      latitude:
+        name: latitude
+        description: 'Latitude of the clock out location.'
+        required: false
+        example: voluptatem
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      longitude:
+        name: longitude
+        description: 'Longitude of the clock out location.'
+        required: false
+        example: quidem
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      user_id: 1
+      clock_out_time: '2000-06-13 13:13:00'
+      clock_out_note: sit
+      latitude: voluptatem
+      longitude: quidem
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+          "success":true,
+          "msg":"Clocked Out successfully",
+          "type":"clock_out"
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer bZakdv5361PVg6aEhcefD48'
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: connector/api/holidays
+    metadata:
+      groupName: 'Attendance management'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List Holidays'
+      description: ''
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'Bearer {access_token}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      location_id:
+        name: location_id
+        description: 'id of the location'
+        required: false
+        example: '1'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      start_date:
+        name: start_date
+        description: 'format:Y-m-d'
+        required: false
+        example: '2020-06-25'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      end_date:
+        name: end_date
+        description: 'format:Y-m-d'
+        required: false
+        example: '2020-06-25'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanQueryParameters:
+      location_id: '1'
+      start_date: '2020-06-25'
+      end_date: '2020-06-25'
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -103,113 +342,15 @@ endpoints:
           {
           "data": [
           {
-          "id": 1,
-          "name": "Starter - Free",
-          "description": "Give it a test drive...",
-          "location_count": 0,
-          "user_count": 0,
-          "product_count": 0,
-          "bookings": 0,
-          "kitchen": 0,
-          "order_screen": 0,
-          "tables": 0,
-          "invoice_count": 0,
-          "interval": "months",
-          "interval_count": 1,
-          "trial_days": 10,
-          "price": "0.0000",
-          "custom_permissions": {
-          "assetmanagement_module": "1",
-          "connector_module": "1",
-          "crm_module": "1",
-          "essentials_module": "1",
-          "manufacturing_module": "1",
-          "productcatalogue_module": "1",
-          "project_module": "1",
-          "repair_module": "1",
-          "woocommerce_module": "1"
-          },
-          "created_by": 1,
-          "sort_order": 0,
-          "is_active": 1,
-          "is_private": 0,
-          "is_one_time": 0,
-          "enable_custom_link": 0,
-          "custom_link": "",
-          "custom_link_text": "",
-          "deleted_at": null,
-          "created_at": "2020-10-09 16:38:02",
-          "updated_at": "2020-11-11 12:19:17"
-          },
-          {
           "id": 2,
-          "name": "Regular",
-          "description": "For Small Shops",
-          "location_count": 0,
-          "user_count": 0,
-          "product_count": 0,
-          "bookings": 0,
-          "kitchen": 0,
-          "order_screen": 0,
-          "tables": 0,
-          "invoice_count": 0,
-          "interval": "months",
-          "interval_count": 1,
-          "trial_days": 10,
-          "price": "199.9900",
-          "custom_permissions": {
-          "repair_module": "1"
-          },
-          "created_by": 1,
-          "sort_order": 1,
-          "is_active": 1,
-          "is_private": 0,
-          "is_one_time": 0,
-          "enable_custom_link": 0,
-          "custom_link": null,
-          "custom_link_text": null,
-          "deleted_at": null,
-          "created_at": "2020-10-09 16:38:02",
-          "updated_at": "2020-10-09 16:38:02"
-          },
-          {
-          "id": 3,
-          "name": "Unlimited",
-          "description": "For Large Business",
-          "location_count": 0,
-          "user_count": 0,
-          "product_count": 0,
-          "bookings": 0,
-          "kitchen": 0,
-          "order_screen": 0,
-          "tables": 0,
-          "invoice_count": 0,
-          "interval": "months",
-          "interval_count": 1,
-          "trial_days": 10,
-          "price": "599.9900",
-          "custom_permissions": {
-          "assetmanagement_module": "1",
-          "connector_module": "1",
-          "crm_module": "1",
-          "essentials_module": "1",
-          "manufacturing_module": "1",
-          "productcatalogue_module": "1",
-          "project_module": "1",
-          "repair_module": "1",
-          "woocommerce_module": "1"
-          },
-          "created_by": 1,
-          "sort_order": 1,
-          "is_active": 1,
-          "is_private": 0,
-          "is_one_time": 0,
-          "enable_custom_link": 0,
-          "custom_link": "",
-          "custom_link_text": "",
-          "deleted_at": null,
-          "created_at": "2020-10-09 16:38:02",
-          "updated_at": "2020-11-02 12:09:19"
+          "name": "Independence Day",
+          "start_date": "2020-08-15",
+          "end_date": "2020-09-15",
+          "business_id": 1,
+          "location_id": null,
+          "note": "test holiday",
+          "created_at": "2020-09-15 11:25:56",
+          "updated_at": "2020-09-15 11:25:56"
           }
           ]
           }
@@ -220,7 +361,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Veaba1v4DgZ658P3Ef6dkhc'
+      - 'Bearer kfhe5aV8db34PDZ6c6vEa1g'
     controller: null
     method: null
     route: null

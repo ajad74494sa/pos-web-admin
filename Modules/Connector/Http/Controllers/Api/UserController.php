@@ -39,7 +39,6 @@ class UserController extends ApiController
                 {
                     "id": 1,
                     "user_type": "user",
-                    "role_name": "Admin",
                     "surname": "Mr",
                     "first_name": "Admin",
                     "last_name": null,

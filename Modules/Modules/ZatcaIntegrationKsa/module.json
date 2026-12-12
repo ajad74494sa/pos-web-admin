@@ -1,7 +1,7 @@
 {
     "name": "ZatcaIntegrationKsa",
     "alias": "zatcaintegrationksa",
-    "description": "This module is used to integrate KR Soft Pos with ZATCA, Saudi Arabia",
+    "description": "This module is used to integrate UltimatePOS with ZATCA, Saudi Arabia",
     "keywords": [],
     "priority": 0,
     "providers": [

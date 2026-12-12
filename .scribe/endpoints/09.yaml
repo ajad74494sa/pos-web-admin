@@ -82,7 +82,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer dvfZDb613gV8Pkhc56Eaea4'
+      - 'Bearer Zv8EfeVba3Pk1dc66hagD45'
     controller: null
     method: null
     route: null
@@ -113,7 +113,7 @@ endpoints:
         name: username
         description: 'minimum 5 characters'
         required: false
-        example: ipsa
+        example: repellendus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -123,7 +123,7 @@ endpoints:
         name: email
         description: ''
         required: true
-        example: heathcote.helene@example.com
+        example: awaelchi@example.com
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -133,7 +133,7 @@ endpoints:
         name: user_type
         description: "'user_customer' for contact/customer login & 'user' for general user"
         required: true
-        example: quia
+        example: enim
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -143,7 +143,7 @@ endpoints:
         name: surname
         description: 'prefix like Mr, Mrs,Dr'
         required: false
-        example: aut
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -153,7 +153,7 @@ endpoints:
         name: first_name
         description: ''
         required: true
-        example: est
+        example: minus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -163,7 +163,7 @@ endpoints:
         name: last_name
         description: ''
         required: false
-        example: cumque
+        example: voluptas
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -173,7 +173,7 @@ endpoints:
         name: is_active
         description: "'active', 'inactive', 'terminated'"
         required: true
-        example: officia
+        example: provident
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -183,7 +183,7 @@ endpoints:
         name: crm_contact_id
         description: "if user_type is 'user_customer' then required"
         required: false
-        example: 1
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -203,7 +203,7 @@ endpoints:
         name: password
         description: "minimum 6 characters & required if 'allow_login' is 1"
         required: false
-        example: '_fjam^9Eh{5/Dv^"4xM+'
+        example: "?Uwv#5++_D'"
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -213,7 +213,7 @@ endpoints:
         name: role
         description: "id of role to be assigned to user & required if user_type is 'user'"
         required: false
-        example: 4
+        example: 18
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -234,7 +234,7 @@ endpoints:
         description: "array of location ids to be assigned to user & required if user_type is 'user' and 'access_all_locations' is 0"
         required: false
         example:
-          - qui
+          - facilis
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -244,7 +244,7 @@ endpoints:
         name: cmmsn_percent
         description: ''
         required: false
-        example: est
+        example: eveniet
         type: decimal
         enumValues: []
         exampleWasSpecified: false
@@ -254,7 +254,7 @@ endpoints:
         name: max_sales_discount_percent
         description: ''
         required: false
-        example: blanditiis
+        example: aliquid
         type: decimal
         enumValues: []
         exampleWasSpecified: false
@@ -275,7 +275,7 @@ endpoints:
         description: "array of contact ids & required if 'selected_contacts' is 1"
         required: false
         example:
-          - consequuntur
+          - dignissimos
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -285,7 +285,7 @@ endpoints:
         name: dob
         description: 'dob of user in "Y-m-d" format Ex: 1997-10-29'
         required: false
-        example: itaque
+        example: corporis
         type: date
         enumValues: []
         exampleWasSpecified: false
@@ -295,7 +295,7 @@ endpoints:
         name: gender
         description: "if user is 'male', 'female', 'others'"
         required: false
-        example: aut
+        example: atque
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -305,7 +305,7 @@ endpoints:
         name: marital_status
         description: "if user is 'married', 'unmarried', 'divorced'"
         required: false
-        example: sit
+        example: deserunt
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -315,7 +315,7 @@ endpoints:
         name: blood_group
         description: ''
         required: false
-        example: voluptate
+        example: qui
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -325,7 +325,7 @@ endpoints:
         name: contact_number
         description: ''
         required: false
-        example: dignissimos
+        example: beatae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -335,7 +335,7 @@ endpoints:
         name: alt_number
         description: ''
         required: false
-        example: ut
+        example: quia
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -345,7 +345,7 @@ endpoints:
         name: family_number
         description: ''
         required: false
-        example: excepturi
+        example: pariatur
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -355,7 +355,7 @@ endpoints:
         name: fb_link
         description: ''
         required: false
-        example: in
+        example: quam
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -365,7 +365,7 @@ endpoints:
         name: twitter_link
         description: ''
         required: false
-        example: vel
+        example: consequatur
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -375,7 +375,7 @@ endpoints:
         name: social_media_1
         description: ''
         required: false
-        example: occaecati
+        example: fugiat
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -385,7 +385,7 @@ endpoints:
         name: social_media_2
         description: ''
         required: false
-        example: voluptatem
+        example: qui
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -395,7 +395,7 @@ endpoints:
         name: custom_field_1
         description: ''
         required: false
-        example: aut
+        example: temporibus
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -405,7 +405,7 @@ endpoints:
         name: custom_field_2
         description: ''
         required: false
-        example: unde
+        example: eos
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -415,7 +415,7 @@ endpoints:
         name: custom_field_3
         description: ''
         required: false
-        example: quae
+        example: recusandae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -425,7 +425,7 @@ endpoints:
         name: custom_field_4
         description: ''
         required: false
-        example: est
+        example: dolorem
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -435,7 +435,7 @@ endpoints:
         name: guardian_name
         description: ''
         required: false
-        example: rem
+        example: vel
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -445,7 +445,7 @@ endpoints:
         name: id_proof_name
         description: 'ID proof of user like Adhar No.'
         required: false
-        example: est
+        example: ut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -455,7 +455,7 @@ endpoints:
         name: id_proof_number
         description: 'Id Number like adhar number'
         required: false
-        example: nihil
+        example: ut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -465,7 +465,7 @@ endpoints:
         name: permanent_address
         description: ''
         required: false
-        example: dolorem
+        example: aut
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -475,7 +475,7 @@ endpoints:
         name: current_address
         description: ''
         required: false
-        example: ut
+        example: hic
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -485,7 +485,7 @@ endpoints:
         name: 'bank_details.*.account_holder_name'
         description: ''
         required: false
-        example: non
+        example: beatae
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -495,7 +495,7 @@ endpoints:
         name: 'bank_details.*.account_number'
         description: ''
         required: false
-        example: alias
+        example: sed
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -505,7 +505,7 @@ endpoints:
         name: 'bank_details.*.bank_name'
         description: ''
         required: false
-        example: doloremque
+        example: voluptate
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -515,7 +515,7 @@ endpoints:
         name: 'bank_details.*.bank_code'
         description: ''
         required: false
-        example: eum
+        example: saepe
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -525,7 +525,7 @@ endpoints:
         name: 'bank_details.*.branch'
         description: ''
         required: false
-        example: quo
+        example: explicabo
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -535,52 +535,52 @@ endpoints:
         name: 'bank_details.*.tax_payer_id'
         description: ''
         required: false
-        example: iusto
+        example: et
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanBodyParameters:
-      username: ipsa
-      email: heathcote.helene@example.com
-      user_type: quia
-      surname: aut
-      first_name: est
-      last_name: cumque
-      is_active: officia
-      crm_contact_id: 1
+      username: repellendus
+      email: awaelchi@example.com
+      user_type: enim
+      surname: et
+      first_name: minus
+      last_name: voluptas
+      is_active: provident
+      crm_contact_id: 4
       allow_login: true
-      password: '_fjam^9Eh{5/Dv^"4xM+'
-      role: 4
+      password: "?Uwv#5++_D'"
+      role: 18
       access_all_locations: false
       location_permissions:
-        - qui
-      cmmsn_percent: est
-      max_sales_discount_percent: blanditiis
+        - facilis
+      cmmsn_percent: eveniet
+      max_sales_discount_percent: aliquid
       selected_contacts: false
       selected_contact_ids:
-        - consequuntur
-      dob: itaque
-      gender: aut
-      marital_status: sit
-      blood_group: voluptate
-      contact_number: dignissimos
-      alt_number: ut
-      family_number: excepturi
-      fb_link: in
-      twitter_link: vel
-      social_media_1: occaecati
-      social_media_2: voluptatem
-      custom_field_1: aut
-      custom_field_2: unde
-      custom_field_3: quae
-      custom_field_4: est
-      guardian_name: rem
-      id_proof_name: est
-      id_proof_number: nihil
-      permanent_address: dolorem
-      current_address: ut
+        - dignissimos
+      dob: corporis
+      gender: atque
+      marital_status: deserunt
+      blood_group: qui
+      contact_number: beatae
+      alt_number: quia
+      family_number: pariatur
+      fb_link: quam
+      twitter_link: consequatur
+      social_media_1: fugiat
+      social_media_2: qui
+      custom_field_1: temporibus
+      custom_field_2: eos
+      custom_field_3: recusandae
+      custom_field_4: dolorem
+      guardian_name: vel
+      id_proof_name: ut
+      id_proof_number: ut
+      permanent_address: aut
+      current_address: hic
     fileParameters: []
     responses:
       -
@@ -636,7 +636,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer eh64Zfa6P8ag5Edbckv1DV3'
+      - 'Bearer V6c31v8Zh6fkePgbD4Eda5a'
     controller: null
     method: null
     route: null
@@ -665,14 +665,14 @@ endpoints:
         name: service_staff
         description: 'Filter service staffs from users list (0, 1)'
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanQueryParameters:
-      service_staff: true
+      service_staff: false
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -735,7 +735,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer Z1fkEaDeadcbgv63Ph4V856'
+      - 'Bearer 8kvD36P6agaVchEbefd154Z'
     controller: null
     method: null
     route: null
@@ -762,7 +762,7 @@ endpoints:
         name: id
         description: 'The ID of the user.'
         required: true
-        example: et
+        example: non
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -779,7 +779,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: et
+      id: non
       user: '1'
     queryParameters: []
     cleanQueryParameters: []
@@ -845,7 +845,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer 4ab16dcg5Zk8V63vfePhDEa'
+      - 'Bearer EkgeV4ha5aPvZfb6618cdD3'
     controller: null
     method: null
     route: null
@@ -876,7 +876,7 @@ endpoints:
         name: current_password
         description: 'Current password of the user'
         required: true
-        example: ipsum
+        example: illo
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -886,15 +886,15 @@ endpoints:
         name: new_password
         description: 'New password of the user'
         required: true
-        example: expedita
+        example: ut
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanBodyParameters:
-      current_password: ipsum
-      new_password: expedita
+      current_password: illo
+      new_password: ut
     fileParameters: []
     responses:
       -
@@ -911,7 +911,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer daabZ6Dc5v4Ehe8gkPV61f3'
+      - 'Bearer EZVfd64Da3v1685kcbhgaPe'
     controller: null
     method: null
     route: null
@@ -942,14 +942,14 @@ endpoints:
         name: email
         description: 'Users email id'
         required: true
-        example: virginia.rodriguez@example.org
+        example: delphia.kuphal@example.org
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         custom: []
     cleanBodyParameters:
-      email: virginia.rodriguez@example.org
+      email: delphia.kuphal@example.org
     fileParameters: []
     responses:
       -
@@ -966,7 +966,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer e5vh6Zf1V68Eaca3b4kDPdg'
+      - 'Bearer k6beVd1D5vPaa8fZEgc346h'
     controller: null
     method: null
     route: null

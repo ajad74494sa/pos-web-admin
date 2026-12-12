@@ -62,7 +62,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer ad8D65gZc4P6v31fheEkbaV'
+      - 'Bearer DEfavdV5h6gb68Zk3a14Pec'
     controller: null
     method: null
     route: null
@@ -89,7 +89,7 @@ endpoints:
         name: id
         description: 'The ID of the brand.'
         required: true
-        example: odio
+        example: laudantium
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -106,7 +106,7 @@ endpoints:
         nullable: false
         custom: []
     cleanUrlParameters:
-      id: odio
+      id: laudantium
       brand: '1'
     queryParameters: []
     cleanQueryParameters: []
@@ -138,7 +138,7 @@ endpoints:
     auth:
       - headers
       - Authorization
-      - 'Bearer g6Dck8e3ZPdbEafa56vh1V4'
+      - 'Bearer ZaE3vhDkPa854b6eVdg6c1f'
     controller: null
     method: null
     route: null

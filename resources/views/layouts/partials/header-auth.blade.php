@@ -1,29 +1,35 @@
 @inject('request', 'Illuminate\Http\Request')
 
 <div class="container-fluid">
-    <div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-x-4 tw-gap-y-2 tw-px-4 tw-py-2">
-        <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-3">
-            <a href="{{ url('/') }}" class="tw-shrink-0">
-                <img src="{{ asset('uploads/cms/logo.png') }}" alt="KR Soft Pos"
-                    class="tw-h-12 tw-w-12 tw-object-contain" />
+
+    <!-- Language changer -->
+    <div class="row">
+
+        <div class="tw-absolute tw-top-2 md:tw-top-5 tw-left-4 md:tw-left-8 tw-flex tw-items-center tw-gap-4"
+            style="text-align: left">
+            <a href="{{ url('/') }}">
+                <div
+                    class="lg:tw-w-16 md:tw-h-16 tw-w-12 tw-h-12 tw-flex tw-items-center tw-justify-center tw-mx-auto tw-overflow-hidden tw-p-0.5 tw-mb-4">
+                    <img src="{{ asset('img/logo-small.png') }}" alt="lock" class="tw-object-fill opacity-50" />
+                </div>
             </a>
 
-            @if (config('constants.SHOW_REPAIR_STATUS_LOGIN_SCREEN') && Route::has('repair-status'))
+            @if(config('constants.SHOW_REPAIR_STATUS_LOGIN_SCREEN') && Route::has('repair-status'))
                 <a class="tw-text-white tw-font-medium tw-text-sm md:tw-text-base hover:tw-text-white"
                     href="{{ action([\Modules\Repair\Http\Controllers\CustomerRepairStatusController::class, 'index']) }}">
                     @lang('repair::lang.repair_status')
                 </a>
             @endif
-
-            @if (Route::has('member_scanner'))
+                        
+            @if(Route::has('member_scanner'))
                 <a class="tw-text-white tw-font-medium tw-text-sm md:tw-text-base hover:tw-text-white"
                     href="{{ action([\Modules\Gym\Http\Controllers\MemberController::class, 'member_scanner']) }}">
                     @lang('gym::lang.gym_member_profile')
                 </a>
             @endif
         </div>
-
-        <div class="tw-flex tw-flex-wrap tw-items-center tw-justify-end tw-gap-3 md:tw-gap-10">
+        <div class="tw-absolute tw-top-3 md:tw-top-8 tw-right-4 md:tw-right-10 tw-flex tw-items-center tw-gap-4 md:tw-gap-10"
+            style="text-align: left">
             @if (!($request->segment(1) == 'business' && $request->segment(2) == 'register') && $request->segment(1) != 'login')
                 <a class="tw-text-white tw-font-medium tw-text-sm md:tw-text-base hover:tw-text-white"
                     href="{{ action([\App\Http\Controllers\Auth\LoginController::class, 'login']) }}@if (!empty(request()->lang)) {{ '?lang=' . request()->lang }} @endif">{{ __('business.sign_in') }}</a>

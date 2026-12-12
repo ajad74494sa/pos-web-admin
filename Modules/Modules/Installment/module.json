@@ -1,7 +1,7 @@
 {
     "name": "Installment",
     "alias": "installment",
-    "description": "Installment Management Module for KR Soft Pos",
+    "description": "Installment Management Module for UltimatePOS",
     "keywords": [],
     "active": 1,
     "order": 0,
