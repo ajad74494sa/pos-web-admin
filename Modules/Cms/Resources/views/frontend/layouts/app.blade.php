@@ -66,8 +66,12 @@
         <!-- Your Custom CSS file that will include your blocks CSS -->
         <link rel="stylesheet" type="text/css" href="{{ asset('modules/cms/css/cms.css?v=' . $asset_v) }}">
         @include('components.seo-head', [
-            'title' => trim($__env->yieldContent('title')) . ' | ' . config('app.name', 'Kheyal Cafe'),
-            'description' => $page->meta_description ?? $blog->meta_description ?? '',
+            'title' => request()->path() === '/'
+                ? 'Kheyal POS | KR Soft POS'
+                : trim($__env->yieldContent('title')) . ' | KR Soft POS',
+            'description' => request()->path() === '/'
+                ? 'Kheyal POS (KR Soft POS) helps businesses manage sales, inventory, and daily operations in one place.'
+                : ($page->meta_description ?? $blog->meta_description ?? ''),
             'canonical' => rtrim(config('app.url', 'https://pos.kheyalcafe.com'), '/') . '/' . ltrim(request()->path(), '/'),
             'noindex' => false,
             'ogImage' => $page->feature_image_url ?? $blog->feature_image_url ?? null,
