@@ -553,42 +553,102 @@ class SellController extends Controller
 
         $payment_types = $this->transactionUtil->payment_types(null, true, $business_id);
 
-        $reminder_customers = collect();
+        $reminder_customers = $this->getReminderCustomers($business_id);
+
+        return view('sell.index')
+        ->with(compact('business_locations', 'customers', 'is_woocommerce', 'sales_representative', 'is_cmsn_agent_enabled', 'commission_agents', 'service_staffs', 'is_tables_enabled', 'is_service_staff_enabled', 'is_types_service_enabled', 'shipping_statuses', 'sources', 'payment_types', 'reminder_customers'));
+    }
+
+    public function searchReminderCustomers(Request $request)
+    {
+        if (! auth()->user()->can('send_payment_reminder_notification')) {
+            abort(403);
+        }
+
+        $business_id = request()->session()->get('user.business_id');
+        $search = trim((string) $request->input('search', ''));
+        $customers = $this->getReminderCustomers($business_id);
+
+        if ($search !== '') {
+            $phone_search = $this->normalizeReminderPhone($search);
+            $customers = $customers->filter(function ($customer) use ($search, $phone_search) {
+                $name_match = stripos((string) $customer['name'], $search) !== false;
+                $mobile_match = stripos((string) $customer['mobile'], $search) !== false;
+
+                if ($phone_search !== '') {
+                    $mobile = $this->normalizeReminderPhone((string) $customer['mobile']);
+                    $mobile_match = $mobile !== '' && (
+                        strpos($mobile, $phone_search) !== false ||
+                        strpos($phone_search, $mobile) !== false
+                    );
+                }
+
+                return $name_match || $mobile_match;
+            })->values();
+        }
+
+        return response()->json(['customers' => $customers]);
+    }
+
+    private function getReminderCustomers($business_id)
+    {
         $reminder_query = Transaction::where('transactions.business_id', $business_id)
             ->where('transactions.type', 'sell')
             ->where('transactions.status', 'final')
-            ->where('transactions.payment_status', '!=', 'paid')
+            ->where(function ($query) {
+                $query->where('payment_status', '!=', 'paid')
+                    ->orWhereNull('payment_status');
+            })
             ->with(['contact'])
             ->select('transactions.*');
+
         $permitted_locations = auth()->user()->permitted_locations($business_id);
         if ($permitted_locations !== 'all') {
             $reminder_query->whereIn('transactions.location_id', $permitted_locations);
         }
-        $reminder_transactions = $reminder_query->get();
 
-        $reminder_customers = $reminder_transactions->filter(function ($transaction) {
-            return ! empty($transaction->contact);
-        })->groupBy('contact_id')->map(function ($transactions) {
-            $contact = $transactions->first()->contact;
-            $due_amount = 0;
+        return $reminder_query->get()
+            ->filter(function ($transaction) {
+                return ! empty($transaction->contact);
+            })
+            ->groupBy('contact_id')
+            ->map(function ($transactions) {
+                $contact = $transactions->first()->contact;
+                $due_amount = 0;
 
-            foreach ($transactions as $transaction) {
-                $paid_amount = $this->transactionUtil->getTotalPaid($transaction->id);
-                $due_amount += max(0, $transaction->final_total - $paid_amount);
-            }
+                foreach ($transactions as $transaction) {
+                    $paid_amount = $this->transactionUtil->getTotalPaid($transaction->id);
+                    $due_amount += max(0, $transaction->final_total - $paid_amount);
+                }
 
-            return [
-                'contact_id' => $contact->id,
-                'name' => $contact->name,
-                'mobile' => $contact->mobile,
-                'due_amount' => round($due_amount, 2),
-            ];
-        })->filter(function ($customer) {
-            return ! empty($customer['name']) && $customer['due_amount'] > 0;
-        })->values();
+                return [
+                    'contact_id' => $contact->id,
+                    'name' => trim((string) $contact->name) !== ''
+                        ? $contact->name
+                        : ('Customer '.($contact->mobile ?: $contact->id)),
+                    'mobile' => $contact->mobile ?: '-',
+                    'due_amount' => round($due_amount, 2),
+                ];
+            })
+            ->filter(function ($customer) {
+                return $customer['due_amount'] > 0;
+            })
+            ->values();
+    }
 
-        return view('sell.index')
-        ->with(compact('business_locations', 'customers', 'is_woocommerce', 'sales_representative', 'is_cmsn_agent_enabled', 'commission_agents', 'service_staffs', 'is_tables_enabled', 'is_service_staff_enabled', 'is_types_service_enabled', 'shipping_statuses', 'sources', 'payment_types', 'reminder_customers'));
+    private function normalizeReminderPhone($phone)
+    {
+        $digits = preg_replace('/\D+/', '', (string) $phone);
+
+        if (substr($digits, 0, 2) === '00') {
+            $digits = substr($digits, 2);
+        }
+
+        if (strlen($digits) === 10 && substr($digits, 0, 1) === '0') {
+            $digits = '966'.substr($digits, 1);
+        }
+
+        return $digits;
     }
 
     /**

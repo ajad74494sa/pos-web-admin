@@ -145,8 +145,12 @@
                                 <p id="bulkReminderProgressStatus" class="text-muted"></p>
                             </div>
                             <div class="form-group">
+                                <label for="reminder_customer_search">Search customers</label>
+                                <input type="search" id="reminder_customer_search" class="form-control" placeholder="Search name or mobile" data-url="{{ route('sells.reminder_customers.search') }}">
+                            </div>
+                            <div class="form-group">
                                 <label>
-                                    <input type="checkbox" id="select_all_reminder_customers"> Select all
+                                    <input type="checkbox" id="select_all_reminder_customers"> Select all visible
                                 </label>
                             </div>
 
@@ -163,7 +167,7 @@
                                         </thead>
                                         <tbody>
                                             @foreach ($reminder_customers as $customer)
-                                                <tr>
+                                                <tr class="reminder-customer-row">
                                                     <td>
                                                         <input type="checkbox" name="contact_ids[]" value="{{ $customer['contact_id'] }}" class="reminder-customer-checkbox">
                                                     </td>
@@ -172,6 +176,9 @@
                                                     <td>@format_currency($customer['due_amount'])</td>
                                                 </tr>
                                             @endforeach
+                                            <tr id="no_reminder_customers_found" style="display: none;">
+                                                <td colspan="4" class="text-center text-muted">No matching customers found.</td>
+                                            </tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -226,15 +233,94 @@
                 }
             );
 
-            $('#select_all_reminder_customers').on('change', function() {
-                $('.reminder-customer-checkbox').prop('checked', $(this).is(':checked'));
+            function visibleReminderRows() {
+                return $('.reminder-customer-row').filter(function() {
+                    return $(this).css('display') !== 'none';
+                });
+            }
+
+            function updateSelectAllReminderState() {
+                var $visibleRows = visibleReminderRows();
+                var visibleBoxes = $visibleRows.find('.reminder-customer-checkbox');
+                var checkedVisibleBoxes = visibleBoxes.filter(':checked');
+                $('#select_all_reminder_customers').prop(
+                    'checked',
+                    visibleBoxes.length > 0 && visibleBoxes.length === checkedVisibleBoxes.length
+                );
+            }
+
+            var reminderSearchTimer;
+
+            $('#reminder_customer_search').on('input', function() {
+                var search = $(this).val().toString().trim();
+                var $search = $(this);
+                clearTimeout(reminderSearchTimer);
+
+                reminderSearchTimer = setTimeout(function() {
+                    if (search === '') {
+                        location.reload();
+                        return;
+                    }
+
+                    $.ajax({
+                        url: $search.data('url'),
+                        method: 'GET',
+                        dataType: 'json',
+                        data: { search: search },
+                        success: function(response) {
+                            var $tbody = $('#bulkReminderModal table tbody');
+                            $tbody.find('.reminder-customer-row').remove();
+
+                            var customers = response.customers || [];
+                            $.each(customers, function(index, customer) {
+                                var mobile = customer.mobile ? customer.mobile : '-';
+                                var dueAmount = (typeof __currency_trans_from_en === 'function')
+                                    ? __currency_trans_from_en(parseFloat(customer.due_amount), true)
+                                    : parseFloat(customer.due_amount).toFixed(2);
+                                var $row = $('<tr class="reminder-customer-row"></tr>');
+                                $row.append(
+                                    $('<td></td>').append(
+                                        $('<input type="checkbox" name="contact_ids[]" class="reminder-customer-checkbox">')
+                                            .val(customer.contact_id)
+                                    )
+                                );
+                                $row.append($('<td></td>').text(customer.name || '-'));
+                                $row.append($('<td></td>').text(mobile));
+                                $row.append($('<td></td>').text(dueAmount));
+                                $tbody.prepend($row);
+                            });
+
+                            $('#no_reminder_customers_found').toggle(customers.length === 0);
+                            updateSelectAllReminderState();
+                        },
+                        error: function() {
+                            $('#no_reminder_customers_found').text('Unable to fetch customers.').show();
+                        }
+                    });
+                }, 300);
             });
 
-            $(document).on('change', '.reminder-customer-checkbox', function() {
-                var totalBoxes = $('.reminder-customer-checkbox').length;
-                var checkedBoxes = $('.reminder-customer-checkbox:checked').length;
-                $('#select_all_reminder_customers').prop('checked', totalBoxes > 0 && totalBoxes === checkedBoxes);
+            function normalizeReminderPhone(value) {
+                var digits = value.toString().replace(/\D/g, '');
+
+                if (digits.indexOf('00966') === 0) {
+                    digits = digits.substring(2);
+                } else if (digits.indexOf('00') === 0) {
+                    digits = digits.substring(2);
+                }
+
+                if (digits.length === 10 && digits.charAt(0) === '0') {
+                    digits = '966' + digits.substring(1);
+                }
+
+                return digits;
+            }
+
+            $('#select_all_reminder_customers').on('change', function() {
+                visibleReminderRows().find('.reminder-customer-checkbox').prop('checked', $(this).is(':checked'));
             });
+
+            $(document).on('change', '.reminder-customer-checkbox', updateSelectAllReminderState);
 
             var reminderSending = false;
             $('#bulkReminderForm').on('submit', function(e) {
