@@ -13,6 +13,7 @@
     .invoice-view {
         background: #fff;
         color: #111;
+        width: 100%;
     }
 
     .invoice-view #invoice_content,
@@ -22,12 +23,33 @@
 
     .invoice-view #invoice_content {
         background: #fff;
+        width: 100%;
+        min-width: 0;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .invoice-view #invoice_content table {
+        max-width: 100% !important;
+    }
+
+    .invoice-view #invoice_content img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    .invoice-view-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        align-items: center;
     }
 
     @media (max-width: 767px) {
         .invoice-view.container {
             width: 100%;
+            max-width: 100%;
             padding-left: 8px;
             padding-right: 8px;
         }
@@ -36,12 +58,44 @@
             padding: 8px 0;
         }
 
+        .invoice-view .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
         .invoice-view-column {
             width: 100%;
             margin-left: 0;
             border: 0 !important;
             padding-left: 0;
             padding-right: 0;
+        }
+
+        .invoice-view #invoice_content {
+            font-size: 14px;
+        }
+    }
+
+    @media print {
+        html,
+        body {
+            background: #fff !important;
+        }
+
+        .no-print,
+        .invoice-view-actions {
+            display: none !important;
+        }
+
+        .invoice-view.container,
+        .invoice-view-column,
+        #invoice_content {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            overflow: visible !important;
         }
     }
 </style>
@@ -78,9 +132,40 @@
 @section('javascript')
 <script type="text/javascript">
     $(document).ready(function(){
+        var $invoiceContent = $('#invoice_content');
+
+        function setInvoiceResponsiveMode() {
+            $invoiceContent.find('table').each(function() {
+                var table = this;
+
+                if (typeof table.dataset.originalStyle === 'undefined') {
+                    table.dataset.originalStyle = table.getAttribute('style') || '';
+                }
+
+                if (window.matchMedia('(max-width: 767px)').matches) {
+                    table.style.setProperty('width', '100%', 'important');
+                } else {
+                    table.setAttribute('style', table.dataset.originalStyle);
+                }
+            });
+        }
+
+        setInvoiceResponsiveMode();
+        $(window).on('resize', setInvoiceResponsiveMode);
+
         $(document).on('click', '#print_invoice', function(){
             $('#invoice_content').printThis();
         });
+
+        window.addEventListener('beforeprint', function() {
+            $invoiceContent.find('table').each(function() {
+                if (typeof this.dataset.originalStyle !== 'undefined') {
+                    this.setAttribute('style', this.dataset.originalStyle);
+                }
+            });
+        });
+
+        window.addEventListener('afterprint', setInvoiceResponsiveMode);
     });
     @if(!empty(request()->input('print_on_load')))
         $(window).on('load', function(){
