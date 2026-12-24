@@ -5,10 +5,6 @@
         <!-- Required meta tags -->
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-        <link rel="preconnect" href="https://code.jquery.com" crossorigin>
-        <link rel="dns-prefetch" href="//stackpath.bootstrapcdn.com">
         <style>
             @media (max-width: 991.98px) {
                 body {
@@ -62,14 +58,13 @@
                 }
             }
         </style>
-        <!-- font awesome 5 free -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css"/>
-        <!-- Bootstrap 5 -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <!-- Local frontend dependencies -->
+        <link rel="stylesheet" href="{{ asset('modules/cms/vendor/css/font-awesome.min.css') }}"/>
+        <link rel="stylesheet" href="{{ asset('modules/cms/vendor/css/bootstrap.min.css') }}"/>
+        <link rel="stylesheet" href="{{ asset('modules/cms/vendor/css/splide.min.css') }}"/>
 
         <!-- Your Custom CSS file that will include your blocks CSS -->
         <link rel="stylesheet" type="text/css" href="{{ asset('modules/cms/css/cms.css?v=' . $asset_v) }}">
-        <script src="https://unpkg.com/tua-body-scroll-lock"></script>
         @include('components.seo-head', [
             'title' => trim($__env->yieldContent('title')) . ' | ' . config('app.name', 'Kheyal Cafe'),
             'description' => $page->meta_description ?? $blog->meta_description ?? '',
@@ -120,12 +115,12 @@
             @includeIf('cms::components.chat_widget.chat_widget')
         @endif
         @includeIf('cms::frontend.layouts.footer')
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="https://unpkg.com/tua-body-scroll-lock"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.0.7/dist/js/splide.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/sticky-js/1.3.0/sticky.min.js"></script>
-        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+        <script src="{{ asset('modules/cms/vendor/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset('modules/cms/vendor/js/tua-body-scroll-lock.js') }}"></script>
+        <script src="{{ asset('modules/cms/vendor/js/splide.min.js') }}"></script>
+        <script src="{{ asset('modules/cms/vendor/js/sticky.min.js') }}"></script>
+        <script src="{{ asset('modules/cms/vendor/js/jquery-3.6.1.min.js') }}"></script>
+        <script src="{{ asset('modules/cms/vendor/js/jquery.validate.min.js') }}"></script>
         <script src="{{ asset('modules/cms/js/cms.js?v=' . $asset_v) }}"></script>
 
         <!-- Google analytics code -->
