@@ -30,8 +30,15 @@
                 $bg_img_url = $page->feature_image_url;
             }
         @endphp
-        <div class="hero__image-column col-lg-5" 
-            style="background-image: url({{$bg_img_url}});">
+        <div class="hero__image-column col-lg-5">
+            <picture class="hero__image">
+                @if (empty($page->feature_image_url))
+                    <source media="(max-width: 991.98px)" srcset="{{ asset('modules/cms/img/home-mobile.webp') }}" type="image/webp">
+                    <source srcset="{{ asset('modules/cms/img/home.webp') }}" type="image/webp">
+                @endif
+                <img src="{{ $bg_img_url }}" alt="KR Soft POS business management dashboard preview"
+                    width="1200" height="800" loading="eager" fetchpriority="high">
+            </picture>
         </div>
     </div>
 </header>

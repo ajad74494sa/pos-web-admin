@@ -1,17 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ in_array(app()->getLocale(), ['ar', 'en'], true) ? app()->getLocale() : 'en' }}">
     <head>
 
         <!-- Required meta tags -->
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <!-- custom metas -->
-        @if(!empty($__site_details['meta_tags']))
-            {!!$__site_details['meta_tags']!!}
-        @endif
+        <style>
+            @media (max-width: 991.98px) {
+                body {
+                    font-family: Arial, Helvetica, sans-serif;
+                }
 
-        @yield('meta')
+                .hero {
+                    min-height: 844px;
+                }
 
+                .hero__content {
+                    width: 100%;
+                    max-width: none;
+                    padding-right: 16px;
+                    padding-left: 16px;
+                }
+
+                .hero-nav {
+                    width: 90%;
+                    height: 100px;
+                }
+
+                .hero__body {
+                    width: 100%;
+                    padding-top: 32px;
+                    padding-bottom: 48px;
+                }
+
+                .hero__row {
+                    height: 300px;
+                    position: static;
+                }
+
+                .hero__image-column {
+                    height: 300px;
+                }
+
+                #hero-menu {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 2000;
+                    visibility: hidden;
+                    opacity: 0;
+                    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+                }
+
+                #hero-menu.ft-menu--js-show {
+                    visibility: visible;
+                    opacity: 1;
+                    transition-delay: 0s;
+                }
+            }
+        </style>
         <!-- font awesome 5 free -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css"/>
         <!-- Bootstrap 5 -->
@@ -20,9 +66,20 @@
         <!-- Your Custom CSS file that will include your blocks CSS -->
         <link rel="stylesheet" type="text/css" href="{{ asset('modules/cms/css/cms.css?v=' . $asset_v) }}">
         <script src="https://unpkg.com/tua-body-scroll-lock"></script>
-        <!-- CSRF Token -->
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>@yield('title') | {{config('app.name', 'ultimatePOS')}}</title>
+        @include('components.seo-head', [
+            'title' => trim($__env->yieldContent('title')) . ' | ' . config('app.name', 'Kheyal Cafe'),
+            'description' => $page->meta_description ?? $blog->meta_description ?? '',
+            'canonical' => rtrim(config('app.url', 'https://pos.kheyalcafe.com'), '/') . '/' . ltrim(request()->path(), '/'),
+            'noindex' => false,
+            'ogImage' => $page->feature_image_url ?? $blog->feature_image_url ?? null,
+            'cafeStructuredData' => request()->path() === '/',
+        ])
+        @if (request()->path() === '/' && empty($page->feature_image_url))
+            <link rel="preload" as="image" href="{{ asset('modules/cms/img/home.webp') }}"
+                type="image/webp" fetchpriority="high" media="(min-width: 992px)">
+            <link rel="preload" as="image" href="{{ asset('modules/cms/img/home-mobile.webp') }}"
+                type="image/webp" fetchpriority="high" media="(max-width: 991.98px)">
+        @endif
         <!-- custom css code -->
         @if(!empty($__site_details['custom_css']))
             {!!$__site_details['custom_css']!!}
@@ -47,7 +104,9 @@
         </style>
     </head>
     <body>
-        @yield('content')
+        <main id="main-content">
+            @yield('content')
+        </main>
 
         @if(
             isset($__site_details['chat']) && 
