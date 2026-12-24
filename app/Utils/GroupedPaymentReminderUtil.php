@@ -43,7 +43,6 @@ class GroupedPaymentReminderUtil extends Util
         $transactions_query = Transaction::where('transactions.business_id', $business_id)
             ->where('transactions.type', 'sell')
             ->where('transactions.status', 'final')
-            ->where('transactions.payment_status', '!=', 'paid')
             ->with(['contact', 'business.currency', 'payment_lines', 'location'])
             ->select('transactions.*');
 
@@ -76,7 +75,9 @@ class GroupedPaymentReminderUtil extends Util
 
             foreach ($contact_transactions as $transaction) {
                 $paid_amount = (float) $this->transactionUtil->getTotalPaid($transaction->id);
-                $invoice_due = max(0, (float) $transaction->final_total - $paid_amount);
+                $signed_due = (float) $transaction->final_total - $paid_amount;
+                $invoice_due = max(0, $signed_due);
+                $total_due += $signed_due;
                 if ($invoice_due <= 0) {
                     continue;
                 }
@@ -99,10 +100,9 @@ class GroupedPaymentReminderUtil extends Util
                     $due_date,
                     $this->transactionUtil->num_f($invoice_due, true, $transaction->business->currency),
                 ];
-                $total_due += $invoice_due;
             }
 
-            if (empty($representative_transaction)) {
+            if (empty($representative_transaction) || $total_due <= 0) {
                 continue;
             }
             $result['eligible']++;

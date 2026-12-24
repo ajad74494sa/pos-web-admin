@@ -595,10 +595,6 @@ class SellController extends Controller
         $reminder_query = Transaction::where('transactions.business_id', $business_id)
             ->where('transactions.type', 'sell')
             ->where('transactions.status', 'final')
-            ->where(function ($query) {
-                $query->where('payment_status', '!=', 'paid')
-                    ->orWhereNull('payment_status');
-            })
             ->with(['contact'])
             ->select('transactions.*');
 
@@ -618,7 +614,7 @@ class SellController extends Controller
 
                 foreach ($transactions as $transaction) {
                     $paid_amount = $this->transactionUtil->getTotalPaid($transaction->id);
-                    $due_amount += max(0, $transaction->final_total - $paid_amount);
+                    $due_amount += (float) $transaction->final_total - (float) $paid_amount;
                 }
 
                 return [
