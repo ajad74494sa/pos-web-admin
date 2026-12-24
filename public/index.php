@@ -48,8 +48,26 @@ $app = require_once __DIR__.'/../bootstrap/app.php';
 
 $kernel = $app->make(Kernel::class);
 
-$response = $kernel->handle(
-    $request = Request::capture()
-)->send();
+$request = Request::capture();
+$response = $kernel->handle($request);
+
+$path = trim($request->path(), '/');
+$isPublicCmsPath = $request->isMethod('GET') && (
+    $path === ''
+    || str_starts_with($path, 'c/page/')
+    || $path === 'c/blogs'
+    || str_starts_with($path, 'c/blog/')
+    || $path === 'c/contact-us'
+    || preg_match('#^catalogue/[^/]+/[^/]+$#', $path)
+);
+
+if ($isPublicCmsPath && $response->isSuccessful()
+    && str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {
+    $response->headers->set('X-Robots-Tag', 'index, follow');
+} else {
+    $response->headers->set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+}
+
+$response->send();
 
 $kernel->terminate($request, $response);
