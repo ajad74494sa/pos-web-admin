@@ -3,8 +3,8 @@
         <ul class="nav w-100 list-unstyled align-items-center p-0">
             <li class="hero-nav__item">
                 <a href="{{url('/')}}">
-                    <img class="hero-nav__logo" src="{{$__logo_url}}" 
-                        change-src-onscroll="{{$__logo_url}}" alt="logo" loading="lazy">
+                    <img class="hero-nav__logo" src="{{$__logo_url}}" alt="{{ config('app.name', 'Kheyal Cafe') }} logo"
+                        width="60" height="60" change-src-onscroll="{{$__logo_url}}">
                 </a>
                 <!-- Don't remove this empty span -->
                 <span class="mx-2"></span>
@@ -101,7 +101,8 @@
                         </ul>
                     </li>
                 </ul>
-                <button close-nav-menu="" class="ft-menu__close-btn animated">
+                <button type="button" close-nav-menu="" class="ft-menu__close-btn animated" aria-label="Close navigation menu">
+                    <span class="visually-hidden">Close navigation menu</span>
                     <svg class="bi bi-x" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" d="M11.854 4.146a.5.5 0 010 .708l-7 7a.5.5 0 01-.708-.708l7-7a.5.5 0 01.708 0z" clip-rule="evenodd"></path>
                         <path fill-rule="evenodd" d="M4.146 4.146a.5.5 0 000 .708l7 7a.5.5 0 00.708-.708l-7-7a.5.5 0 00-.708 0z" clip-rule="evenodd"></path>
@@ -109,8 +110,9 @@
                 </button>
             </li>
             <li class="hero-nav__item d-lg-none d-flex flex-row-reverse">
-                <button open-nav-menu="" class="text-center px-2">
-                    <i class="fas fa-bars"></i>
+                <button type="button" open-nav-menu="" class="text-center px-2" aria-label="Open navigation menu" aria-controls="hero-menu" aria-expanded="false">
+                    <span class="visually-hidden">Open navigation menu</span>
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
             </li>
         </ul>

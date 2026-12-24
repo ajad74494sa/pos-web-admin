@@ -59,15 +59,27 @@ mediaQuery.addListener(function(mediaQuery) {
 
 /* Toggle Menu on mobile */
 var heroMenu = document.querySelector("#hero-menu");
+var openNavMenuButton = document.querySelector("[open-nav-menu]");
+
+function setMobileMenuState(isOpen) {
+    heroMenu.classList.toggle("ft-menu--js-show", isOpen);
+    openNavMenuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+}
+
 document.querySelector("[close-nav-menu]").onclick = function(e) {
-    heroMenu.classList.toggle("ft-menu--js-show");
+    setMobileMenuState(false);
     bodyScrollLock.unlock(heroMenu);
 };
 
-document.querySelector("[open-nav-menu]").onclick = function(e) {
-    heroMenu.classList.toggle("ft-menu--js-show");
+openNavMenuButton.onclick = function(e) {
+    var isOpen = !heroMenu.classList.contains("ft-menu--js-show");
+    setMobileMenuState(isOpen);
     heroMenu.style.height = window.innerHeight + "px";
-    bodyScrollLock.lock(heroMenu);
+    if (isOpen) {
+        bodyScrollLock.lock(heroMenu);
+    } else {
+        bodyScrollLock.unlock(heroMenu);
+    }
 };
 /* Close mobile Menu & scroll smoothly */
 function closeMenuAndGoTo(query) {
