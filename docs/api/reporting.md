@@ -1,9 +1,10 @@
 # Report management APIs
 
-The Connector report endpoints expose the sales, sales-payment, product-sales,
-and popular-products reports available in the POS web app. Each endpoint
-requires an API bearer token and applies the authenticated user's business and
-permitted-location scope.
+The Connector API exposes report endpoints for sales, payments, product sales,
+popular products, profit and loss, and product stock. All endpoints require an
+API bearer token and return data for the authenticated user's business.
+The web app includes other report screens that do not have a dedicated
+Connector API endpoint.
 
 ```http
 Authorization: Bearer YOUR_ACCESS_TOKEN
@@ -12,12 +13,12 @@ Accept: application/json
 
 ## Security and rate limits
 
-Report requests require a valid API token and the endpoint's listed permission.
-Results are restricted to the authenticated user's business and permitted
-locations. Each authenticated user can make up to 20 requests per minute across
-these report endpoints. Exceeding the limit returns `429 Too Many Requests` with
-a `Retry-After` header. The general API limit of 60 requests per minute also
-applies.
+The four dedicated `/reports/*` endpoints require a valid API token and the
+listed report permission. Results are restricted to the authenticated user's
+business and permitted locations. Each authenticated user can make up to 20
+requests per minute across these four endpoints. Exceeding the limit returns
+`429 Too Many Requests` with a `Retry-After` header. The general API limit of 60
+requests per minute also applies.
 
 ## Endpoints
 
@@ -27,6 +28,20 @@ applies.
 | Sales payments | `GET /connector/api/reports/sales-payments` | `purchase_n_sell_report.view` |
 | Product sales | `GET /connector/api/reports/product-sales` | `purchase_n_sell_report.view` |
 | Popular products | `GET /connector/api/reports/popular-products` | `trending_product_report.view` |
+
+## Other report endpoints
+
+These existing report endpoints are also available. Their complete schemas and
+examples are in the [OpenAPI reference](../../public/docs/openapi.yaml) and
+[Postman collection](../../public/docs/collection.json).
+
+| Report | Endpoint | Filters |
+| --- | --- | --- |
+| Profit and loss | `GET /connector/api/profit-loss-report` | `location_id`, `start_date`, `end_date`, `user_id`. Dates default to the business's current financial year when omitted. |
+| Product stock | `GET /connector/api/product-stock-report` | `location_id`, `category_id`, `sub_category_id`, `brand_id`, `unit_id`, `tax_id`, `type`, `only_mfg_products`, `active_state`, `not_for_selling`, `repair_model_id`, `product_id`. |
+
+These two routes use the general API rate limit; the additional 20-requests-
+per-minute limit applies only to the four `/reports/*` endpoints above.
 
 ## Filters
 
@@ -44,8 +59,10 @@ All filters are optional query parameters.
 | `per_page` | Sales, sales payments, product sales | Page size from 1 to 100; defaults to 10. |
 | `limit` | Popular products | Number of ranked products from 1 to 100; defaults to 5. |
 
-Date bounds may be supplied individually. If both are supplied, `end_date`
-must be on or after `start_date`.
+For sales, sales-payments, and product-sales, date bounds may be supplied
+individually. Popular-products applies its date filter only when both
+`start_date` and `end_date` are supplied. Whenever both are supplied,
+`end_date` must be on or after `start_date`.
 
 ## Examples
 
@@ -179,6 +196,14 @@ response format:
 
 Missing or invalid tokens return `401 Unauthorized`. Users lacking the
 required permission receive `403 Forbidden`:
+
+```json
+{
+  "message": "Unauthenticated."
+}
+```
+
+For a valid token without the required report permission, the response is:
 
 ```json
 {

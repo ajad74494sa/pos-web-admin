@@ -10,7 +10,10 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title') - {{ config('app.name', 'POS') }}</title> 
+    @include('components.seo-head', [
+        'title' => trim($__env->yieldContent('title')) . ' - ' . config('app.name', 'POS'),
+        'noindex' => true,
+    ])
 
     @include('layouts.partials.css')
 

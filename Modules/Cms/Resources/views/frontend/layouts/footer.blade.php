@@ -51,6 +51,14 @@
             <p class="block-41__copyrights col col-md-8 text-xxl-end text-xl-end text-lg-end text-md-end text-sm-center">
                 &copy; &nbsp;{{ date('Y')}} &nbsp;{{config('app.name', 'ultimatePOS')}}. &nbsp;All Rights Reserved.
             </p>
+            <address class="col-12 text-center mt-3">
+                <strong>Kheyal Cafe | مقهى خيال الحقو</strong><br>
+                Al Haqu, Jizan, Saudi Arabia<br>
+                Phone: +966-XX-XXX-XXXX<br>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Kheyal+Cafe%2C+Al+Haqu%2C+Jizan%2C+Saudi+Arabia">
+                    Google Maps
+                </a>
+            </address>
         </div>
     </div>
   </div>

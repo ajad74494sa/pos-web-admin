@@ -7,7 +7,7 @@
 			<div class="col-md-3 mb-12">
 				<div class="attachment-block clearfix">
 	                @if(!empty($variation['variation']->media->first()))
-						<img src="{{$variation['variation']->media->first()->display_url}}" class="attachment-img" alt="Product image">
+						<img src="{{$variation['variation']->media->first()->display_url}}" class="attachment-img" alt="{{ $product->name }} - {{ $variation['variation']->name }}" loading="lazy">
 					@else
 						<img src="{{$product->image_url}}" alt="Product image" class="attachment-img">
 					@endif

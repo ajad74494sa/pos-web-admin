@@ -1,8 +1,5 @@
 @extends('cms::frontend.layouts.app')
 @section('title', $blog->title)
-@section('meta')
-    <meta name="description" content="{{$blog->meta_description}}">
-@endsection
 @section('content')
 @includeIf('cms::frontend.layouts.header')
     <div class="article-block space-between-blocks">
@@ -20,8 +17,8 @@
                     </h1>
                 </div>
                 <div class="article-block__header mb-5 py-4 px-xxl-5">
-                    <img src="{{$blog->feature_image_url ?? asset('modules/cms/img/default.png')}}" 
-                    class="article-block__header-img w-100" loading="lazy">
+                    <img src="{{$blog->feature_image_url ?? asset('modules/cms/img/default.png')}}"
+                    alt="{{ $blog->title }}" class="article-block__header-img w-100" loading="lazy">
                 </div>
                 {!!$blog->content!!}
             </div>

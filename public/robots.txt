@@ -1,2 +1,32 @@
 User-agent: *
-Disallow:
+Disallow: /pos
+Disallow: /admin
+Disallow: /api
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /password
+Disallow: /dashboard
+Disallow: /home
+Disallow: /orders
+Disallow: /shifts
+Disallow: /settings
+Disallow: /reports
+Disallow: /report
+Disallow: /kitchen
+Disallow: /restaurant/kitchen
+Disallow: /restaurant
+Disallow: /purchase
+Disallow: /purchases
+Disallow: /sell
+Disallow: /sells
+Disallow: /cash-register
+Disallow: /business/settings
+Disallow: /business/register
+Disallow: /cms
+Disallow: /backup
+Disallow: /invoice/
+Disallow: /quote/
+Disallow: /pay/
+
+Sitemap: https://pos.kheyalcafe.com/sitemap.xml

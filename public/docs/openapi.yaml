@@ -26082,6 +26082,8 @@ paths:
                   total:
                     type: integer
                     example: 1
+        401:
+          $ref: '#/components/responses/Unauthenticated'
         403:
           description: ''
           content:
@@ -26122,6 +26124,8 @@ paths:
                           - 'The start date does not match the format Y-m-d.'
                         items:
                           type: string
+        429:
+          $ref: '#/components/responses/TooManyRequests'
       tags:
         - 'Report management'
   /connector/api/reports/sales-payments:
@@ -26286,6 +26290,8 @@ paths:
                   total:
                     type: integer
                     example: 1
+        401:
+          $ref: '#/components/responses/Unauthenticated'
         403:
           description: ''
           content:
@@ -26326,6 +26332,8 @@ paths:
                           - 'The start date does not match the format Y-m-d.'
                         items:
                           type: string
+        429:
+          $ref: '#/components/responses/TooManyRequests'
       tags:
         - 'Report management'
   /connector/api/reports/product-sales:
@@ -26547,6 +26555,8 @@ paths:
                   total:
                     type: integer
                     example: 1
+        401:
+          $ref: '#/components/responses/Unauthenticated'
         403:
           description: ''
           content:
@@ -26587,6 +26597,8 @@ paths:
                           - 'The start date does not match the format Y-m-d.'
                         items:
                           type: string
+        429:
+          $ref: '#/components/responses/TooManyRequests'
       tags:
         - 'Report management'
   /connector/api/reports/popular-products:
@@ -26598,23 +26610,23 @@ paths:
         -
           in: query
           name: start_date
-          description: 'Inclusive sale start date (YYYY-MM-DD).'
+          description: 'Inclusive sale start date (YYYY-MM-DD); applies only when end_date is also supplied.'
           example: '2026-10-01'
           required: false
           schema:
             type: string
-            description: 'Inclusive sale start date (YYYY-MM-DD).'
+            description: 'Inclusive sale start date (YYYY-MM-DD); applies only when end_date is also supplied.'
             example: '2026-10-01'
             nullable: false
         -
           in: query
           name: end_date
-          description: 'Inclusive sale end date (YYYY-MM-DD).'
+          description: 'Inclusive sale end date (YYYY-MM-DD); applies only when start_date is also supplied.'
           example: '2026-10-31'
           required: false
           schema:
             type: string
-            description: 'Inclusive sale end date (YYYY-MM-DD).'
+            description: 'Inclusive sale end date (YYYY-MM-DD); applies only when start_date is also supplied.'
             example: '2026-10-31'
             nullable: false
         -
@@ -26749,9 +26761,12 @@ paths:
                       values:
                         type: array
                         example:
-                          - 25
+                          - 25.0
                         items:
-                          type: integer
+                          type: number
+                          format: float
+        401:
+          $ref: '#/components/responses/Unauthenticated'
         403:
           description: ''
           content:
@@ -26792,6 +26807,8 @@ paths:
                           - 'The start date does not match the format Y-m-d.'
                         items:
                           type: string
+        429:
+          $ref: '#/components/responses/TooManyRequests'
       tags:
         - 'Report management'
 tags:
@@ -26859,6 +26876,37 @@ tags:
     name: 'User management'
     description: ''
 components:
+  responses:
+    Unauthenticated:
+      description: 'A valid API bearer token is required.'
+      content:
+        application/json:
+          schema:
+            type: object
+            example:
+              message: Unauthenticated.
+            properties:
+              message:
+                type: string
+                example: Unauthenticated.
+    TooManyRequests:
+      description: 'The per-user report rate limit was exceeded.'
+      headers:
+        Retry-After:
+          description: 'Seconds until another request can be made.'
+          schema:
+            type: integer
+            example: 60
+      content:
+        application/json:
+          schema:
+            type: object
+            example:
+              message: Too Many Attempts.
+            properties:
+              message:
+                type: string
+                example: Too Many Attempts.
   securitySchemes:
     default:
       type: http

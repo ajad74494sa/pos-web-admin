@@ -8,7 +8,7 @@
       		<div class="row">
       			<div class="col-md-4">
       				<div class="thumbnail">
-      					<img src="{{$product->image_url}}" alt="Product image">
+						<img src="{{$product->image_url}}" alt="{{ $product->name }}" loading="lazy">
       					@if($product->type == 'single' && !empty($discounts[$product->variations->first()->id]))
       						<span class="label label-warning discount-badge">- {{@num_format($discounts[$product->variations->first()->id]->discount_amount)}}%</span>
       					@endif

@@ -11,8 +11,7 @@
                         <div class="testimonial-card-1">
                             <div class="block-20-person">
                                 <div class="mb-2">
-                                    <img class="block-20-person__avatar" src="{{$testimonial->feature_image_url ?? 'https://ui-avatars.com/api/?name='.$testimonial->title}}"
-                                        loading="lazy">
+                                    <img class="block-20-person__avatar" alt="{{ $testimonial->title }}" loading="lazy" width="116" height="116" src="{{$testimonial->feature_image_url ?? 'https://ui-avatars.com/api/?name='.$testimonial->title}}">
                                 </div>
                                 <div class="flex-grow-1 d-flex flex-column">
                                     <span class="block-20-person__rating">

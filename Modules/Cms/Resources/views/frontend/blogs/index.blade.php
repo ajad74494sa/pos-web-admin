@@ -25,8 +25,7 @@
                 <div class="col">
                     <div class="card h-100 shadow-sm">
                         <img src="{{$blog->feature_image_url ?? asset('modules/cms/img/default.png')}}"
-                            class="blog-img" 
-                            loading="lazy">
+                            alt="{{ $blog->title }}" class="blog-img" loading="lazy">
                         <div class="card-body">
                             <a href="{{action([\Modules\Cms\Http\Controllers\CmsController::class, 'viewBlog'], ['id' => $blog->id, 'slug' => $blog->slug])}}" class="text-decoration-none text-dark">
                                 <h4>

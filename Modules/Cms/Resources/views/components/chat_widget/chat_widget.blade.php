@@ -43,7 +43,7 @@
                  @if(count($filtered_chats) > 0)
                     @foreach($filtered_chats as $chat)
                         @if(!empty($chat))
-                            <a class="cp-list cp-whatsapp" data-number="{{$chat}}" data-message="" target="_blank">
+                            <a class="cp-list cp-whatsapp" href="https://wa.me/{{ preg_replace('/\D+/', '', $chat) }}" data-number="{{$chat}}" data-message="" target="_blank">
                                 <div class="cp-image">
                                     <i class="fab fa-whatsapp text-white fa-2x mt-2"></i>
                                 </div>  

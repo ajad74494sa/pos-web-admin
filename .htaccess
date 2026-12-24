@@ -1,5 +1,18 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    RewriteRule ^(?:storage|vendor)(?:/|$) - [F,NC,L]
+    RewriteRule ^(?:\.env(?:\..*)?|\.git(?:/|$)|.*\.(?:sql|log|bak|backup|old|orig|swp|ini|conf))$ - [F,NC,L]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)^(?:\.env(?:\..*)?|.*\.(?:sql|log|bak|backup|old|orig|swp|ini|conf))$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

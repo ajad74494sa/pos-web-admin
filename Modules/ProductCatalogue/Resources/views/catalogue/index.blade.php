@@ -1,5 +1,16 @@
 @extends('layouts.guest')
 @section('title', $business->name)
+@section('seo')
+    @include('components.seo-head', [
+        'title' => $business->name . ' - ' . $business_location->name,
+        'description' => $business->name . ' products and menu in ' . $business_location->name . ', ' . strip_tags((string) $business_location->location_address),
+        'canonical' => rtrim(config('app.url', 'https://pos.kheyalcafe.com'), '/') . request()->getPathInfo(),
+        'noindex' => false,
+        'ogImage' => !empty($business->logo) ? asset('uploads/business_logos/' . $business->logo) : null,
+        'cafeStructuredData' => stripos($business->name, 'kheyal') !== false
+            || str_contains($business->name, 'خيال الحقو'),
+    ])
+@endsection
 
 @section('content')
 <!-- Content Header (Page header) -->
@@ -22,7 +33,7 @@
                     </button>
                     <a class="navbar-brand menu" href="#top">
                         @if(!empty($business->logo))
-                            <img src="{{asset( 'uploads/business_logos/' . $business->logo)}}" alt="Logo" width="30">
+                            <img src="{{asset( 'uploads/business_logos/' . $business->logo)}}" alt="{{ $business->name }} logo" width="30">
                         @else
                             <i class="fas fa-boxes"></i>
                         @endif
@@ -55,7 +66,7 @@
                     <div class="box box-solid product-box">
                         <div class="box-body">
                             <a href="#" class="show-product-details" data-href="{{action([\Modules\ProductCatalogue\Http\Controllers\ProductCatalogueController::class, 'show'],  [$business->id, $product->id])}}?location_id={{$business_location->id}}">
-                            <img src="{{$product->image_url}}" class="img-responsive catalogue"></a>
+                            <img src="{{$product->image_url}}" alt="{{ $product->name }}" class="img-responsive catalogue" loading="lazy"></a>
 
                             @php
                                 $discount = $discounts->firstWhere('brand_id', $product->brand_id);

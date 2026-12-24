@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html>
-<html>
+<html lang="{{ in_array(app()->getLocale(), ['ar', 'en'], true) ? app()->getLocale() : 'en' }}" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
     <!-- Tell the browser to be responsive to screen width -->
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
 
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @unless (request()->is('catalogue/*/*'))
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+    @endunless
 
-    <title>@yield('title')</title> 
-
-    @stack('meta')
+    @hasSection('seo')
+        @yield('seo')
+    @else
+        @include('components.seo-head', ['title' => trim($__env->yieldContent('title')), 'noindex' => true])
+    @endif
 
     <!-- Tailwind CSS (includes DaisyUI) -->
     <link href="{{ asset('css/tailwind/app.css?v='.$asset_v) }}" rel="stylesheet">

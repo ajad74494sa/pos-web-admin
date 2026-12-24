@@ -955,8 +955,7 @@ class SellController extends ApiController
                     $change_return['is_return'] = 1;
                     $input['payment'][] = $change_return;
 
-                    if (! empty($input['payment']) && $transaction->is_suspend == 0) {  
-                      \Log::emergency($transaction.$business_id. $user->id.$input['payment']);
+                    if (! empty($input['payment']) && $transaction->is_suspend == 0) {
                         $this->transactionUtil->createOrUpdatePaymentLines1($transaction, $input['payment'], $business_id, $user->id, false);
                     }
 

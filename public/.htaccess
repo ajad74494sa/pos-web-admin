@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    RewriteRule ^(?:storage|vendor)(?:/|$) - [F,NC,L]
+    RewriteRule ^(?:\.env(?:\..*)?|\.git(?:/|$)|.*\.(?:sql|log|bak|backup|old|orig|swp|ini|conf))$ - [F,NC,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -19,5 +22,30 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 
-    RewriteRule ^uploads/.*\.(htaccess|htpasswd|ini|phps|fla|psd|log|sh|zip|exe|pl|jsp|asp|htm|sh|cgi|py|php)$ - [NC,F]
+    RewriteRule ^uploads/.*\.(htaccess|htpasswd|ini|phps?|php[0-9]*|phtml|phar|pht|fla|psd|log|sh|zip|exe|pl|jsp|asp|htm|cgi|py)$ - [NC,F,L]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)^(?:\.env(?:\..*)?|.*\.(?:sql|log|bak|backup|old|orig|swp|ini|conf))$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/avif "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType text/javascript "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(?:avif|gif|jpe?g|png|svg|webp|css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
 </IfModule>
