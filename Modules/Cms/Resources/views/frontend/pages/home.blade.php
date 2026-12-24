@@ -38,9 +38,6 @@
     }
 @endphp
 @includeIf('cms::frontend.layouts.home_header')
-@section('meta')
-    <meta name="description" content="{{$page->meta_description}}">
-@endsection
 @section('content')
 @php
     $page_meta = $page->pageMeta->keyBy('meta_key');
@@ -77,6 +74,8 @@
 @endsection
 @section('javascript')
 <script type="text/javascript">
-    new Sticky("[sticky]");
+    document.addEventListener("DOMContentLoaded", function() {
+        new Sticky("[sticky]");
+    });
 </script>
 @endsection

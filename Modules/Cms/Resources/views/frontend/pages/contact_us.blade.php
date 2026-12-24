@@ -11,9 +11,6 @@
     }
 @endphp
 @includeIf('cms::frontend.layouts.header')
-@section('meta')
-    <meta name="description" content="{{$page->meta_description}}">
-@endsection
 @section('css')
 <style type="text/css">
     .error{
@@ -47,6 +44,7 @@
         <div class="row flex-row-reverse">
             <div class="col-lg-6 px-4 px-xl-5 py-3 text-center">
                 <form class="contact-form text-center" id="contact_form">
+                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <div class="contact-form__header mb-5">
                         <h6 class="contact-form__title mb-3">
                             {{$page->title ?? 'Contact Us'}}
@@ -130,38 +128,40 @@
 @endsection
 @section('javascript')
 <script type="text/javascript">
-    new Sticky("[sticky]");
-    $(function() {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-        $("#contact_form").validate({
-            submitHandler: function(form, e) {
-                if ($('#contact_form').valid()) {
-                    let data = $('form#contact_form').serialize();
-                    $("#submit-btn").attr('disabled', true);
-                    $.ajax({
-                        method: 'POST',
-                        dataType: "json",
-                        url: "{{route('cms.submit.contact.form')}}",
-                        data:data,
-                        success: function(result){
-                            $("#submit-btn").attr('disabled', false);
-                            if (result.success) {
-                                $('form#contact_form').trigger("reset");
-                                $('form#enquire_now_form').trigger("reset");
-                                $(".enquire_response_alert").css({ 'display' : '' });
-                                $(".enquire_response").text(result.msg);
-                            } else {
-                                $(".enquire_response_alert").css({ 'display' : '' });
-                                $(".enquire_response").text(result.msg);
-                            }
-                        }
-                    });
+    document.addEventListener("DOMContentLoaded", function() {
+        new Sticky("[sticky]");
+        $(function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('input[name="_token"]').val()
                 }
-            }
+            });
+            $("#contact_form").validate({
+                submitHandler: function(form, e) {
+                    if ($('#contact_form').valid()) {
+                        let data = $('form#contact_form').serialize();
+                        $("#submit-btn").attr('disabled', true);
+                        $.ajax({
+                            method: 'POST',
+                            dataType: "json",
+                            url: "{{route('cms.submit.contact.form')}}",
+                            data:data,
+                            success: function(result){
+                                $("#submit-btn").attr('disabled', false);
+                                if (result.success) {
+                                    $('form#contact_form').trigger("reset");
+                                    $('form#enquire_now_form').trigger("reset");
+                                    $(".enquire_response_alert").css({ 'display' : '' });
+                                    $(".enquire_response").text(result.msg);
+                                } else {
+                                    $(".enquire_response_alert").css({ 'display' : '' });
+                                    $(".enquire_response").text(result.msg);
+                                }
+                            }
+                        });
+                    }
+                }
+            });
         });
     });
 </script>

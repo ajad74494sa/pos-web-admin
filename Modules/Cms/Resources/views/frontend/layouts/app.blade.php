@@ -119,13 +119,13 @@
             @includeIf('cms::components.chat_widget.chat_widget')
         @endif
         @includeIf('cms::frontend.layouts.footer')
-        <script src="{{ asset('modules/cms/vendor/js/bootstrap.bundle.min.js') }}"></script>
-        <script src="{{ asset('modules/cms/vendor/js/tua-body-scroll-lock.js') }}"></script>
-        <script src="{{ asset('modules/cms/vendor/js/splide.min.js') }}"></script>
-        <script src="{{ asset('modules/cms/vendor/js/sticky.min.js') }}"></script>
-        <script src="{{ asset('modules/cms/vendor/js/jquery-3.6.1.min.js') }}"></script>
-        <script src="{{ asset('modules/cms/vendor/js/jquery.validate.min.js') }}"></script>
-        <script src="{{ asset('modules/cms/js/cms.js?v=' . $asset_v) }}"></script>
+        <script defer src="{{ asset('modules/cms/vendor/js/bootstrap.bundle.min.js') }}"></script>
+        <script defer src="{{ asset('modules/cms/vendor/js/tua-body-scroll-lock.js') }}"></script>
+        <script defer src="{{ asset('modules/cms/vendor/js/splide.min.js') }}"></script>
+        <script defer src="{{ asset('modules/cms/vendor/js/sticky.min.js') }}"></script>
+        <script defer src="{{ asset('modules/cms/vendor/js/jquery-3.6.1.min.js') }}"></script>
+        <script defer src="{{ asset('modules/cms/vendor/js/jquery.validate.min.js') }}"></script>
+        <script defer src="{{ asset('modules/cms/js/cms.js?v=' . $asset_v) }}"></script>
 
         <!-- Google analytics code -->
         @if(!empty($__site_details['google_analytics']))
