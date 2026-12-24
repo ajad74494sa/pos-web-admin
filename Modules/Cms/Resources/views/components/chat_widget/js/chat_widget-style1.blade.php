@@ -1,8 +1,10 @@
 <script type="text/javascript">
+document.addEventListener("DOMContentLoaded", function() {
     $(document).ready(function(){
 
         //click event on a tag for Whatsapp
-        $('.cp-whatsapp').on("click",function(){
+        $('.cp-whatsapp').on("click",function(event){
+          event.preventDefault();
          
           var number =  $(this).attr("data-number");
           var message =  $(this).attr("data-message");
@@ -108,4 +110,5 @@
           });
         };
     }(jQuery));
+});
 </script>
